@@ -1,6 +1,7 @@
 # Speculatores Augusti
 
 [![Built with geckcmp](https://img.shields.io/badge/built_with-geckcmp-darkorange?style=for-the-badge)](https://github.com/jhaisley/geckcmp)
+[![License: MIT](https://img.shields.io/github/license/jhaisley/SpeculatoresAugusti?style=for-the-badge)](LICENSE)
 
 An alternate-start mod for **Fallout: New Vegas**. You play a Speculator Augusti, one of Caesar's
 elite spies, who quietly took the real Courier's place on the road to Goodsprings. You keep your
@@ -179,7 +180,10 @@ Use it from the Pip-Boy to open a terminal for:
 | `voice/` | Silent voice-file generator |
 | `docs/` | Design plan, recon notes and open items |
 
-## Credits
+## License
+
+The mod's own work (scripts, build tools, data and text) is under the [MIT License](LICENSE).
 
 Fallout: New Vegas is © Bethesda Softworks. The recolored textures and edited meshes are derived
-from the game's assets and need the game to use.
+from the game's assets: the MIT License doesn't cover Bethesda's content, and you need the game to
+use them.
