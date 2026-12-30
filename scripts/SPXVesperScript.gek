@@ -7,8 +7,13 @@ scn SPXVesperScript
 ; - Delta mines: two frag mines behind the shack, out only while she's at Delta and never once
 ;   Arizona Killer (VMQ03b) has begun.
 ; - Echo: from 2 to 5 am she sleeps on her bedroll (SPXVesperSleep), unless she's fighting.
-; - Standoff: when she spots the player close up, she calls them out once (GREETING); the answer
-;   picks how fast she draws (SPXFnVesperDialogue), and the fight starts here.
+; - Standoff: when she spots the player close up, she calls them out once (GREETING). She can't be
+;   killed from then until she's gone: whatever the answer, she drops smoke and vanishes to a sniper
+;   perch near her station. A poor answer (SPXFnVesperDialogue) adds a flashbang: damage capped so it
+;   never kills, AP to 0, controls locked for 2 seconds. Walking away from her mid-talk counts as poor.
+; - Sniper: in any fight with the player she uses SPXCombatStyleVesper and her anti-materiel rifle.
+;   If the player gets within 1,000 units she smokes out to her station's other perch, up to 3 times;
+;   after that she stands and draws the Sequoia. She hunts until one of them dies.
 ; The contract's clean-kill judge does the rest: a kill before she detects you is the First Strike.
 ; Once she fights the player, SPXVesperHostile goes on for good (half the NCR patrols become hers).
 
@@ -19,6 +24,20 @@ short bStandoff
 short bSleeping
 float fLastMove
 ref rTarget
+short iAwait     ; 1: standoff dialogue started, waiting for an answer
+float fAwait
+short bSniper    ; she has fought the player: sniper style from now on
+short bHop       ; smoke and vanish to a perch this pass
+short iHops      ; perch changes in the fight so far (3 at most)
+short bClose     ; out of hops: she has drawn the Sequoia
+float fSecs
+float fStun      ; flashbang: seconds until the player's controls come back
+float fSmoke     ; seconds until the smoke cloud is removed
+float fDmg
+float fCur
+ref rSmoke
+ref rPerch
+ref rPerch2
 
 Begin GameMode
 	; topic handlers are not saved: register on every load
@@ -28,6 +47,10 @@ Begin GameMode
 		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperRing
 		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperBluff
 		set bHandlers to 1
+		; JIP's combat style change isn't saved either
+		if bSniper
+			SPXVesperREF.SetCombatStyle SPXCombatStyleVesper
+		endif
 	endif
 	if SPXVesperActive == 0
 		return
@@ -44,13 +67,38 @@ Begin GameMode
 		return
 	endif
 
-	; she has turned on the player (her standoff fight, or they drew on her): from now on some of the
-	; NCR road patrols are hers and hostile on sight (SPXNCRPatrolScript, SPXVesperFaction)
+	set fSecs to GetSecondsPassed
+
+	; the flashbang's lock on the player's controls, and the smoke cloud, wear off
+	if fStun > 0
+		set fStun to fStun - fSecs
+		if fStun <= 0 || SPXVesperREF.GetDead
+			EnablePlayerControls
+			set fStun to 0
+		endif
+	endif
+	if rSmoke
+		set fSmoke to fSmoke - fSecs
+		if fSmoke <= 0
+			rSmoke.Disable
+			rSmoke.MarkForDelete
+			set rSmoke to 0
+		endif
+	endif
+
+	; she has turned on the player (her standoff, or they drew on her): from now on some of the NCR
+	; road patrols are hers and hostile on sight (SPXNCRPatrolScript, SPXVesperFaction), and she
+	; fights as a sniper
 	if SPXVesperHostile == 0 && SPXVesperREF.GetDead == 0
 		set rTarget to SPXVesperREF.GetCombatTarget
 		if rTarget == PlayerREF
 			set SPXVesperHostile to 1
 		endif
+	endif
+	if bSniper == 0 && SPXVesperHostile && SPXVesperREF.GetDead == 0
+		set bSniper to 1
+		set bStandoff to 1
+		SPXVesperREF.SetCombatStyle SPXCombatStyleVesper
 	endif
 
 	if SPXVesperREF.GetDead
@@ -59,16 +107,93 @@ Begin GameMode
 		return
 	endif
 
-	; the fight an answer asked for, once the dialogue has closed
+	; the standoff dialogue was left without an answer: treat it as a poor one
+	if iAwait && SPXVesperFightPending == 0
+		set fAwait to fAwait + fSecs
+		if fAwait >= 3
+			set SPXVesperFlash to 1
+			set SPXVesperFightDelay to 0
+			set SPXVesperFightPending to 1
+		endif
+	endif
+
+	; the escape an answer set up, once the dialogue has closed
 	if SPXVesperFightPending
-		if MenuMode == 0
-			set SPXVesperFightDelay to SPXVesperFightDelay - GetSecondsPassed
-			if SPXVesperFightDelay <= 0
-				SPXVesperREF.SetRestrained 0
-				SPXVesperREF.StartCombat player
-				set SPXVesperFightPending to 0
+		set iAwait to 0
+		set SPXVesperFightDelay to SPXVesperFightDelay - fSecs
+		if SPXVesperFightDelay > 0
+			return
+		endif
+		set SPXVesperFightPending to 0
+		SPXVesperREF.SetRestrained 0
+		if SPXVesperFlash
+			; the flash and its blinding effect, at the player
+			player.PlaceAtMe NVDLC04FlashBangExplosionNoDMG 1
+			; 15% of max health, but never the last point
+			set fDmg to player.GetBaseAV Health * 0.15
+			set fCur to player.GetAV Health
+			if fDmg > fCur - 1
+				set fDmg to fCur - 1
+			endif
+			if fDmg > 0
+				player.DamageAV Health fDmg
+			endif
+			set fCur to player.GetAV ActionPoints
+			if fCur > 0
+				player.DamageAV ActionPoints fCur
+			endif
+			DisablePlayerControls
+			set fStun to 2
+		endif
+		set bSniper to 1
+		set bHop to 1
+	endif
+
+	; keeping her distance: within 1,000 units of the player in a fight, she smokes out to another
+	; perch, 3 times at most; then she stands and switches to the Sequoia
+	if bSniper && bHop == 0 && SPXVesperREF.IsInCombat
+		if SPXVesperREF.GetDistance player < 1000
+			if iHops < 3
+				set iHops to iHops + 1
+				set bHop to 1
+			elseif bClose == 0
+				SPXVesperREF.EquipItem WeapNVRangerSequoia 0 1
+				set bClose to 1
 			endif
 		endif
+	endif
+
+	; smoke and vanish: a cloud where she stood, then she's at whichever of her station's two perches
+	; is farther from the player, with her rifle, hunting
+	if bHop
+		set bHop to 0
+		SPXVesperREF.PMS PuffOfSmokeVanish 2
+		if rSmoke
+			rSmoke.Disable
+			rSmoke.MarkForDelete
+		endif
+		set rSmoke to SPXVesperREF.PlaceAtMe FXSmokeWallEffect 1
+		set fSmoke to 20
+		if iStation == 0
+			set rPerch to SPXVesperPerchBravo1
+			set rPerch2 to SPXVesperPerchBravo2
+		elseif iStation == 1
+			set rPerch to SPXVesperPerchDelta1
+			set rPerch2 to SPXVesperPerchDelta2
+		else
+			set rPerch to SPXVesperPerchEcho1
+			set rPerch2 to SPXVesperPerchEcho2
+		endif
+		if rPerch2.GetDistance player > rPerch.GetDistance player
+			set rPerch to rPerch2
+		endif
+		SPXVesperREF.MoveTo rPerch
+		SPXVesperREF.SetCombatStyle SPXCombatStyleVesper
+		if bClose == 0
+			SPXVesperREF.EquipItem WeapNVAntiMaterielRifle 0 1
+		endif
+		SPXVesperREF.StartCombat player
+		SetEssential SPXVesper 0
 		return
 	endif
 
@@ -77,6 +202,10 @@ Begin GameMode
 		if SPXVesperREF.GetDetected player && SPXVesperREF.GetDistance player < 1500
 			if player.IsInCombat == 0 && SPXVesperREF.IsInCombat == 0
 				set bStandoff to 1
+				; she can't be killed until she's gone
+				SetEssential SPXVesper 1
+				set iAwait to 1
+				set fAwait to 0
 				SPXVesperREF.StartConversation player GREETING
 			endif
 		endif

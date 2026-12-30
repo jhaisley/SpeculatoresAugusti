@@ -1,4 +1,3 @@
+SPXFnVesperDialogue
+SPXVesperScript
 SPXFnTestKitText
-SPXFnTestKitOffer
-SPXTestKitMenuScript
-SPXTestKitScript

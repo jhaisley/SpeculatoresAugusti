@@ -2401,7 +2401,7 @@ begin
     'set GameHour to 1.9|player.MoveTo SPXVesperEchoREF|' +
     'MessageEx "Echo, 1:54 am. She lies down at 2; step back so she doesn''t call you out first."' + TKCL);
   TKItem('Vesper''s standoff at Bravo', '', nil, 'if SPXVesperActive == 0|set SPXVesperActive to 1|endif|set SPXTestMenu.iPend to 1|' +
-    'set SPXVesperQuest.bStandoff to 0|set GameHour to 12|player.MoveTo SPXVesperBravoREF|' +
+    'set SPXVesperQuest.bStandoff to 0|set SPXVesperQuest.iHops to 0|set SPXVesperQuest.bClose to 0|set GameHour to 12|player.MoveTo SPXVesperBravoREF|' +
     'MessageEx "Bravo, noon. Let her see you within about 20 m."' + TKCL);
   TKItem('Vesper''s mines at Delta', '', nil, 'if SPXVesperActive == 0|set SPXVesperActive to 1|endif|set SPXTestMenu.iPend to 2|' +
     'set GameHour to 12|player.MoveTo SPXVesperDeltaREF|' +
@@ -2426,6 +2426,10 @@ begin
   TKItem('Move her to Bravo', '', nil, 'if SPXVesperActive|set SPXTestMenu.iPend to 1|else|MessageEx "Vesper isn''t active yet."|endif');
   TKItem('Move her to Delta', '', nil, 'if SPXVesperActive|set SPXTestMenu.iPend to 2|else|MessageEx "Vesper isn''t active yet."|endif');
   TKItem('Move her to Echo', '', nil, 'if SPXVesperActive|set SPXTestMenu.iPend to 3|else|MessageEx "Vesper isn''t active yet."|endif');
+  TKItem('Go to her perch 1 (her station''s)', '', nil, 'if SPXVesperQuest.iStation == 0|player.MoveTo SPXVesperPerchBravo1|' +
+    'elseif SPXVesperQuest.iStation == 1|player.MoveTo SPXVesperPerchDelta1|else|player.MoveTo SPXVesperPerchEcho1|endif' + TKCL);
+  TKItem('Go to her perch 2 (her station''s)', '', nil, 'if SPXVesperQuest.iStation == 0|player.MoveTo SPXVesperPerchBravo2|' +
+    'elseif SPXVesperQuest.iStation == 1|player.MoveTo SPXVesperPerchDelta2|else|player.MoveTo SPXVesperPerchEcho2|endif' + TKCL);
   TKItem('Set the time to 1:54 am', 'It''s 1:54 am.', nil, 'set GameHour to 1.9' + TKR);
   TKItem('Back', '', nil, TKBACK);
 
@@ -2488,6 +2492,12 @@ begin
   PlaceRef(CellOverride(WORLDPERSIST), main, 'SPXTKTermREF', 0, 0, -30000, 0, True);
 end;
 
+procedure CstyNum(r: IInterface; path: string; v: double);
+begin
+  SetElementNativeValues(r, path, v);
+  if Abs(GetElementNativeValues(r, path) - v) > 0.001 then Err('CSTY value not set: ' + path);
+end;
+
 procedure BuildVesper;
 var
   it, npc, pkg, persist, delta, mines, r, bed, fact, lst: IInterface;
@@ -2537,6 +2547,7 @@ begin
   Glob('SPXVesperActive', 'Short', 0);
   Glob('SPXVesperFightPending', 'Short', 0);
   Glob('SPXVesperFightDelay', 'Float', 0);
+  Glob('SPXVesperFlash', 'Short', 0);        // the standoff answer earned a flashbang with the smoke
 
   // station spots (heights from vanilla refs beside each one) and her reference, off until offered
   persist := CellOverride(WORLDPERSIST);
@@ -2545,6 +2556,29 @@ begin
   PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperEchoREF', 53780, -71000, 5652, 3.3, True);    // by the supply box
   r := PlaceActor(persist, npc, 'SPXVesperREF', 84150, 92350, 5064, 3.98, True);
   SetIsInitiallyDisabled(r, True);
+
+  // sniper perches she vanishes to (SPXVesperScript): two per station, 2,500-4,000 units out on high
+  // ground, each on a vanilla navmesh vertex so she can stand and move there; facing the station
+  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchBravo1', 81408, 93184, 5566, 1.87, True);
+  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchBravo2', 84480, 96000, 5544, 3.23, True);
+  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchDelta1', 60544, 896, 5872, 1.02, True);
+  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchDelta2', 61696, 5632, 5448, 2.45, True);
+  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchEcho1', 51168, -69376, 6512, 2.13, True);
+  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchEcho2', 56334, -73123, 6014, 5.41, True);
+
+  // her combat style once she fights the player (SetCombatStyle, JIP): the vanilla sniper's, ranged
+  // only, tuned to hold her distance (stay beyond half her weapon's range), favor cover, back off
+  it := NewCopy('CSTY', 'DefaultSniperStyle', 'SPXCombatStyleVesper');
+  CstyNum(it, 'CSSD - Simple\Ranged Weapon Range Mult (min)', 0.5);
+  CstyNum(it, 'CSSD - Simple\Ranged Weapon Range Mult (max)', 1.0);
+  CstyNum(it, 'CSSD - Simple\Take Cover Chance', 80);
+  CstyNum(it, 'CSSD - Simple\Cover Search Radius', 1024);
+  CstyNum(it, 'CSTD - Advanced - Standard\Maneuver Decision - Dodge % Chance', 50);
+  CstyNum(it, 'CSAD - Advanced - Advanced\Dodge Back While Under Attack Mult', 2);
+  CstyNum(it, 'CSAD - Advanced - Advanced\Dodge Back Not Under Attack Mult', 1.5);
+  CstyNum(it, 'CSAD - Advanced - Advanced\Dodge Forward While Attacking Mult', 0.1);
+  CstyNum(it, 'CSAD - Advanced - Advanced\Dodge Forward Not Attacking Mult', 0.1);
+  CstyNum(it, 'CSTD - Advanced - Standard\Melee Decision - Power Attacks - Rushing Attack % Chance', 0);
 
   // Delta: two frag mines on the cinder-block patch behind the shack (north-east, away from the door
   // and from Cato Hostilius's spot far to the north-west); the script turns them on and off

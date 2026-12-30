@@ -1,27 +1,22 @@
 scn SPXFnVesperDialogue
 ; JIP dialogue handler (SetOnDialogTopicEventHandler, registered by SPXVesperScript): Vesper's
-; standoff answers. Each one ends in a fight; what differs is how long she waits. The fight starts
-; from SPXVesperScript once the dialogue has closed (globals, so this compiles on its own).
-; - Calm, Ring: she draws at once.
-; - Gaze (Inquisitor's Gaze): she hesitates about a second.
-; - Bluff (Speech 65): she turns away to check the rocks behind her for 2 seconds.
+; standoff answers. Every answer ends the same way: she drops smoke and vanishes to a sniper perch
+; (SPXVesperScript does it once the dialogue has closed; globals, so this compiles on its own).
+; What the answer decides is whether a flashbang comes with the smoke:
+; - Gaze (Inquisitor's Gaze), or a Bluff that passes Speech 65: smoke only.
+; - Calm, Ring, or a failed Bluff: smoke and a flashbang (damage capped short of killing, no AP,
+;   controls locked for 2 seconds).
 ref rTopic
-float fAngle
 
 Begin Function {rTopic}
+	set SPXVesperFlash to 1
 	if rTopic == SPXVesperGaze
-		set SPXVesperFightDelay to 1.5
+		set SPXVesperFlash to 0
 	elseif rTopic == SPXVesperBluff
 		if player.GetAV Speech >= 65
-			set fAngle to SPXVesperREF.GetAngle Z + 180
-			SPXVesperREF.SetAngle Z fAngle
-			SPXVesperREF.SetRestrained 1
-			set SPXVesperFightDelay to 2.5
-		else
-			set SPXVesperFightDelay to 0.3
+			set SPXVesperFlash to 0
 		endif
-	else
-		set SPXVesperFightDelay to 0.3
 	endif
+	set SPXVesperFightDelay to 0.3
 	set SPXVesperFightPending to 1
 End

@@ -49,6 +49,10 @@ Begin Function {}
 	set fD to SPXVesperHostile
 	set fE to GameHour
 	let sMsg := sv_Construct "Active: %g, station %g (0 Bravo, 1 Delta, 2 Echo), asleep: %g%rHostile to you: %g%rTime %.2f" fA fB fC fD fE
+	set fA to SPXVesperQuest.bSniper
+	set fB to SPXVesperQuest.iHops
+	set fC to SPXVesperQuest.bClose
+	let sMsg := sv_Construct "%z%rSniper mode: %g, perch changes %g of 3, Sequoia drawn: %g" sMsg fA fB fC
 	SetFormDescription SPXTKVesper "%z" sMsg
 
 	; ---- player toggles (as last set from the kit: typing tgm, tcai or tdetect yourself puts them out of step)
