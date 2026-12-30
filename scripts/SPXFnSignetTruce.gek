@@ -13,7 +13,6 @@ short bKnown
 float fAggr
 array_var aList
 array_var aKeep
-array_var aEntry
 array_var aPair
 
 Begin Function {bRing}
@@ -24,8 +23,7 @@ Begin Function {bRing}
 	; give back the Aggression of actors we calmed, once the ring is off or they are gone
 	let aList := SPXDusterQuest.aTruce
 	let aKeep := ar_Construct "array"
-	foreach aEntry <- aList
-		let aPair := aEntry["value"]
+	ForEachAlt aList aPair
 		let rActor := aPair[0]
 		let fAggr := aPair[1]
 		set bKeep to 0
@@ -54,8 +52,7 @@ Begin Function {bRing}
 				if rActor.GetInFaction VCaesarsLegionFaction || rActor.GetInFaction VCaesarsLegionSnifferFaction
 					if rActor.GetCombatTarget == player
 						set bKnown to 0
-						foreach aEntry <- aKeep
-							let aPair := aEntry["value"]
+						ForEachAlt aKeep aPair
 							if eval (aPair[0] == rActor)
 								set bKnown to 1
 								break

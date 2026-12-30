@@ -12,7 +12,6 @@ short bKeep
 short iRank
 array_var aList
 array_var aKeep
-array_var aEntry
 array_var aPair
 
 Begin Function {}
@@ -32,8 +31,7 @@ Begin Function {}
 	; restore dogs we changed when no longer active or out of range
 	let aList := SPXDusterQuest.aDogs
 	let aKeep := ar_Construct "array"
-	foreach aEntry <- aList
-		let aPair := aEntry["value"]
+	ForEachAlt aList aPair
 		let rDog := aPair[0]
 		let rFac := aPair[1]
 		set bKeep to 0
