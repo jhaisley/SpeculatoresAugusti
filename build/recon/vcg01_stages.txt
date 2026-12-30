@@ -1,0 +1,218 @@
+
+### Stage 0
+StopQuest VCG00 
+ ; DEMO ONLY  
+ ;BennyREF.evp; 
+ ;BennyREF.MoveTo BennyTopsSandboxMarkerREF 
+ ;player.moveto VCG01PlayerStartMarkerREF 
+ ; END DEMO CHANGES 
+ VictorREF.disable 
+ set VCG01.fTimer to 0.2; 
+ set VCG01.bRunTimer to 1; 
+ EnablePlayerControls 0 0 0 0 1 ; enable looking 
+ DisablePlayerControls 1 1 1 1 0 0 1 ; disable everything but looking 
+ player.addscriptpackage VCG01PlayerSection0 
+  
+ ; note that the name is incorrect - the fade is from white now. 
+ RemoveImageSpaceModifier WhiteISFX; 
+ ApplyImageSpaceModifier VCG01FadeInFromBlackISFX * 
+  
+ ; Set door to Doc's house to not work initially 
+ GSDocMitchellHouseIntDoorREF.setDestroyed 1 
+  
+ ; remove pip-boy 
+ Player.RemoveItem Pipboy 1 1 
+ Player.RemoveItem PipboyGlove 1 1
+
+### Stage 1
+set VCG01.fTimer to 2.8;
+
+### Stage 3
+; doc speaks 
+ DocMitchellREF.SayTo player VCG01Intro
+
+### Stage 5
+; player tries to get up 
+ player.addscriptpackage VCG01PlayerSection1 
+ ApplyImageSpaceModifier VCG01PlayerStrainISFX 
+ set VCG01.fTimer to 3.25; 
+ 
+
+### Stage 7
+; play looping bedsit anim 
+ player.addscriptpackage vcg01playersection1 ;this is the second time we call this - it triggers the OnChange animation 
+ set VCG01.fTimer to 0
+
+### Stage 8
+;Doc Speaks again - easy there. 
+ DocMitchellREF.SayTo player VCG01Intro 
+ set VCG01.fTimer to 2; 
+ 
+
+### Stage 9
+;player.addscriptpackage vcg01playersection1 ;this is the second time we call this - it triggers the OnChange animation
+
+### Stage 10
+; player chooses his name 
+ GetPlayerName; 
+ set VCG01.bRunTimer to 1; 
+ set VCG01.fTimer to 1;
+
+### Stage 15
+; "wouldn't have picked that name" 
+ DocMitchellREF.SayTo player VCG01Intro
+
+### Stage 17
+; player chooses his sex (handled in VCG01script)
+
+### Stage 20
+; delay after sex change 
+ set VCG01.fTimer to 0.2;
+
+### Stage 25
+; doc resumes talking 
+ DocMitchellREF.SayTo player VCG01Intro
+
+### Stage 30
+; doc hands the player a reflectron 
+ set VCG01.fTimer to 3; 
+ DocMitchellREF.PlayIdle VCG01DocGiveMirror
+
+### Stage 35
+; doc asks how he did 
+ DocMitchellREF.SayTo player VCG01Intro
+
+### Stage 36
+; reflectron UI pops up 
+ ShowRaceMenu
+
+### Stage 37
+;set when the player leaves menu mode
+
+### Stage 40
+; Doc starts talking again 
+ DocMitchellREF.SayTo player VCG01Intro
+
+### Stage 45
+; delay while the player stands 
+ set VCG01.fTimer to 3; 
+ 
+
+### Stage 50
+; Doc speaks - good, now move to the end of the room 
+ DocMitchellREF.SayTo player VCG01Intro 
+  
+ ; turn off the animated cam so the player can look around 
+ player.removescriptpackage 
+  
+ 
+
+### Stage 55
+; player starts walking. enable controls, play tutorial message 
+ DisablePlayerControls 0 1 1 0 0 0 1 
+ EnablePlayerControls 1 0 0 1 1 1 0; only enable movement and looking and 3rd person 
+ AutoDisplayObjectives 1 
+ autosave 
+ SetObjectiveDisplayed VCG01 10 1 
+ setstage CGTutorial 2 ; tutorial message 
+ DocMitchellREF.ResetAI ;walk doc to the tester observation spot. evp doesn't seem to get him out of the chair. 
+ 
+
+### Stage 60
+; player reaches destination. doc congratulates him. 
+ DocMitchellREF.SayTo player VCG01Intro 
+ SetObjectiveCompleted VCG01 10 1
+
+### Stage 65
+; vigor tester activated, delay to doc's reaction 
+ set VCG01.fTimer to 1 
+ SetObjectiveCompleted VCG01 30 1 
+ VCG01VigorTesterREF.SetDestroyed 1
+
+### Stage 70
+; doc reacts to the player's score 
+ DocMitchellREF.SayTo player VCG01DocReactions 
+ 
+
+### Stage 75
+; Doc says let's go to the next room to run some more tests 
+ ; DEMO: COMMENTING OUT and skipping stage 
+ ;DocMitchellREF.SayTo player VCG01Intro 
+ SetStage VCG01 76 
+ ; END DEMO
+
+### Stage 76
+; Doc moves to the living room and says try to get the skull 
+ ;; DEMO CODE - skip skull test 
+ setstage vcg01 79 
+ ; commenting out for demo 
+ ;DocMitchellREF.evp; 
+ ;DocMitchellREF.SayTo player VCG01Intro 
+ ;; END DEMO
+
+### Stage 78
+; delay between skull reaction and psych intro 
+ set VCG01.fTimer to 8.0
+
+### Stage 79
+; Doc says let's do a psych test. 
+ ; Doc says let's go over to the couch and do the psych exam 
+ DocMitchellREF.Look Player 
+ DocMitchellREF.SayTo Player VCG01DocPsychIntro;
+
+### Stage 80
+; Doc heads to the exam area and sits down 
+ DocMitchellREF.StopLook player 
+ DocMitchellREF.evp; 
+ SetObjectiveDisplayed VCG01 40 1
+
+### Stage 85
+; Delay before showing tag skill screen 
+ set VCG01.fTimer to 1.0; 
+ set VCG01.bRunTimer to 1;
+
+### Stage 90
+; show tag skills 
+ SetTagSkills 3 1; 
+ set VCG01.fTimer to 1;
+
+### Stage 95
+DocMitchellREF.SayTo player VCG01DocTraitIntro
+
+### Stage 98
+; delay before trait screen 
+ set VCG01.fTimer to 1.0
+
+### Stage 100
+; bring up trait UI 
+ ;ShowTraitSelectMenu; 
+ ;set VCG01.fTimer to 1.0 
+ set VCG01.fTimer to 0.0
+
+### Stage 102
+ShowTraitMenu; 
+ set VCG01.fTimer to 1.0;
+
+### Stage 105
+DocMitchellREF.SayTo player VCG01DocFarewellTransition
+
+### Stage 110
+; Doc walks to the exit 
+ DocMitchellREF.evp 
+ SetObjectiveDisplayed VCG01 50 1; 
+ DisablePlayerControls 1 1 1 1 1 1 1 
+ EnablePlayerControls 1 0 0 1 1 1 0; only enable movement, looking, 3rd person, pip-boy, rollover text 
+ 
+
+### Stage 115
+; Doc starts a conversation 
+ DocMitchellREF.evp
+
+### Stage 200
+Set GameHour to 8 
+ AutoDisplayObjectives 0 
+ StopQuest VCG01 
+ StartQuest VMQ01 
+ StartQuest VCG04 ; Character Revision enabled 
+ Setstage VMQ01 10 
+ AddAchievement 31

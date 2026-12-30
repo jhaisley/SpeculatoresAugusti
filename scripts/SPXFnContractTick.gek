@@ -1,0 +1,96 @@
+scn SPXFnContractTick
+; UDF, called every 0.5 s for each contract by SPXContractsScript.
+; Active: remember when the target last detected the player; on death, snapshot the time and the
+; NCR infamy from just before. Judged 10 s after the death: clean only if NCR infamy did not rise,
+; the player was not in combat from 10 s before the kill until now, and the target had not
+; detected the player in the 10 s before the kill.
+; Kimball (7): vanilla records how Arizona Killer ended in VStoryEventKimballAssassination (3 killed
+; undetected, 4 detected), so that decides; if he died some other way, the usual check after 60 s.
+; Oliver (11): a battle contract. Dead at all is clean; if vanilla lets him retreat
+; (VHDLegionBattle.OliverBattleState 9) while alive, the contract closes loud.
+; Moore (12): vanilla disables her when the NCR questline fails; disabled while alive voids the
+; contract (state 5, no pay, objective hidden).
+short iKey
+short iState
+short bClean
+short iWhy
+ref rTarget
+float fKill
+float fAge
+float fBefore
+float fInfamy
+float fDetect
+float fWindow
+
+Begin Function {iKey}
+	let iState := SPXContractsData.aState[iKey]
+	let rTarget := SPXContractsData.aRef[iKey]
+	if iState == 1
+		if iKey == 12
+			if rTarget.GetDead == 0 && rTarget.GetDisabled
+				let SPXContractsData.aState[iKey] := 5
+				SetObjectiveDisplayed SPXContracts 130 0
+				MessageEx "Contract void: Colonel Moore has been recalled to California."
+				return
+			endif
+		endif
+		if iKey == 11
+			if rTarget.GetDead == 0 && VHDLegionBattle.OliverBattleState == 9
+				call SPXFnContractPay iKey 0
+				return
+			endif
+		endif
+		if rTarget.GetDead == 0
+			if rTarget.GetDetected player
+				let SPXContractsData.aDetectTime[iKey] := SPXContractsData.fNow
+			endif
+		else
+			let SPXContractsData.aKillTime[iKey] := SPXContractsData.fNow
+			let SPXContractsData.aInfamyBefore[iKey] := SPXContractsData.fInfamyPrev
+			let SPXContractsData.aState[iKey] := 2
+		endif
+	elseif iState == 2
+		let fKill := SPXContractsData.aKillTime[iKey]
+		set fAge to SPXContractsData.fNow - fKill
+		if iKey == 11
+			call SPXFnContractPay iKey 1
+			return
+		endif
+		if iKey == 7
+			if VStoryEventKimballAssassination == 3
+				call SPXFnContractPay iKey 1
+				return
+			elseif VStoryEventKimballAssassination == 4
+				call SPXFnContractPay iKey 0
+				return
+			elseif fAge < 60
+				return
+			endif
+		endif
+		if fAge >= 10
+			let fBefore := SPXContractsData.aInfamyBefore[iKey]
+			let fDetect := SPXContractsData.aDetectTime[iKey]
+			set fInfamy to GetReputation RepNVNCR 0
+			set fWindow to fKill - 10
+			set iWhy to 0
+			if fInfamy > fBefore
+				set iWhy to iWhy + 1
+			endif
+			if SPXContractsData.fLastCombat >= fWindow
+				set iWhy to iWhy + 2
+			endif
+			if fDetect >= fWindow
+				set iWhy to iWhy + 4
+			endif
+			set bClean to 0
+			if iWhy == 0
+				set bClean to 1
+			endif
+			set SPXContractsData.iJudgedKey to iKey + 1
+			set SPXContractsData.iJudgedWhy to iWhy
+			set SPXContractsData.fJudgedBefore to fBefore
+			set SPXContractsData.fJudgedAfter to fInfamy
+			call SPXFnContractPay iKey bClean
+		endif
+	endif
+End

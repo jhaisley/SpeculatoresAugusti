@@ -1,0 +1,21 @@
+scn SPXVesperJournalScript
+; Object script on Vesper's Field Journal (loot). Notes can't sit in an inventory, so the journal is
+; an item that hands over the note when the player takes it, plus a loose page for each thing she
+; tracked: Iron Order (Lieutenant Hayes dead), The Tin Sheriff (Primm Slim reprogrammed, SPXIronTin),
+; The Broken Wing (Lieutenant Gorobets dead), The Night Train (monorail destroyed, SPXMonorailLegion).
+
+Begin OnAdd player
+	AddNote SPXNoteVesperJournal
+	if PrimmHayesREF.GetDead
+		AddNote SPXNoteVesperJournal3
+	endif
+	if SPXIronTin
+		AddNote SPXNoteVesperJournal5
+	endif
+	if LieutenantGorobetsRef.GetDead
+		AddNote SPXNoteVesperJournal4
+	endif
+	if SPXMonorailLegion || VMS08.bMonorailDestroyed
+		AddNote SPXNoteVesperJournal6
+	endif
+End

@@ -1,0 +1,19 @@
+scn SPXFnTestKitOffer
+; (Test Kit) terminal, Contracts page: offer contract iKey (0 Ghost .. 13 Graham) if it isn't yet.
+
+short iKey
+float fState
+
+Begin Function {iKey}
+	if SPXContractsData.iCount < 14
+		MessageEx "Contracts aren't set up yet: finish the Speculator start first."
+		return
+	endif
+	let fState := SPXContractsData.aState[iKey]
+	if fState
+		MessageEx "That contract is already offered (state %g)." fState
+	else
+		call SPXFnContractOffer iKey
+		MessageEx "Contract offered."
+	endif
+End

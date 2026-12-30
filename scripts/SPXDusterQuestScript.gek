@@ -1,0 +1,18 @@
+scn SPXDusterQuestScript
+; Quest SPXDusterQuest: shared runtime state (no GameMode logic). Compiled FIRST so the UDFs and
+; SPXMainScript can all read it without a circular compile dependency.
+; Gray Man masking storage:
+short bMasked
+float fNCRNeg
+float fNCRPos
+float fLegNeg
+float fLegPos
+short bMaskSuspended
+ref rSuspendCell
+; Shadow of Rome + Animal Friend dog bookkeeping: array of [dogRef, snifferFaction]
+array_var aDogs
+short bDogHintShown
+; Gray Man drift (SPXFnGrayDrift): GameDaysPassed at the last drift step
+float fDriftLastDay
+; Signet truce (SPXFnSignetTruce): array of [actorRef, original Aggression] for Legion made unaggressive
+array_var aTruce

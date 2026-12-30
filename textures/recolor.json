@@ -1,0 +1,318 @@
+{
+  "_doc": "source = path under textures/_src (extracted by bsa_extract.py). output = Data-relative path. recipe = function in recolor.py.",
+  "jobs": [
+    {
+      "key": "pugio_matte_black",
+      "source": "textures/weapons/1handmelee/1stpersoncombatknife.dds",
+      "output": "textures/spx/weapons/pugio/pugio.dds",
+      "recipe": "matte_black"
+    },
+    {
+      "key": "silentium_body",
+      "source": "textures/weapons/2handrifle/huntingrifle.dds",
+      "output": "textures/spx/weapons/silentium/silentium.dds",
+      "recipe": "black_burlap"
+    },
+    {
+      "key": "silentium_mods",
+      "source": "textures/weapons/2handrifle/huntingriflemods.dds",
+      "output": "textures/spx/weapons/silentium/silentiummods.dds",
+      "recipe": "matte_black"
+    },
+    {
+      "key": "silentium_scope",
+      "source": "textures/weapons/2handrifle/huntingriflescope.dds",
+      "output": "textures/spx/weapons/silentium/silentiumscope.dds",
+      "recipe": "matte_black"
+    },
+    {
+      "key": "silentium_clip",
+      "source": "textures/weapons/2handrifle/huntingrifleclip.dds",
+      "output": "textures/spx/weapons/silentium/silentiumclip.dds",
+      "recipe": "matte_black"
+    },
+    {
+      "key": "venenum_black",
+      "source": "textures/weapons/1handmelee/throwingknife_d.dds",
+      "output": "textures/spx/weapons/venenum/venenum_d.dds",
+      "recipe": "matte_black"
+    },
+    {
+      "key": "cestus_dark_iron_1st",
+      "source": "textures/weapons/hand2hand/1stpersonspikedknuckles.dds",
+      "output": "textures/spx/weapons/cestus/1stpersoncestus.dds",
+      "recipe": "dark_iron"
+    },
+    {
+      "key": "cestus_dark_iron",
+      "source": "textures/weapons/hand2hand/spikedknuckles.dds",
+      "output": "textures/spx/weapons/cestus/cestus.dds",
+      "recipe": "dark_iron"
+    },
+    {
+      "key": "cuirass_base",
+      "source": "textures/armor/legion/legionbase.dds",
+      "output": "textures/spx/armor/cuirass/cuirassbase.dds",
+      "recipe": "black_crimson"
+    },
+    {
+      "key": "cuirass_acc",
+      "source": "textures/armor/legion/legionacc.dds",
+      "output": "textures/spx/armor/cuirass/cuirassacc.dds",
+      "recipe": "black_crimson"
+    },
+    {
+      "key": "cuirass_cloak",
+      "source": "textures/armor/legion/lecloak.dds",
+      "output": "textures/spx/armor/cuirass/cuirasscloak.dds",
+      "recipe": "black_crimson"
+    },
+    {
+      "key": "duster_jacket",
+      "source": "textures/nvdlc04/armor/ulysses/ujacketjacket21_d.dds",
+      "output": "textures/spx/armor/duster/dusterjacket_d.dds",
+      "recipe": "duster_gray",
+      "regions": [
+        {
+          "rect": [
+            0.351,
+            0.293,
+            0.467,
+            0.395
+          ],
+          "erase_warm": true
+        },
+        {
+          "rect": [
+            0.36,
+            0.3,
+            0.458,
+            0.387
+          ],
+          "text": "29",
+          "font": "impact.ttf",
+          "mirror": true,
+          "paint": "stencil_crimson",
+          "weathered": 0.6,
+          "opacity": 0.9,
+          "shade_from_result": true
+        },
+        {
+          "rect": [
+            0.338,
+            0.418,
+            0.374,
+            0.454
+          ],
+          "shape": "bull",
+          "paint": "faded_crimson",
+          "weathered": 0.45,
+          "opacity": 0.85
+        },
+        {
+          "rect": [
+            0.285,
+            0.205,
+            0.52,
+            0.224
+          ],
+          "paint": "faded_crimson",
+          "weathered": 0.5,
+          "opacity": 0.8
+        }
+      ]
+    },
+    {
+      "key": "duster_outfit",
+      "source": "textures/nvdlc04/armor/ulysses/uoutfit_d.dds",
+      "output": "textures/spx/armor/duster/dusteroutfit_d.dds",
+      "recipe": "duster_gray"
+    },
+    {
+      "key": "duster_jacket_recon",
+      "source": "textures/nvdlc04/armor/ulysses/ujacketjacket21_d.dds",
+      "output": "textures/spx/armor/dusterrecon/dusterreconjacket_d.dds",
+      "recipe": "duster_black",
+      "regions": [
+        {
+          "rect": [
+            0.351,
+            0.293,
+            0.467,
+            0.395
+          ],
+          "erase_warm": true
+        },
+        {
+          "rect": [
+            0.36,
+            0.3,
+            0.458,
+            0.387
+          ],
+          "text": "29",
+          "font": "impact.ttf",
+          "mirror": true,
+          "paint": "stencil_crimson",
+          "weathered": 0.6,
+          "opacity": 0.9,
+          "shade_from_result": true
+        },
+        {
+          "rect": [
+            0.338,
+            0.418,
+            0.374,
+            0.454
+          ],
+          "shape": "bull",
+          "paint": "faded_crimson",
+          "weathered": 0.45,
+          "opacity": 0.85
+        },
+        {
+          "rect": [
+            0.285,
+            0.205,
+            0.52,
+            0.224
+          ],
+          "paint": "faded_crimson",
+          "weathered": 0.5,
+          "opacity": 0.8
+        }
+      ]
+    },
+    {
+      "key": "duster_outfit_recon",
+      "source": "textures/nvdlc04/armor/ulysses/uoutfit_d.dds",
+      "output": "textures/spx/armor/dusterrecon/dusterreconoutfit_d.dds",
+      "recipe": "duster_black"
+    },
+    {
+      "key": "cowl_smoked",
+      "source": "textures/armor/headgear/headwrap01.dds",
+      "output": "textures/spx/armor/cowl/cowl.dds",
+      "recipe": "cowl_smoked"
+    },
+    {
+      "key": "tent_sunbleached",
+      "source": "textures/architecture/legion/nv_legiotent_d.dds",
+      "output": "textures/spx/architecture/tent/spxtent_d.dds",
+      "recipe": "sunbleached_canvas"
+    },
+    {
+      "key": "vesper_coat",
+      "source": "textures/armor/combatranger/combatranger.dds",
+      "output": "textures/spx/armor/vesper/vespercoat.dds",
+      "recipe": "charcoal"
+    },
+    {
+      "key": "vesper_helmet",
+      "source": "textures/armor/combatranger/crhelmet.dds",
+      "output": "textures/spx/armor/vesper/vesperhelmet.dds",
+      "recipe": "charcoal"
+    },
+    {
+      "key": "bos_guard_body",
+      "source": "textures/armor/powerarmor/powerarmorbody.dds",
+      "output": "textures/spx/bos/guardbody.dds",
+      "recipe": "soot_iron",
+      "regions": [
+        {
+          "rect": [
+            0.53,
+            0.18,
+            0.77,
+            0.2
+          ],
+          "paint": "crimson",
+          "weathered": 0.5
+        },
+        {
+          "rect": [
+            0.033,
+            0.371,
+            0.358,
+            0.392
+          ],
+          "paint": "crimson",
+          "weathered": 0.5
+        }
+      ]
+    },
+    {
+      "key": "bos_guard_helmet",
+      "source": "textures/armor/headgear/powerarmorhelmet.dds",
+      "output": "textures/spx/bos/guardhelmet.dds",
+      "recipe": "soot_iron",
+      "regions": [
+        {
+          "rect": [
+            0.3,
+            0.293,
+            0.6,
+            0.349
+          ],
+          "paint": "amber_red",
+          "dark_only": 0.25
+        }
+      ]
+    },
+    {
+      "key": "bos_elder_body",
+      "source": "textures/armor/powerarmor/powerarmorbody.dds",
+      "output": "textures/spx/bos/elderbody.dds",
+      "recipe": "soot_iron",
+      "regions": [
+        {
+          "rect": [
+            0.53,
+            0.18,
+            0.77,
+            0.2
+          ],
+          "paint": "crimson",
+          "weathered": 0.3
+        },
+        {
+          "rect": [
+            0.033,
+            0.371,
+            0.358,
+            0.415
+          ],
+          "paint": "crimson",
+          "weathered": 0.3
+        }
+      ]
+    },
+    {
+      "key": "bos_elder_helmet",
+      "source": "textures/armor/headgear/powerarmorhelmet.dds",
+      "output": "textures/spx/bos/elderhelmet.dds",
+      "recipe": "soot_iron",
+      "regions": [
+        {
+          "rect": [
+            0.3,
+            0.293,
+            0.6,
+            0.349
+          ],
+          "paint": "amber_red_heavy",
+          "dark_only": 0.32
+        },
+        {
+          "rect": [
+            0.434,
+            0.085,
+            0.465,
+            0.5
+          ],
+          "paint": "bronze"
+        }
+      ]
+    }
+  ]
+}

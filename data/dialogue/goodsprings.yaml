@@ -1,0 +1,85 @@
+# Doc Mitchell and Sunny Smiles (Goodsprings). Verbatim from design doc.
+
+- id: SPXDocRecovery
+  speaker: DocMitchell
+  topic: GREETING
+  conditions: [SpeculatorStart, NonLegionGear, NotDocResolved]
+  text: "Well, now. Look at you—walkin' around like the Mojave didn't just try to chew you up. Wait a minute... hold still a second, would you? Funny thing. Could've sworn I wrapped that temple tight before you stumbled out of here. And you're standin' a sight straighter than a fella who took lead to the brainpan an hour ago."
+  note: "Stage direction (He leans in, squinting at your hairline and neck.) is not spoken; omitted from subtitle."
+  choices: [SPXDocChoiceMedicine, SPXDocChoiceSpeech, SPXDocChoiceGaze, SPXDocChoiceDismiss]
+
+- id: SPXDocChoiceMedicine
+  speaker: DocMitchell
+  topic: SPXDocChoiceMedicine
+  type: choice
+  check: {skill: Medicine, value: 35}
+  prompt: "Field dressing gave me a headache, Doc. Pulled it off once the swelling dropped."
+  text: "Hmph. Well, I suppose some folks just got skulls thick enough to disappoint a bullet. Still—don't go pickin' fights till the vertigo wears off. Wouldn't want my handiwork going to waste."
+  result: "set SPXMain.iDocState to 1 ; cover intact, normal services"
+
+- id: SPXDocChoiceSpeech
+  speaker: DocMitchell
+  topic: SPXDocChoiceSpeech
+  type: choice
+  check: {skill: Speech, value: 40}
+  prompt: "Must've been a bad memory. Maybe the concussion got both of us."
+  text: "Maybe so. My eyes ain't what they were back in the vault, either. Just... take care of yourself out there, son. Folks around here are already nervous enough."
+  result: "set SPXMain.iDocState to 2 ; cover intact, minor unease"
+
+- id: SPXDocChoiceGaze
+  speaker: DocMitchell
+  topic: SPXDocChoiceGaze
+  type: choice
+  check: {perk: SPXPerkInquisitorsGaze}
+  prompt: "You did a fine job, Doctor. Better if we both forget who walked down those stairs."
+  text: "...Fair enough. Plenty of ghosts in Goodsprings already. I'll keep my eyes on my patients."
+  result: "set SPXMain.iDocState to 3 ; never asks again"
+
+- id: SPXDocChoiceDismiss
+  speaker: DocMitchell
+  topic: SPXDocChoiceDismiss
+  type: choice
+  prompt: "I'm fine. Mind your own business."
+  text: "All right, all right. No need to bite my head off. Just seems awful strange, that's all..."
+  result: "set SPXMain.iDocState to 4 ; guarded greeting afterward"
+
+- id: SPXDocGuarded
+  speaker: DocMitchell
+  topic: GREETING
+  conditions: [SpeculatorStart, DocGuarded]
+  text: "Just seems awful strange, that's all..."
+  note: "Guarded one-liner after the dismissive branch. Short reuse of his own line; replace if you want a different one."
+
+- id: SPXSunnyGrowl
+  speaker: SunnySmiles
+  topic: GREETING
+  conditions: [SpeculatorStart, NotSunnyResolved]
+  text: "Easy, girl. Easy. Huh. She usually doesn't fuss over travelers unless they smell like powder or coyotes. You just walk in from the ridge, friend? Thought I saw someone headin' toward the brush past the fence a while back—looked like that courier Doc Mitchell just patched up."
+  note: "Cheyenne growls (NPCDogGrowl) as Sunny greets you: SPXFnReactDialogue, GREETING branch."
+  choices: [SPXSunnyChoiceSurvival, SPXSunnyChoiceSneak, SPXSunnyChoiceLie]
+
+- id: SPXSunnyChoiceSurvival
+  speaker: SunnySmiles
+  topic: SPXSunnyChoiceSurvival
+  type: choice
+  check: {skill: Survival, value: 35}
+  prompt: "Coyote carcass up by the scrub. Probably stepped right in the blood."
+  text: "Yeah... that'd do it. Lot of scavengers hangin' around the graveyard lately. Keep your eyes open out there."
+  result: "set SPXMain.iSunnyState to 1"
+
+- id: SPXSunnyChoiceSneak
+  speaker: SunnySmiles
+  topic: SPXSunnyChoiceSneak
+  type: choice
+  check: {skill: Sneak, value: 40}
+  prompt: "Didn't see him. Might've caught the road south before I passed."
+  text: "Guess he was in a hurry to put Goodsprings behind him. Can't say I blame him after getting shot in the head. Funny, though—you walk more like a caravan guard than a mailman."
+  result: "set SPXMain.iSunnyState to 2"
+
+- id: SPXSunnyChoiceLie
+  speaker: SunnySmiles
+  topic: SPXSunnyChoiceLie
+  type: choice
+  prompt: "Wrong guy. I'm heading for Primm."
+  text: "Suit yourself. Just don't go wanderin' off the road behind the saloon. Cheyenne's got a good nose for trouble."
+  result: "set SPXMain.iSunnyState to 3 ; Cheyenne growls near player in Goodsprings (SPXReactScript)"

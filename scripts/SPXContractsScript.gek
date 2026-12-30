@@ -1,0 +1,181 @@
+scn SPXContractsScript
+; Quest SPXContracts (start game enabled, runs every 0.5 s): the Speculator's contracts.
+; Tier 1 (Ghost, Hayes, Haggerty) is offered once the Speculator start is done; tier 2 (Andy,
+; Gorobets, Polatli) once tier 1 is closed; tier 3 (Vesper, the Ranger counter-agent) once tier 2 is;
+; tier 2b (Boyd, Hsu, Hanlon, Moore) once tier 2 is; tier 3 (Vesper) once 2b is;
+; tier 4 (Kimball and Graham, the finale with Cato Hostilius, and Oliver in the final battle) once Vesper is. Saves that reached tier 3 or 4
+; before tier 2b existed get it alongside.
+; Primus Speculator: a tent resupply every 72 hours, and the ring clears Legion infamy while worn.
+; State lives on SPXContractsData.
+
+short bInit
+short iTier
+short iKey
+short bDone
+float fNever
+
+Begin GameMode
+	if SPXMain.bSpeculator == 0
+		return
+	endif
+	if bInit == 0
+		let SPXContractsData.aRef := ar_List vMORangerGhostREF, PrimmHayesREF, LtHaggertyREF, RangerAndyREF, LieutenantGorobetsRef, CFHMajorPolatliREF, SPXVesperREF, VHDKimballREF, LieutenantBoydREF, ColonelHsuREF, ChiefHanlonRef, VHDGeneralOliverREF, VHDColonelMooreREF, VHDCaptainGrahamREF
+		let SPXContractsData.aState := ar_List 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+		let SPXContractsData.aKillTime := ar_List 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+		let SPXContractsData.aInfamyBefore := ar_List 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+		let SPXContractsData.aDetectTime := ar_List -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100
+		set SPXContractsData.iCount to 14
+		set SPXContractsData.fLastCombat to -100
+		set SPXContractsData.fInfamyPrev to GetReputation RepNVNCR 0
+		set bInit to 1
+	endif
+	; saves from before Vesper (contract 7) have six contracts
+	if SPXContractsData.iCount == 6
+		ar_Append SPXContractsData.aRef SPXVesperREF
+		ar_Append SPXContractsData.aState 0
+		ar_Append SPXContractsData.aKillTime 0
+		ar_Append SPXContractsData.aInfamyBefore 0
+		set fNever to -100
+		ar_Append SPXContractsData.aDetectTime fNever
+		set SPXContractsData.iCount to 7
+	endif
+	; saves from before the finale (contract 8) have seven
+	if SPXContractsData.iCount == 7
+		ar_Append SPXContractsData.aRef VHDKimballREF
+		ar_Append SPXContractsData.aState 0
+		ar_Append SPXContractsData.aKillTime 0
+		ar_Append SPXContractsData.aInfamyBefore 0
+		set fNever to -100
+		ar_Append SPXContractsData.aDetectTime fNever
+		set SPXContractsData.iCount to 8
+	endif
+	; saves from before tier 2b (Boyd, Hsu, Hanlon) have eight
+	if SPXContractsData.iCount == 8
+		ar_Append SPXContractsData.aRef LieutenantBoydREF
+		ar_Append SPXContractsData.aRef ColonelHsuREF
+		ar_Append SPXContractsData.aRef ChiefHanlonRef
+		set fNever to -100
+		set iKey to 0
+		while iKey < 3
+			ar_Append SPXContractsData.aState 0
+			ar_Append SPXContractsData.aKillTime 0
+			ar_Append SPXContractsData.aInfamyBefore 0
+			ar_Append SPXContractsData.aDetectTime fNever
+			set iKey to iKey + 1
+		loop
+		set SPXContractsData.iCount to 11
+		if iTier >= 3
+			call SPXFnContractOffer 8
+			call SPXFnContractOffer 9
+			call SPXFnContractOffer 10
+		endif
+	endif
+	; saves from before Oliver (contract 12) have eleven
+	if SPXContractsData.iCount == 11
+		ar_Append SPXContractsData.aRef VHDGeneralOliverREF
+		ar_Append SPXContractsData.aState 0
+		ar_Append SPXContractsData.aKillTime 0
+		ar_Append SPXContractsData.aInfamyBefore 0
+		set fNever to -100
+		ar_Append SPXContractsData.aDetectTime fNever
+		set SPXContractsData.iCount to 12
+		if iTier == 4
+			call SPXFnContractOffer 11
+		endif
+	endif
+	; saves from before Moore and Graham (contracts 13 and 14) have twelve
+	if SPXContractsData.iCount == 12
+		ar_Append SPXContractsData.aRef VHDColonelMooreREF
+		ar_Append SPXContractsData.aRef VHDCaptainGrahamREF
+		set fNever to -100
+		set iKey to 0
+		while iKey < 2
+			ar_Append SPXContractsData.aState 0
+			ar_Append SPXContractsData.aKillTime 0
+			ar_Append SPXContractsData.aInfamyBefore 0
+			ar_Append SPXContractsData.aDetectTime fNever
+			set iKey to iKey + 1
+		loop
+		set SPXContractsData.iCount to 14
+		if iTier >= 3
+			call SPXFnContractOffer 12
+		endif
+		if iTier == 4
+			call SPXFnContractOffer 13
+		endif
+	endif
+
+	set SPXContractsData.fNow to SPXContractsData.fNow + GetSecondsPassed
+	if player.IsInCombat
+		set SPXContractsData.fLastCombat to SPXContractsData.fNow
+	endif
+
+	if iTier == 0
+		; wait until the start sequence (menus, kit, intro message) has finished
+		if GetQuestRunning SPXStart
+			return
+		endif
+		call SPXFnContractOffer 0
+		call SPXFnContractOffer 1
+		call SPXFnContractOffer 2
+		set iTier to 1
+	elseif iTier == 1
+		let bDone := call SPXFnContractResolved 0 2
+		if bDone
+			call SPXFnContractOffer 3
+			call SPXFnContractOffer 4
+			call SPXFnContractOffer 5
+			set iTier to 2
+		endif
+	elseif iTier == 2
+		let bDone := call SPXFnContractResolved 3 5
+		if bDone
+			call SPXFnContractOffer 8
+			call SPXFnContractOffer 9
+			call SPXFnContractOffer 10
+			call SPXFnContractOffer 12
+			set iTier to 5
+		endif
+	elseif iTier == 5
+		let bDone := call SPXFnContractResolved 8 10
+		if bDone
+			let bDone := call SPXFnContractResolved 12 12
+		endif
+		if bDone
+			call SPXFnContractOffer 6
+			set iTier to 3
+		endif
+	elseif iTier == 3
+		let bDone := call SPXFnContractResolved 6 6
+		if bDone
+			call SPXFnContractOffer 7
+			call SPXFnContractOffer 11
+			call SPXFnContractOffer 13
+			set iTier to 4
+		endif
+	endif
+
+	; ---------------- Primus Speculator
+	if player.HasPerk SPXPerkPrimus
+		if GameDaysPassed >= SPXContractsData.fPrimusDay
+			SPXCache1REF.AddItem SPXAmmo308Subsonic 20 1
+			SPXCache1REF.AddItem NVHealingPowder 2 1
+			SPXCache1REF.AddItem StealthBoy 1 1
+			SPXCache1REF.AddItem SPXWeapVenenum 3 1
+			set SPXContractsData.fPrimusDay to GameDaysPassed + 3
+			MessageEx "Your footlocker at the tent behind Goodsprings has been quietly refilled."
+		endif
+		if player.GetEquipped SPXSignetRing
+			if GetReputation RepNVCaesarsLegion 0 > 0   ; index 0 is infamy, 1 is fame
+				SetReputation RepNVCaesarsLegion 0 0
+			endif
+		endif
+	endif
+
+	set iKey to 0
+	while iKey < SPXContractsData.iCount
+		call SPXFnContractTick iKey
+		set iKey to iKey + 1
+	loop
+	set SPXContractsData.fInfamyPrev to GetReputation RepNVNCR 0
+End

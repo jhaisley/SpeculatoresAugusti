@@ -1,0 +1,80 @@
+scn SPXFnSignetTruce
+; UDF, called each tick by SPXMainScript. While the player wears the Signet Ring of Augustus, every
+; Legion soldier or Legion hound fighting the player stands down: the seal outranks any quarrel.
+; Stopping combat alone isn't enough (an actor the player attacked picks the fight up again within a
+; quarter second), so each one is also made unaggressive. Its own Aggression comes back when the ring
+; comes off, or when it dies or is no longer in the player's cell.
+; Scans NPCs (form type 42) and creatures (43) in the loaded cells, only while the player is in combat.
+ref rActor
+short iType
+short bRing
+short bKeep
+short bKnown
+float fAggr
+array_var aList
+array_var aKeep
+array_var aEntry
+array_var aPair
+
+Begin Function {bRing}
+	if eval (ar_Size SPXDusterQuest.aTruce) < 0
+		let SPXDusterQuest.aTruce := ar_Construct "array"
+	endif
+
+	; give back the Aggression of actors we calmed, once the ring is off or they are gone
+	let aList := SPXDusterQuest.aTruce
+	let aKeep := ar_Construct "array"
+	foreach aEntry <- aList
+		let aPair := aEntry["value"]
+		let rActor := aPair[0]
+		let fAggr := aPair[1]
+		set bKeep to 0
+		if bRing && rActor
+			if rActor.GetDead == 0 && rActor.GetInSameCell player
+				set bKeep to 1
+			endif
+		endif
+		if bKeep
+			ar_Append aKeep aPair
+		elseif rActor
+			rActor.SetAV Aggression fAggr
+		endif
+	loop
+	let SPXDusterQuest.aTruce := aKeep
+
+	if bRing == 0 || player.IsInCombat == 0
+		return
+	endif
+
+	set iType to 42
+	while iType <= 43
+		set rActor to GetFirstRef iType 1
+		while rActor
+			if rActor.GetDead == 0 && rActor.IsInCombat
+				if rActor.GetInFaction VCaesarsLegionFaction || rActor.GetInFaction VCaesarsLegionSnifferFaction
+					if rActor.GetCombatTarget == player
+						set bKnown to 0
+						foreach aEntry <- aKeep
+							let aPair := aEntry["value"]
+							if eval (aPair[0] == rActor)
+								set bKnown to 1
+								break
+							endif
+						loop
+						if bKnown == 0
+							set fAggr to rActor.GetBaseAV Aggression
+							let aPair := ar_List rActor, fAggr
+							ar_Append aKeep aPair
+						endif
+						rActor.SetAV Aggression 0
+						rActor.StopCombatAlarmOnActor
+						rActor.StopCombat
+					endif
+				endif
+			endif
+			set rActor to GetNextRef
+		loop
+		set iType to iType + 1
+	loop
+	let SPXDusterQuest.aTruce := aKeep
+End

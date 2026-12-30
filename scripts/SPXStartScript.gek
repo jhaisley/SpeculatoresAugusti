@@ -1,0 +1,107 @@
+scn SPXStartScript
+; Quest SPXStart (start game enabled). On a new game it replaces Doc Mitchell's intro (VCG01):
+; the player wakes in the Legion tent behind the Goodsprings gas station, runs character creation
+; there (name, race, SPECIAL, tag skills, traits), gets the Speculator's kit and Legion fame, and
+; sees the intro message. On an existing save it stops without doing anything.
+; GameMode does not run while a menu is open, so each menu opens only after the previous one closes.
+
+short iStep
+float fTimer
+float fLegionFame
+
+Begin GameMode
+	if iStep == 0
+		; the intro movie quest (VCG00) puts up a white screen; VCG01's first stage stops VCG00 and
+		; clears it. Wait for that hand-over, or the white screen stays up over every menu.
+		if GetQuestRunning VCG00
+			return
+		endif
+		; a new game starts in Doc Mitchell's house with VCG01 running and the Pip-Boy removed
+		if GetQuestRunning VCG01 == 0 || GetStage VCG01 >= 200
+			StopQuest SPXStart
+			return
+		endif
+		set fLegionFame to 25
+		StopQuest VCG01
+		RemoveImageSpaceModifier WhiteISFX
+		; VCG01's stage 0 also starts a fade in from white; menus pause game time, so it would
+		; freeze white over the creation menus
+		RemoveImageSpaceModifier VCG01FadeInFromBlackISFX
+		; keep VCG01's wake-up package (lying idle plus the animated camera): the player wakes on the
+		; tent's bedroll and gets up after the menus. Removing it now leaves the camera rolled sideways.
+		DisablePlayerControls 1 1 1 0 0 0 1
+		player.MoveTo SPXTentMarkerREF
+		player.AddScriptPackage VCG01PlayerSection0
+		set fTimer to 1.5
+		set iStep to 1
+		return
+	endif
+
+	if fTimer > 0
+		set fTimer to fTimer - GetSecondsPassed
+		return
+	endif
+
+	if iStep == 1
+		GetPlayerName
+		set iStep to 2
+	elseif iStep == 2
+		ShowRaceMenu
+		set iStep to 3
+	elseif iStep == 3
+		ShowLoveTesterMenuParams 40
+		set iStep to 4
+	elseif iStep == 4
+		SetTagSkills 3 1
+		set iStep to 5
+	elseif iStep == 5
+		ShowTraitMenu
+		set iStep to 6
+	elseif iStep == 6
+		player.AddItem Pipboy 1 1
+		player.AddItem PipboyGlove 1 1
+		player.EquipItem Pipboy 0 1
+		player.EquipItem PipboyGlove 0 1
+		ResetPipBoyManager
+		GSDocMitchellHouseIntDoorREF.SetDestroyed 0
+
+		player.AddItem SPXArmorDuster 1 1
+		player.AddItem SPXArmorCowl 1 1
+		player.AddItem SPXArmorGoggles 1 1
+		player.AddItem SPXSignetRing 1 1
+		player.AddItem SPXWeapPugio 1 1
+		player.AddItem SPXWeapSilentium 1 1
+		player.AddItem SPXFieldSatchel 1 1
+		; fame first: equipping the duster masks reputation, and fame granted while masked would show
+		AddReputationExact RepNVCaesarsLegion 1 fLegionFame
+		player.EquipItem SPXArmorDuster 0 1
+		player.EquipItem SPXArmorCowl 0 1
+		player.EquipItem SPXArmorGoggles 0 1
+		player.EquipItem SPXSignetRing 0 1
+		player.EquipItem SPXWeapPugio 0 1
+		AddNote SPXNoteSealedOrders
+		player.AddPerk SPXPerkWeaponBonuses
+		set SPXMain.bSpeculator to 1
+		; get up as in vanilla: sit up, then stand
+		player.AddScriptPackage VCG01PlayerSection1
+		set fTimer to 3.25
+		set iStep to 10
+	elseif iStep == 10
+		player.AddScriptPackage VCG01PlayerSection2
+		set fTimer to 3
+		set iStep to 11
+	elseif iStep == 11
+		; ends the animated camera, as VCG01's stage 50 does
+		player.RemoveScriptPackage
+		EnablePlayerControls 1 1 1 1 1 1 1
+		; VCG01's last stage: morning, main quest "They Went That-a-Way", character revision
+		SetStage VCG01 200
+		set fTimer to 2
+		set iStep to 7
+	elseif iStep == 7
+		ShowMessage SPXMsgIntro
+		set iStep to 8
+	elseif iStep == 8
+		StopQuest SPXStart
+	endif
+End

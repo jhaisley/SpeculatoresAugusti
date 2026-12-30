@@ -1,0 +1,1731 @@
+==== ARMO ArmorNVCLPraetorian [000EE480] in FalloutNV.esm
+ArmorNVCLPraetorian "Legion Praetorian Armor" [ARMO:000EE480] = 000EE480
+  Record Header = 
+    Signature = ARMO
+    Data Size = 476
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = ArmorNVCLPraetorian "Legion Praetorian Armor" [ARMO:000EE480]
+    Version Control Info 1 = 1D 5B 16 00
+    Form Version = 15
+    Version Control Info 2 = 09 00
+  EDID - Editor ID = ArmorNVCLPraetorian
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = Legion Praetorian Armor
+  SCRI - Script = CaesarsLegionFactionOutfitWarningScript [SCPT:001264EB]
+  BMDT - Biped Data = 
+    Biped Flags = 001
+      Upper Body = 1
+    General Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = CD CD CD
+  Male = 
+    Biped Model = 
+      MODL - Model Filename = armor\legion\legionPretorian.NIF
+    World Model = 
+      MOD2 - Model Filename = armor\legion\legionGO.NIF
+    ICON - Icon Image = interface\icons\pipboyimages\apparel\apparel_legion_praetorian.dds
+    MICO - Message Icon = Interface\Icons\PipboyImages_small\Apparel_small\glow_appearal_leather_armor.dds
+  Female = 
+    Biped Model = 
+      MOD3 - Model Filename = armor\legion\legionPretorian_f.NIF
+  REPL - Repair List = RepairNVCLArmor [FLST:000EE48B]
+  BIPL - Biped Model List = ArmorLeatherList [FLST:00020428]
+  ETYP - Equipment Type = Body Wear
+  YNAM - Sound - Pick Up = UIItemsClothingUp [SOUN:0001954D]
+  ZNAM - Sound - Drop = UIItemsClothingDown [SOUN:0001954E]
+  DATA - Data = 
+    Value = 300
+    Health = 150
+    Weight = 12.000000
+  DNAM - DNAM = 
+    DR = 0.000000
+    Unused = 00 00
+    DT = 12.000000
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 00 00
+  BNAM - Overrides Animation Sounds = False
+  TNAM - Animation Sounds Template = ArmorLightAudioTemplate "ArmorLightAudioTemplate" [ARMO:0013D3B5]
+==== ARMO NVDLC04ArmorDusterCourier [08009253] in LonesomeRoad.esm
+NVDLC04ArmorDusterCourier "Courier Duster" [ARMO:08009253] = 08009253
+  Record Header = 
+    Signature = ARMO
+    Data Size = 619
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = NVDLC04ArmorDusterCourier "Courier Duster" [ARMO:08009253]
+    Version Control Info 1 = 1E 06 16 00
+    Form Version = 15
+    Version Control Info 2 = 06 00
+  EDID - Editor ID = NVDLC04ArmorDusterCourier
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = Courier Duster
+  EITM - Object Effect = NVDLC04ArmorDusterCourierOE "Blackjack" [ENCH:0800D103]
+  BMDT - Biped Data = 
+    Biped Flags = 001
+      Upper Body = 1
+    General Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = CD CD CD
+  Male = 
+    Biped Model = 
+      MODL - Model Filename = NVDLC04\Armor\Ulysses\Ulysses_21.NIF
+    World Model = 
+      MOD2 - Model Filename = NVDLC04\Armor\Ulysses\Ulysses_21_GO.NIF
+    ICON - Icon Image = NVDLC04\Interface\icons\NVDLC04apparel_ulysses_suit.dds
+    MICO - Message Icon = NVDLC04\Interface\icons\NVDLC04apparel_ulysses_suit.dds
+  Female = 
+    Biped Model = 
+      MOD3 - Model Filename = NVDLC04\Armor\Ulysses\Ulysses_21_F.NIF
+    World Model = 
+      MOD4 - Model Filename = NVDLC04\Armor\Ulysses\Ulysses_21_GO.NIF
+    ICO2 - Icon Image = NVDLC04\Interface\icons\NVDLC04apparel_ulysses_suit.dds
+    MIC2 - Message Icon = NVDLC04\Interface\icons\NVDLC04apparel_ulysses_suit.dds
+  REPL - Repair List = RepairLeatherArmor [FLST:00075211]
+  ETYP - Equipment Type = Body Wear
+  YNAM - Sound - Pick Up = UIItemsClothingUp [SOUN:0001954D]
+  ZNAM - Sound - Drop = UIItemsClothingDown [SOUN:0001954E]
+  DATA - Data = 
+    Value = 1700
+    Health = 800
+    Weight = 3.000000
+  DNAM - DNAM = 
+    DR = 0.000000
+    Unused = 00 00
+    DT = 13.000000
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 00 00
+  BNAM - Overrides Animation Sounds = False
+  TNAM - Animation Sounds Template = ArmorLightAudioTemplate "ArmorLightAudioTemplate" [ARMO:0013D3B5]
+==== ARMO RegulatorDuster [0003E54A] in FalloutNV.esm
+RegulatorDuster "Regulator Duster" [ARMO:0003E54A] = 0003E54A
+  Record Header = 
+    Signature = ARMO
+    Data Size = 1013
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = RegulatorDuster "Regulator Duster" [ARMO:0003E54A]
+    Version Control Info 1 = 01 5B 16 00
+    Form Version = 15
+    Version Control Info 2 = 07 00
+  EDID - Editor ID = RegulatorDuster
+  OBND - Object Bounds = 
+    X1 = -18
+    Y1 = -17
+    Z1 = 0
+    X2 = 16
+    Y2 = 21
+    Z2 = 13
+  FULL - Name = Regulator Duster
+  EITM - Object Effect = EnchClothingDuster "Duster" [ENCH:0008B608]
+  BMDT - Biped Data = 
+    Biped Flags = 001
+      Upper Body = 1
+    General Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 00 00 00
+  Male = 
+    Biped Model = 
+      MODL - Model Filename = Armor\LucasSimms\M\OutfitM.NIF
+      MODT - Textures = 
+        Texture #0 = 
+          File Hash (PC) = 792124492461110509
+          File Hash (Console) = 792124513935914093
+          Folder Hash = 2212151117097823603
+        Texture #1 = 
+          File Hash (PC) = 3827722135058112494
+          File Hash (Console) = 3827722156532916078
+          Folder Hash = 2212151117097823603
+        Texture #2 = 
+          File Hash (PC) = 3827722135058112499
+          File Hash (Console) = 3827722156532916083
+          Folder Hash = 2212151117097823603
+        Texture #3 = 
+          File Hash (PC) = 5046649495900500145
+          File Hash (Console) = 5046649517375303729
+          Folder Hash = 8158405107865449061
+        Texture #4 = 
+          File Hash (PC) = 6751193239678607342
+          File Hash (Console) = 6751193261153410926
+          Folder Hash = 8158405107865449061
+        Texture #5 = 
+          File Hash (PC) = 6751193239678607347
+          File Hash (Console) = 6751193261153410931
+          Folder Hash = 8158405107865449061
+        Texture #6 = 
+          File Hash (PC) = -8263119155410113307
+          File Hash (Console) = -8263119133935309723
+          Folder Hash = -2269264634821710747
+        Texture #7 = 
+          File Hash (PC) = 3638972689165574126
+          File Hash (Console) = 3638972710640377710
+          Folder Hash = -2269264634821710747
+        Texture #8 = 
+          File Hash (PC) = 3638972689165574131
+          File Hash (Console) = 3638972710640377715
+          Folder Hash = -2269264634821710747
+        Texture #9 = 
+          File Hash (PC) = -6703818565493918741
+          File Hash (Console) = -6703818544019115157
+          Folder Hash = -2269264634821710747
+      MODD - FaceGen Model Flags = 01
+        Torso = 1
+    World Model = 
+      MOD2 - Model Filename = Armor\LucasSimms\M\GO.NIF
+      MO2T - Textures = 
+        Texture #0 = 
+          File Hash (PC) = 792124492461110509
+          File Hash (Console) = 792124513935914093
+          Folder Hash = 2212151117097823603
+        Texture #1 = 
+          File Hash (PC) = 3827722135058112494
+          File Hash (Console) = 3827722156532916078
+          Folder Hash = 2212151117097823603
+        Texture #2 = 
+          File Hash (PC) = 3827722135058112499
+          File Hash (Console) = 3827722156532916083
+          Folder Hash = 2212151117097823603
+    ICON - Icon Image = Interface\Icons\PipboyImages\Apparel\appearal_cowboy_duster_outfit.dds
+    MICO - Message Icon = Interface\Icons\PipboyImages\Apparel\appearal_cowboy_duster_outfit.dds
+  Female = 
+    Biped Model = 
+      MOD3 - Model Filename = Armor\LucasSimms\F\OutfitF.NIF
+      MO3T - Textures = 
+        Texture #0 = 
+          File Hash (PC) = -1240245373250835227
+          File Hash (Console) = -1240245351776031643
+          Folder Hash = 9137536279873481829
+        Texture #1 = 
+          File Hash (PC) = -612721131994882066
+          File Hash (Console) = -612721110520078482
+          Folder Hash = 9137536279873481829
+        Texture #2 = 
+          File Hash (PC) = -612721131994882061
+          File Hash (Console) = -612721110520078477
+          Folder Hash = 9137536279873481829
+        Texture #3 = 
+          File Hash (PC) = 792124492461110502
+          File Hash (Console) = 792124513935914086
+          Folder Hash = 2212151117097823603
+        Texture #4 = 
+          File Hash (PC) = 3827722104993341422
+          File Hash (Console) = 3827722126468145006
+          Folder Hash = 2212151117097823603
+        Texture #5 = 
+          File Hash (PC) = 3827722104993341427
+          File Hash (Console) = 3827722126468145011
+          Folder Hash = 2212151117097823603
+        Texture #6 = 
+          File Hash (PC) = 5046649495900500145
+          File Hash (Console) = 5046649517375303729
+          Folder Hash = 8158405107865449061
+        Texture #7 = 
+          File Hash (PC) = 6751193239678607342
+          File Hash (Console) = 6751193261153410926
+          Folder Hash = 8158405107865449061
+        Texture #8 = 
+          File Hash (PC) = 6751193239678607347
+          File Hash (Console) = 6751193261153410931
+          Folder Hash = 8158405107865449061
+      MOSD - FaceGen Model Flags = 01
+        Torso = 1
+  REPL - Repair List = RepairClothingDuster [FLST:000BE9F3]
+  BIPL - Biped Model List = OutfitRegulatorList [FLST:0008A3CC]
+  ETYP - Equipment Type = Body Wear
+  YNAM - Sound - Pick Up = UIItemsClothingUp [SOUN:0001954D]
+  ZNAM - Sound - Drop = UIItemsClothingDown [SOUN:0001954E]
+  DATA - Data = 
+    Value = 70
+    Health = 150
+    Weight = 3.000000
+  DNAM - DNAM = 
+    DR = 0.000000
+    Unused = 00 00
+    DT = 0.000000
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 00 00
+  BNAM - Overrides Animation Sounds = False
+  TNAM - Animation Sounds Template = ArmorMediumAudioTemplate "ArmorMediumAudioTemplate" [ARMO:0013EB33]
+==== WEAP WeapNVCowboyRepeater [0008F21A] in FalloutNV.esm
+WeapNVCowboyRepeater "Cowboy Repeater" [WEAP:0008F21A] = 0008F21A
+  Record Header = 
+    Signature = WEAP
+    Data Size = 1122
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = WeapNVCowboyRepeater "Cowboy Repeater" [WEAP:0008F21A]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 0B 00
+  EDID - Editor ID = WeapNVCowboyRepeater
+  OBND - Object Bounds = 
+    X1 = -19
+    Y1 = -6
+    Z1 = -1
+    X2 = 53
+    Y2 = 9
+    Z2 = 1
+  FULL - Name = Cowboy Repeater
+  Model = 
+    MODL - Model FileName = weapons\2handrifle\CowboyRepeater.NIF
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\weapons\weapons_cowboy_repeater.dds
+  NAM0 - Ammo = AmmoList357Magnum [FLST:001537E3]
+  REPL - Repair List = RepairNVCowboyRepeater [FLST:000CEAF6]
+  ETYP - Equipment Type = Small Guns
+  YNAM - Sound - Pick Up = ITMRifleUp [SOUN:00087D63]
+  ZNAM - Sound - Drop = ITMRifleDown [SOUN:00087D62]
+  Shell Casing Model = 
+    MOD2 - Model Filename = weapons\2handautomatic\assaultrifleshellcasing.nif
+  MWD1 - Model - Mod 1 = weapons\2handrifle\CowboyRepeaterBrass.nif
+  MWD2 - Model - Mod 2 = weapons\2handrifle\CowboyRepeaterLong.NIF
+  MWD3 - Model - Mod 1 and 2 = weapons\2handrifle\CowboyRepeaterLongBrass.nif
+  MWD4 - Model - Mod 3 = weapons\2handrifle\CowboyRepeaterMaple.nif
+  MWD5 - Model - Mod 1 and 3 = weapons\2handrifle\CowboyRepeaterMapleBrass.nif
+  MWD6 - Model - Mod 2 and 3 = weapons\2handrifle\CowboyRepeaterLongMaple.nif
+  MWD7 - Model - Mod 1, 2 and 3 = weapons\2handrifle\CowboyRepeaterLongMapleBrass.nif
+  INAM - Impact DataSet = BallisticImpactDataSet [IPDS:00019083]
+  WNAM - 1st Person Model = 1stPersonCowboyRepeater [STAT:000A473A]
+  WNM1 - 1st Person Model - Mod 1 = 1stPersonCowboyRepeaterBrass [STAT:000A473E]
+  WNM2 - 1st Person Model - Mod 2 = 1stPersonCowboyRepeaterLongTube [STAT:000A473B]
+  WNM3 - 1st Person Model - Mod 1 and 2 = 1stPersonCowboyRepeaterLongTubeBrass [STAT:000A4740]
+  WNM4 - 1st Person Model - Mod 3 = 1stPersonCowboyRepeaterMaple [STAT:000A473C]
+  WNM5 - 1st Person Model - Mod 1 and 3 = 1stPersonCowboyRepeaterBrassMaple [STAT:000A473F]
+  WNM6 - 1st Person Model - Mod 2 and 3 = 1stPersonCowboyRepeaterLongTubeMaple [STAT:000A473D]
+  WNM7 - 1st Person Model - Mod 1, 2 and 3 = 1stPersonCowboyRepeaterLongTubeBrassMaple [STAT:000A4741]
+  WMI1 - Weapon Mod 1 = ModNVCowboyRepeaterCustomAction "Cby. Rep. Custom Action" [IMOD:000EED39]
+  WMI2 - Weapon Mod 2 = ModNVCowboyRepeaterLongTube "Cby. Rep. Long Tube" [IMOD:000EED3A]
+  WMI3 - Weapon Mod 3 = ModNVCowboyRepeaterMapleStock "Cby. Rep. Maple Stock" [IMOD:000EED3B]
+  Sound - Gun = 
+    SNAM - Shoot 3D = WPNCowRepeatFire3D [SOUN:0012019C]
+    SNAM - Shoot Dist = WPNCowRepeat3DDIST [SOUN:0012019D]
+  XNAM - Sound - Gun - Shoot 2D = WPNCowRepeatFire2D [SOUN:0012019B]
+  TNAM - Sound - Melee - Swing / Gun - No Ammo = WPNPistol10mmFireDry [SOUN:0001F21C]
+  NAM9 - Sound - Equip = WPNRifle0Equip [SOUN:0001CCC7]
+  NAM8 - Sound - Unequip = WPNRifle0EquipUn [SOUN:0001D4BE]
+  DATA - DATA = 
+    Value = 800
+    Health = 120
+    Weight = 5.000000
+    Base Damage = 32
+    Clip Size = 7
+  DNAM - DNAM = 
+    Animation Type = Rifle - Ballistic (2 Hand)
+    Animation Multiplier = 1.000000
+    Reach = 1.000000
+    Flags 1 = 0000000000000000000000000000000000000000000000000000000000000000
+    Grip Animation = DEFAULT
+    Ammo Use = 1
+    Reload Animation = ReloadZ
+    Min Spread = 0.060000
+    Spread = 0.000000
+    Unknown = 1.000000
+    Sight FOV = 47.000000
+    Unknown = 0.000000
+    Projectile = 357CalRifleBulletProjectile ".357 Rifle Bullet" [PROJ:0008F211]
+    Base VATS To-Hit Chance = 30
+    Attack Animation = Attack5
+    Projectile Count = 1
+    Embedded Weapon - Actor Value = Perception
+    Min Range = 256.000000
+    Max Range = 1500.000000
+    On Hit = Normal formula behavior
+    Flags 2 = 0001
+      Override - Action Points = 1
+    Animation Attack Multiplier = 1.100000
+    Fire Rate = 1.000000
+    Override - Action Points = 27.000000
+    Rumble - Left Motor Strength = 0.700000
+    Rumble - Right Motor Strength = 0.700000
+    Rumble - Duration = 0.200000
+    Override - Damage to Weapon Mult = 0.000000
+    Attack Shots/Sec = 1.692307
+    Reload Time = 0.500000
+    Jam Time = 2.333300
+    Aim Arc = 0.000000
+    Skill = Guns
+    Rumble - Pattern = Square
+    Rumble - Wavelength = 0.200000
+    Limb Dmg Mult = 1.000000
+    Resist Type = None
+    Sight Usage = 0.000000
+    Semi-Automatic Fire Delay Min = 0.000000
+    Semi-Automatic Fire Delay Max = 0.300000
+    Unknown = 0.000000
+    Effect - Mod 1 = Increase Rate of Fire
+    Effect - Mod 2 = Increase Clip Capacity
+    Effect - Mod 3 = Decrease Weight
+    Value A - Mod 1 = 0.200000
+    Value A - Mod 2 = 4.000000
+    Value A - Mod 3 = 1.500000
+    Power Attack Animation Override = DEFAULT
+    Strength Req = 4
+    Unknown = 00
+    Reload Animation - Mod = ReloadZ
+    Unknown = 00 00
+    Regen Rate = 0.000000
+    Kill Impulse = 15.000000
+    Value B - Mod 1 = 0.000000
+    Value B - Mod 2 = 0.000000
+    Value B - Mod 3 = 0.000000
+    Impulse Dist = 0.000000
+    Skill Req = 25
+  CRDT - Critical Data = 
+    Critical Damage = 32
+    Unused = 72 3F
+    Crit % Mult = 1.250000
+    Flags = 1
+      On Death = 1
+    Unused = CD 7F 3F
+    Effect = NULL - Null Reference [00000000]
+  VATS - VATS = 
+    Effect = NULL - Null Reference [00000000]
+    Skill = 0.000000
+    Dam. Mult = 0.000000
+    AP = 0.000000
+    Silent = True
+    Mod Required = False
+    Unused = 00 00
+  VNAM - Sound Level = Normal
+==== WEAP WeapSpikedKnuckles [00004354] in FalloutNV.esm
+WeapSpikedKnuckles "Spiked Knuckles" [WEAP:00004354] = 00004354
+  Record Header = 
+    Signature = WEAP
+    Data Size = 546
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = WeapSpikedKnuckles "Spiked Knuckles" [WEAP:00004354]
+    Version Control Info 1 = 0E 5C 16 00
+    Form Version = 15
+    Version Control Info 2 = 0E 00
+  EDID - Editor ID = WeapSpikedKnuckles
+  OBND - Object Bounds = 
+    X1 = -2
+    Y1 = -3
+    Z1 = 0
+    X2 = 4
+    Y2 = 3
+    Z2 = 0
+  FULL - Name = Spiked Knuckles
+  Model = 
+    MODD - FaceGen Model Flags = 001
+      Right Hand = 1
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Weapons\weapons_spiked_knuckles.dds
+  REPL - Repair List = RepairBrassKnuckles [FLST:00047FC2]
+  ETYP - Equipment Type = Unarmed Weapon
+  BIPL - Biped Model List = WeaponSpikedKnuckles [FLST:0001BCC2]
+  World Model = 
+    MOD4 - Model Filename = Weapons\Hand2Hand\SpikedKnucklesWorldObject.NIF
+  INAM - Impact DataSet = NPCHandtoHandDataSet [IPDS:0007DB64]
+  NAM9 - Sound - Equip = WPNHandEquip [SOUN:000C2F5B]
+  NAM8 - Sound - Unequip = WPNHandUnequip [SOUN:000C2F5C]
+  DATA - DATA = 
+    Value = 500
+    Health = 300
+    Weight = 1.000000
+    Base Damage = 25
+    Clip Size = 12
+  DNAM - DNAM = 
+    Animation Type = Hand to Hand
+    Animation Multiplier = 1.000000
+    Reach = 1.000000
+    Flags 1 = 0000000000000000000000000000000000000000000000000000000000000000
+    Grip Animation = DEFAULT
+    Ammo Use = 1
+    Reload Animation = ReloadA
+    Min Spread = 0.000000
+    Spread = 0.000000
+    Unknown = 0.000000
+    Sight FOV = 0.000000
+    Unknown = 0.000000
+    Projectile = NULL - Null Reference [00000000]
+    Base VATS To-Hit Chance = 8
+    Attack Animation = DEFAULT
+    Projectile Count = 1
+    Embedded Weapon - Actor Value = Perception
+    Min Range = 500.000000
+    Max Range = 2000.000000
+    On Hit = Normal formula behavior
+    Flags 2 = 0001
+      Override - Action Points = 1
+    Animation Attack Multiplier = 1.500000
+    Fire Rate = 5.000000
+    Override - Action Points = 19.000000
+    Rumble - Left Motor Strength = 0.000000
+    Rumble - Right Motor Strength = 0.000000
+    Rumble - Duration = 0.000000
+    Override - Damage to Weapon Mult = 0.000000
+    Attack Shots/Sec = 2.368420
+    Reload Time = 1.300000
+    Jam Time = 1.400000
+    Aim Arc = 0.000000
+    Skill = Unarmed
+    Rumble - Pattern = Constant
+    Rumble - Wavelength = 0.000000
+    Limb Dmg Mult = 1.000000
+    Resist Type = None
+    Sight Usage = 0.000000
+    Semi-Automatic Fire Delay Min = 0.100000
+    Semi-Automatic Fire Delay Max = 0.500000
+    Unknown = 0.100000
+    Effect - Mod 1 = None
+    Effect - Mod 2 = None
+    Effect - Mod 3 = None
+    Value A - Mod 1 = 0.000000
+    Value A - Mod 2 = 0.000000
+    Value A - Mod 3 = 0.000000
+    Power Attack Animation Override = DEFAULT
+    Strength Req = 3
+    Unknown = 00
+    Reload Animation - Mod = ReloadA
+    Unknown = 00 00
+    Regen Rate = 0.000000
+    Kill Impulse = 10.000000
+    Value B - Mod 1 = 0.000000
+    Value B - Mod 2 = 0.000000
+    Value B - Mod 3 = 0.000000
+    Impulse Dist = 0.000000
+    Skill Req = 50
+  CRDT - Critical Data = 
+    Critical Damage = 25
+    Unused = 00 00
+    Crit % Mult = 1.000000
+    Flags = 1
+      On Death = 1
+    Unused = 00 00 00
+    Effect = NULL - Null Reference [00000000]
+  VATS - VATS = 
+    Effect = NULL - Null Reference [00000000]
+    Skill = 0.000000
+    Dam. Mult = 0.000000
+    AP = 0.000000
+    Silent = True
+    Mod Required = False
+    Unused = 00 00
+  VNAM - Sound Level = Silent
+==== AMMO Ammo308 [0006B53C] in FalloutNV.esm
+Ammo308 ".308 Round" [AMMO:0006B53C] = 0006B53C
+  Record Header = 
+    Signature = AMMO
+    Data Size = 369
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = Ammo308 ".308 Round" [AMMO:0006B53C]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 03 00
+  EDID - Editor ID = Ammo308
+  OBND - Object Bounds = 
+    X1 = -4
+    Y1 = -9
+    Z1 = 0
+    X2 = 4
+    Y2 = 9
+    Z2 = 6
+  FULL - Name = .308 Round
+  Model = 
+    MODL - Model FileName = ammo\3006rramo.NIF
+    MODT - Textures = 
+      Texture #0 = 
+        File Hash (PC) = 5886272956564959224
+        File Hash (Console) = 5886272978039762808
+        Folder Hash = 3747853211069541477
+      Texture #1 = 
+        File Hash (PC) = -5872144320629514258
+        File Hash (Console) = -5872144299154710674
+        Folder Hash = 3747853211069541477
+      Texture #2 = 
+        File Hash (PC) = -5872144320629514253
+        File Hash (Console) = -5872144299154710669
+        Folder Hash = 3747853211069541477
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\items\items_.308_ammo.dds
+    MICO - Small Icon FileName = Interface\Icons\PipboyImages_small\Items_small\glow_items_22mm_rounds.dds
+  YNAM - Sound - Pick Up = ITMAmmunitionUp [SOUN:00088B16]
+  ZNAM - Sound - Drop = ITMAmmunitionDown [SOUN:00088B17]
+  DATA - Data = 
+    Speed = 1.000000
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 00 00 00
+    Value = 4
+    Clip Rounds = 24
+  DAT2 - Data 2 = 
+    Proj. per Shot = 0
+    Projectile = NULL - Null Reference [00000000]
+    Weight = 0.055000
+    Consumed Ammo = Case308 "Case, .308" [MISC:00140AA5]
+    Consumed Percentage = 40.000000
+  ONAM - Short Name = .308
+==== NOT FOUND RCPE Ammo308Recipe
+==== QUST VCG01 [00104C1C] in FalloutNV.esm
+VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C] = 00104C1C
+  Record Header = 
+    Signature = QUST
+    Data Size = 8993
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Version Control Info 1 = 1B 5B 49 00
+    Form Version = 15
+    Version Control Info 2 = 0D 00
+  EDID - Editor ID = VCG01
+  SCRI - Script = VCG01SCRIPT [SCPT:00104C00]
+  FULL - Name = Ain't That a Kick in the Head
+  DATA - General = 
+    Flags = 10001
+      Start game enabled = 1
+      Default Script Processing Delay = 1
+    Priority = 76
+    Unused = 00 00
+    Quest Delay = 0.010000
+  Stages = 
+    Stage = 
+      INDX - Stage Index = 0
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 10
+              CompiledSize = 213
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 37 10 05 00 01 00 72 04 00 1C 00 01 00 22 10 02 00 00 00 15 00 0C 00 72 05 00 66 04 00 04 00 20 30 2E 32 15 00 0A 00 72 05 00 73 03 00 02 00 20 31 60 10 1B 00 05 00 6E 00 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 01 00 00 00 61 10 25 00 07 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 01 00 00 00 1C 00 02 00 97 10 05 00 01 00 72 06 00 92 11 05 00 01 00 72 07 00 91 11 05 00 01 00 72 08 00 1C 00 03 00 CC 10 07 00 01 00 6E 01 00 00 00 1C 00 02 00 52 10 0F 00 03 00 72 09 00 6E 01 00 00 00 6E 01 00 00 00 1C 00 02 00 52 10 0F 00 03 00 72 0A 00 6E 01 00 00 00 6E 01 00 00 00
+            SCTX - Embedded Script Source = StopQuest VCG00 | ; DEMO ONLY  | ;BennyREF.evp; | ;BennyREF.MoveTo BennyTopsSandboxMarkerREF | ;player.moveto VCG01PlayerStartMarkerREF | ; END DEMO CHANGES | VictorREF.disable | set VCG01.fTimer to 0.2; | set VCG01.bRunTimer to 1; | EnablePlayerControls 0 0 0 0 1 ; enable looking | DisablePlayerControls 1 1 1 1 0 0 1 ; disable everything but looking | player.addscriptpackage VCG01PlayerSection0 |  | ; note that the name is incorrect - the fade is from white now. | RemoveImageSpaceModifier WhiteISFX; | ApplyImageSpaceModifier VCG01FadeInFromBlackISFX * |  | ; Set door to Doc's house to not work initially | GSDocMitchellHouseIntDoorREF.setDestroyed 1 |  | ; remove pip-boy | Player.RemoveItem Pipboy 1 1 | Player.RemoveItem PipboyGlove 1 1
+            References = 
+              SCRO - Global Reference = VictorREF [ACRE:00103DFE] (Places Victor "Victor" [CREA:00103DFD] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at -16,3)
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = GSDocMitchellHouseIntDoorREF [REFR:00103E61] (Places GSDocMitchellDoor "Door" [DOOR:00107233] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = VCG00 "Welcome To Fabulous New Vegas" [QUST:00102037]
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+              SCRO - Global Reference = VCG01PlayerSection0 [PACK:001055BE]
+              SCRO - Global Reference = WhiteISFX [IMAD:000AC03C]
+              SCRO - Global Reference = VCG01FadeInFromBlackISFX [IMAD:00120E95]
+              SCRO - Global Reference = PipBoy "Pip-Boy 3000" [ARMO:00015038]
+              SCRO - Global Reference = PipBoyGlove "Pip-Boy Glove" [ARMO:00025B83]
+    Stage = 
+      INDX - Stage Index = 1
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0C 00 72 01 00 66 04 00 04 00 20 32 2E 38
+            SCTX - Embedded Script Source = set VCG01.fTimer to 2.8;
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 3
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; doc speaks | DocMitchellREF.SayTo player VCG01Intro
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+    Stage = 
+      INDX - Stage Index = 5
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 4
+              CompiledSize = 39
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 97 10 05 00 01 00 72 02 00 91 11 05 00 01 00 72 03 00 15 00 0D 00 72 04 00 66 04 00 05 00 20 33 2E 32 35
+            SCTX - Embedded Script Source = ; player tries to get up | player.addscriptpackage VCG01PlayerSection1 | ApplyImageSpaceModifier VCG01PlayerStrainISFX | set VCG01.fTimer to 3.25; | 
+            References = 
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01PlayerSection1 [PACK:001055C3]
+              SCRO - Global Reference = VCG01PlayerStrainISFX [IMAD:00120E96]
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 7
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 27
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 97 10 05 00 01 00 72 02 00 15 00 0A 00 72 03 00 66 04 00 02 00 20 30
+            SCTX - Embedded Script Source = ; play looping bedsit anim | player.addscriptpackage vcg01playersection1 ;this is the second time we call this - it triggers the OnChange animation | set VCG01.fTimer to 0
+            References = 
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01PlayerSection1 [PACK:001055C3]
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 8
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 4
+              CompiledSize = 30
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00 15 00 0A 00 72 04 00 66 04 00 02 00 20 32
+            SCTX - Embedded Script Source = ;Doc Speaks again - easy there. | DocMitchellREF.SayTo player VCG01Intro | set VCG01.fTimer to 2; | 
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 9
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 0
+              CompiledSize = 0
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCTX - Embedded Script Source = ;player.addscriptpackage vcg01playersection1 ;this is the second time we call this - it triggers the OnChange animation
+    Stage = 
+      INDX - Stage Index = 10
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 32
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = E1 11 00 00 15 00 0A 00 72 01 00 73 03 00 02 00 20 31 15 00 0A 00 72 01 00 66 04 00 02 00 20 31
+            SCTX - Embedded Script Source = ; player chooses his name | GetPlayerName; | set VCG01.bRunTimer to 1; | set VCG01.fTimer to 1;
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 15
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; "wouldn't have picked that name" | DocMitchellREF.SayTo player VCG01Intro
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+    Stage = 
+      INDX - Stage Index = 17
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 0
+              CompiledSize = 0
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCTX - Embedded Script Source = ; player chooses his sex (handled in VCG01script)
+    Stage = 
+      INDX - Stage Index = 20
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0C 00 72 01 00 66 04 00 04 00 20 30 2E 32
+            SCTX - Embedded Script Source = ; delay after sex change | set VCG01.fTimer to 0.2;
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 25
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; doc resumes talking | DocMitchellREF.SayTo player VCG01Intro
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+    Stage = 
+      INDX - Stage Index = 30
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 2
+              CompiledSize = 44
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0A 00 72 02 00 66 04 00 02 00 20 33 1C 00 01 00 90 11 16 00 01 00 12 00 56 43 47 30 31 44 6F 63 47 69 76 65 4D 69 72 72 6F 72
+            SCTX - Embedded Script Source = ; doc hands the player a reflectron | set VCG01.fTimer to 3; | DocMitchellREF.PlayIdle VCG01DocGiveMirror
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 35
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; doc asks how he did | DocMitchellREF.SayTo player VCG01Intro
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+    Stage = 
+      INDX - Stage Index = 36
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 0
+              CompiledSize = 4
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = DA 10 00 00
+            SCTX - Embedded Script Source = ; reflectron UI pops up | ShowRaceMenu
+    Stage = 
+      INDX - Stage Index = 37
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 0
+              CompiledSize = 0
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCTX - Embedded Script Source = ;set when the player leaves menu mode
+    Stage = 
+      INDX - Stage Index = 40
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; Doc starts talking again | DocMitchellREF.SayTo player VCG01Intro
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+    Stage = 
+      INDX - Stage Index = 45
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 14
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0A 00 72 01 00 66 04 00 02 00 20 33
+            SCTX - Embedded Script Source = ; delay while the player stands | set VCG01.fTimer to 3; | 
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 50
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 24
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00 1C 00 02 00 98 10 00 00
+            SCTX - Embedded Script Source = ; Doc speaks - good, now move to the end of the room | DocMitchellREF.SayTo player VCG01Intro |  | ; turn off the animated cam so the player can look around | player.removescriptpackage |  | 
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+    Stage = 
+      INDX - Stage Index = 55
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 138
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 61 10 25 00 07 00 6E 00 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 01 00 00 00 60 10 25 00 07 00 6E 01 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 00 00 00 00 25 12 07 00 01 00 6E 01 00 00 00 5E 11 00 00 A3 11 0F 00 03 00 72 02 00 6E 0A 00 00 00 6E 01 00 00 00 39 10 0A 00 02 00 72 03 00 6E 02 00 00 00 1C 00 01 00 FA 11 00 00
+            SCTX - Embedded Script Source = ; player starts walking. enable controls, play tutorial message | DisablePlayerControls 0 1 1 0 0 0 1 | EnablePlayerControls 1 0 0 1 1 1 0; only enable movement and looking and 3rd person | AutoDisplayObjectives 1 | autosave | SetObjectiveDisplayed VCG01 10 1 | setstage CGTutorial 2 ; tutorial message | DocMitchellREF.ResetAI ;walk doc to the tester observation spot. evp doesn't seem to get him out of the chair. | 
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+              SCRO - Global Reference = CGTutorial "Chargen tutorial" [QUST:00059C85]
+    Stage = 
+      INDX - Stage Index = 60
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 4
+              CompiledSize = 35
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00 A2 11 0F 00 03 00 72 04 00 6E 0A 00 00 00 6E 01 00 00 00
+            SCTX - Embedded Script Source = ; player reaches destination. doc congratulates him. | DocMitchellREF.SayTo player VCG01Intro | SetObjectiveCompleted VCG01 10 1
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01Intro "VCG01Intro" [DIAL:00104BDD]
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 65
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 2
+              CompiledSize = 48
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0A 00 72 02 00 66 04 00 02 00 20 31 A2 11 0F 00 03 00 72 02 00 6E 1E 00 00 00 6E 01 00 00 00 1C 00 01 00 CC 10 07 00 01 00 6E 01 00 00 00
+            SCTX - Embedded Script Source = ; vigor tester activated, delay to doc's reaction | set VCG01.fTimer to 1 | SetObjectiveCompleted VCG01 30 1 | VCG01VigorTesterREF.SetDestroyed 1
+            References = 
+              SCRO - Global Reference = VCG01VigorTesterREF [REFR:00104C13] (Places VCG01VigorTester "Vit-o-matic Vigor Tester" [ACTI:00104C0A] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 70
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; doc reacts to the player's score | DocMitchellREF.SayTo player VCG01DocReactions | 
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01DocReactions "VCG01DocReactions" [DIAL:00104BDC]
+    Stage = 
+      INDX - Stage Index = 75
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 14
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 39 10 0A 00 02 00 72 01 00 6E 4C 00 00 00
+            SCTX - Embedded Script Source = ; Doc says let's go to the next room to run some more tests | ; DEMO: COMMENTING OUT and skipping stage | ;DocMitchellREF.SayTo player VCG01Intro | SetStage VCG01 76 | ; END DEMO
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 76
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 14
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 39 10 0A 00 02 00 72 01 00 6E 4F 00 00 00
+            SCTX - Embedded Script Source = ; Doc moves to the living room and says try to get the skull | ;; DEMO CODE - skip skull test | setstage vcg01 79 | ; commenting out for demo | ;DocMitchellREF.evp; | ;DocMitchellREF.SayTo player VCG01Intro | ;; END DEMO
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 78
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0C 00 72 01 00 66 04 00 04 00 20 38 2E 30
+            SCTX - Embedded Script Source = ; delay between skull reaction and psych intro | set VCG01.fTimer to 8.0
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 79
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 29
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 5C 10 05 00 01 00 72 02 00 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = ; Doc says let's do a psych test. | ; Doc says let's go over to the couch and do the psych exam | DocMitchellREF.Look Player | DocMitchellREF.SayTo Player VCG01DocPsychIntro;
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01DocPsychIntro "VCG01DocPsychIntro" [DIAL:00105561]
+    Stage = 
+      INDX - Stage Index = 80
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 2
+              CompiledSize = 35
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 5D 10 00 00 1C 00 01 00 5E 10 00 00 A3 11 0F 00 03 00 72 02 00 6E 28 00 00 00 6E 01 00 00 00
+            SCTX - Embedded Script Source = ; Doc heads to the exam area and sits down | DocMitchellREF.StopLook player | DocMitchellREF.evp; | SetObjectiveDisplayed VCG01 40 1
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 85
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 30
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0C 00 72 01 00 66 04 00 04 00 20 31 2E 30 15 00 0A 00 72 01 00 73 03 00 02 00 20 31
+            SCTX - Embedded Script Source = ; Delay before showing tag skill screen | set VCG01.fTimer to 1.0; | set VCG01.bRunTimer to 1;
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 90
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 30
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1A 12 0C 00 02 00 6E 03 00 00 00 6E 01 00 00 00 15 00 0A 00 72 01 00 66 04 00 02 00 20 31
+            SCTX - Embedded Script Source = ; show tag skills | SetTagSkills 3 1; | set VCG01.fTimer to 1;
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 95
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = DocMitchellREF.SayTo player VCG01DocTraitIntro
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01DocTraitIntro "VCG01DocTraitIntro" [DIAL:00105869]
+    Stage = 
+      INDX - Stage Index = 98
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0C 00 72 01 00 66 04 00 04 00 20 31 2E 30
+            SCTX - Embedded Script Source = ; delay before trait screen | set VCG01.fTimer to 1.0
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 100
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 0C 00 72 01 00 66 04 00 04 00 20 30 2E 30
+            SCTX - Embedded Script Source = ; bring up trait UI | ;ShowTraitSelectMenu; | ;set VCG01.fTimer to 1.0 | set VCG01.fTimer to 0.0
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 102
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 20
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 68 12 00 00 15 00 0C 00 72 01 00 66 04 00 04 00 20 31 2E 30
+            SCTX - Embedded Script Source = ShowTraitMenu; | set VCG01.fTimer to 1.0;
+            References = 
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 105
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 3
+              CompiledSize = 16
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 34 10 08 00 02 00 72 02 00 72 03 00
+            SCTX - Embedded Script Source = DocMitchellREF.SayTo player VCG01DocFarewellTransition
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = PlayerRef [PLYR:00000014]
+              SCRO - Global Reference = VCG01DocFarewellTransition "VCG01DocFarewellTransition" [DIAL:001057ED]
+    Stage = 
+      INDX - Stage Index = 110
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 2
+              CompiledSize = 109
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 5E 10 00 00 A3 11 0F 00 03 00 72 02 00 6E 32 00 00 00 6E 01 00 00 00 61 10 25 00 07 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 60 10 25 00 07 00 6E 01 00 00 00 6E 00 00 00 00 6E 00 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 01 00 00 00 6E 00 00 00 00
+            SCTX - Embedded Script Source = ; Doc walks to the exit | DocMitchellREF.evp | SetObjectiveDisplayed VCG01 50 1; | DisablePlayerControls 1 1 1 1 1 1 1 | EnablePlayerControls 1 0 0 1 1 1 0; only enable movement, looking, 3rd person, pip-boy, rollover text | 
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+    Stage = 
+      INDX - Stage Index = 115
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 0000000000000000000000000000000000000000000000000000000000000000
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 1
+              CompiledSize = 8
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 1C 00 01 00 5E 10 00 00
+            SCTX - Embedded Script Source = ; Doc starts a conversation | DocMitchellREF.evp
+            References = 
+              SCRO - Global Reference = DocMitchellREF [ACHR:00104C0F] (Places DocMitchell "Doc Mitchell" [NPC_:00104C0C] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+    Stage = 
+      INDX - Stage Index = 200
+      Log Entries = 
+        Log Entry = 
+          QSDT - Stage Flags = 1
+            Complete Quest = 1
+          Embedded Script = 
+            SCHR - Basic Script Data = 
+              Unused = 00 00 00 00
+              RefCount = 4
+              CompiledSize = 74
+              VariableCount = 0
+              Type = Object
+              Flags = 1
+                Enabled = 1
+            SCDA - Compiled Embedded Script = 15 00 07 00 47 01 00 02 00 20 38 25 12 07 00 01 00 6E 00 00 00 00 37 10 05 00 01 00 72 02 00 36 10 05 00 01 00 72 03 00 36 10 05 00 01 00 72 04 00 39 10 0A 00 02 00 72 03 00 6E 0A 00 00 00 4A 11 07 00 01 00 6E 1F 00 00 00
+            SCTX - Embedded Script Source = Set GameHour to 8 | AutoDisplayObjectives 0 | StopQuest VCG01 | StartQuest VMQ01 | StartQuest VCG04 ; Character Revision enabled | Setstage VMQ01 10 | AddAchievement 31
+            References = 
+              SCRO - Global Reference = GameHour [GLOB:00000038]
+              SCRO - Global Reference = VCG01 "Ain't That a Kick in the Head" [QUST:00104C1C]
+              SCRO - Global Reference = VMQ01 "They Went That-a-Way" [QUST:000842DD]
+              SCRO - Global Reference = VCG04 "Player Character Revision" [QUST:0011649E]
+          NAM0 - Next Quest = VMQ01 "They Went That-a-Way" [QUST:000842DD]
+  Objectives = 
+    Objective = 
+      QOBJ - Objective Index = 10
+      NNAM - Description = Walk to the Vit-o-matic Vigor Tester.
+      Targets = 
+        Target = 
+          QSTA - Target = 
+            Target = VCG01VigorTesterREF [REFR:00104C13] (Places VCG01VigorTester "Vit-o-matic Vigor Tester" [ACTI:00104C0A] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+            Flags = 0000000000000000000000000000000000000000000000000000000000000000
+            Unused = 67 6D 0E
+    Objective = 
+      QOBJ - Objective Index = 30
+      NNAM - Description = Use the Vit-o-matic Vigor Tester.
+      Targets = 
+        Target = 
+          QSTA - Target = 
+            Target = VCG01VigorTesterREF [REFR:00104C13] (Places VCG01VigorTester "Vit-o-matic Vigor Tester" [ACTI:00104C0A] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+            Flags = 0000000000000000000000000000000000000000000000000000000000000000
+            Unused = 67 6D 0E
+    Objective = 
+      QOBJ - Objective Index = 40
+      NNAM - Description = Sit down on the couch in Doc Mitchell's living room.
+      Targets = 
+        Target = 
+          QSTA - Target = 
+            Target = DocMitchellCouchREF [REFR:00103E55] (Places VCG01DocMitchellCouch "Ruined Couch" [FURN:0012429A] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+            Flags = 0000000000000000000000000000000000000000000000000000000000000000
+            Unused = 68 6D 0E
+    Objective = 
+      QOBJ - Objective Index = 50
+      NNAM - Description = Follow Doc Mitchell to the exit.
+      Targets = 
+        Target = 
+          QSTA - Target = 
+            Target = VCG01DocMitchellExitMarkerREF [REFR:00105BCF] (Places XMarkerHeading [STAT:00000034] in GSDocMitchellHouse "Doc Mitchell's House" [CELL:00103DF9])
+            Flags = 0000000000000000000000000000000000000000000000000000000000000000
+            Unused = 68 6D 0E
+==== PERK AnimalFriend [00031DB5] in FalloutNV.esm
+AnimalFriend "Animal Friend" [PERK:00031DB5] = 00031DB5
+  Record Header = 
+    Signature = PERK
+    Data Size = 408
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = AnimalFriend "Animal Friend" [PERK:00031DB5]
+    Version Control Info 1 = 04 5C 16 00
+    Form Version = 15
+    Version Control Info 2 = 04 00
+  EDID - Editor ID = AnimalFriend
+  FULL - Name = Animal Friend
+  DESC - Description = At the first rank of this perk, animals simply won't attack. At the second rank, they will actually come to your aid in combat, but never against another animal.
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Perks\Perk_Animal Friend.dds
+  Conditions = 
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 6.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Charisma
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 45.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Survival
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Trait = False
+    Min Level = 10
+    Ranks = 2
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Quest + Stage
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Quest + Stage = 
+          Quest = Generic [QUST:000038B2]
+          Quest Stage = 020
+          Unused = 00 00 00
+      PRKF - End Marker = 
+    Effect = 
+      PRKE - Header = 
+        Type = Quest + Stage
+        Rank = 1
+        Priority = 0
+      DATA - Effect Data = 
+        Quest + Stage = 
+          Quest = Generic [QUST:000038B2]
+          Quest Stage = 030
+          Unused = 61 6E 00
+      PRKF - End Marker = 
+==== REPU RepNVCaesarsLegion [000F43DD] in FalloutNV.esm
+RepNVCaesarsLegion "Caesar's Legion" [REPU:000F43DD] = 000F43DD
+  Record Header = 
+    Signature = REPU
+    Data Size = 135
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = RepNVCaesarsLegion "Caesar's Legion" [REPU:000F43DD]
+    Version Control Info 1 = 16 55 16 00
+    Form Version = 15
+    Version Control Info 2 = 02 00
+  EDID - Editor ID = RepNVCaesarsLegion
+  FULL - Name = Caesar's Legion
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\reputations\reputations_caesars_legion.dds
+  DATA - Value = 100.000000
+==== SCPT VCG01SCRIPT
+ScriptName VCG01SCRIPT
+
+short bChooseSex;
+short nButton;
+short bRunTimer;
+short bGiveTest;   dialogue conditional
+float fTimer;
+
+short bBeganTest;
+
+; Doc reacts to the player's stats after he uses the vigor tester. We 
+; choose a stat with an extreme value to react to.
+; 0 = average
+; 1= low int
+; 2 = high int
+; 3 = low luck
+; 4 = high luck
+; 5 = low str
+; 6 = high str
+; 7 = low end
+; 8 = high end
+; 9 = low cha
+; 10 = high cha
+; 11 = low per
+; 12 = high per
+; 13 = low agi
+; 14 = high agi
+short nDocReaction
+
+; Stat that deviates most from 5.5 (the average value of a 1-10 scale)
+; Doc will comment on it.
+; 1 = STR
+; 2 = PER
+; 3 = END
+; 4 = CHA
+; 5 = INT
+; 6 = AGI
+; 7 = LUC
+short nMostExtremeStat; 
+short bLow; set if the most extreme stat is below 5.5
+
+; deviation from the mean of nMostExtremeStat
+float fMaxDeviation;
+float fCurrentValue;
+float fAbsCurrentValue;
+
+BEGIN menumode 1036
+	if getstage VCG01 == 36
+		setstage VCG01 40
+	endif
+END
+
+BEGIN GameMode
+
+	if bRunTimer == 1
+		if fTimer > 0
+			set fTimer to fTimer - GetSecondsPassed
+		else
+			; anywhere we need a timer
+			if getstage VCG01 == 0
+				setstage VCG01 1;
+			elseif getstage VCG01 == 1
+				setstage VCG01 3;
+			elseif getstage VCG01 == 5
+				setstage VCG01 7;
+			elseif getstage VCG01 == 7
+				setstage VCG01 8
+			elseif	getstage VCG01 == 10
+				setstage VCG01 15
+			elseif getstage VCG01 == 20
+				setstage VCG01 25
+			elseif GetStage VCG01 == 30
+				setstage VCG01 35
+			elseif GetStage VCG01 == 45
+				setstage VCG01 50
+			elseif GetStage VCG01 == 65
+; BEGIN DOC REACTION BLOCK - Doc reacts based on the player's chosen stats
+				set fCurrentValue to Player.GetActorValue Intelligence
+				set fCurrentValue to fCurrentValue - 5.5;
+				if (fCurrentValue < 0)
+					set bLow to 1;
+				else 
+					set bLow to 0;
+				endif
+				set fMaxDeviation to abs fCurrentValue;
+				set nMostExtremeStat to 5;
+		
+				set fCurrentValue to Player.GetActorValue Luck
+				set fCurrentValue to fCurrentValue - 5.5;
+
+				set fAbsCurrentValue to abs fCurrentValue;
+				if (fAbsCurrentValue > fMaxDeviation)
+					set fMaxDeviation to fAbsCurrentValue;
+					set nMostExtremeStat to 7
+					if (fCurrentValue < 0)
+						set bLow to 1;
+					else 
+						set bLow to 0;
+					endif
+				endif
+		
+				set fCurrentValue to Player.GetActorValue Strength
+				set fCurrentValue to fCurrentValue - 5.5;
+
+				set fAbsCurrentValue to abs fCurrentValue;
+				if (fAbsCurrentValue > fMaxDeviation)
+					set fMaxDeviation to fAbsCurrentValue;
+					set nMostExtremeStat to 1
+					if (fCurrentValue < 0)
+						set bLow to 1;
+					else 
+						set bLow to 0;
+					endif
+				endif
+		
+				set fCurrentValue to Player.GetActorValue Endurance
+				set fCurrentValue to fCurrentValue - 5.5;
+
+				set fAbsCurrentValue to abs fCurrentValue;
+				if (fAbsCurrentValue > fMaxDeviation)
+					set fMaxDeviation to fAbsCurrentValue;
+					set nMostExtremeStat to 3
+					if (fCurrentValue < 0)
+						set bLow to 1;
+					else 
+						set bLow to 0;
+					endif
+				endif
+		
+				set fCurrentValue to Player.GetActorValue Charisma
+				set fCurrentValue to fCurrentValue - 5.5;
+
+				set fAbsCurrentValue to abs fCurrentValue;
+				if (fAbsCurrentValue > fMaxDeviation)
+					set fMaxDeviation to fAbsCurrentValue;
+					set nMostExtremeStat to 4
+					if (fCurrentValue < 0)
+						set bLow to 1;
+					else 
+						set bLow to 0;
+					endif
+				endif
+		
+				set fCurrentValue to Player.GetActorValue Perception
+				set fCurrentValue to fCurrentValue - 5.5;
+
+				set fAbsCurrentValue to abs fCurrentValue;
+				if (fAbsCurrentValue > fMaxDeviation)
+					set fMaxDeviation to fAbsCurrentValue;
+					set nMostExtremeStat to 2
+					if (fCurrentValue < 0)
+						set bLow to 1;
+					else 
+						set bLow to 0;
+					endif
+				endif
+		
+				set fCurrentValue to Player.GetActorValue Agility
+				set fCurrentValue to fCurrentValue - 5.5;
+				set fAbsCurrentValue to abs fCurrentValue;
+
+				if (fAbsCurrentValue > fMaxDeviation)
+					set fMaxDeviation to fAbsCurrentValue;
+					set nMostExtremeStat to 6				
+					if (fCurrentValue < 0)
+						set bLow to 1;
+					else 
+						set bLow to 0;
+					endif
+				endif
+		
+				; now choose the appropriate reaction based on findings
+				; he reacts to stats >= 8 or <= 2
+				if ((fMaxDeviation >= 2.5 && bLow == 0) || (fMaxDeviation >= 3.5 && bLow == 1))
+					if(bLow)
+						if (nMostExtremeStat == 1)
+							Set VCG01.nDocReaction to 5;
+						elseif (nMostExtremeStat == 2)
+							Set VCG01.nDocReaction to 11;
+						elseif (nMostExtremeStat == 3)
+							Set VCG01.nDocReaction to 7;
+						elseif (nMostExtremeStat == 4)
+							Set VCG01.nDocReaction to 9;
+						elseif (nMostExtremeStat == 5)
+							Set VCG01.nDocReaction to 1;
+						elseif (nMostExtremeStat == 6)
+							Set VCG01.nDocReaction to 13;
+						elseif (nMostExtremeStat == 7)
+							Set VCG01.nDocReaction to 3;
+						endif
+					else
+						if (nMostExtremeStat == 1)
+							Set VCG01.nDocReaction to 6;
+						elseif (nMostExtremeStat == 2)
+							Set VCG01.nDocReaction to 12;
+						elseif (nMostExtremeStat == 3)
+							Set VCG01.nDocReaction to 8;
+						elseif (nMostExtremeStat == 4)
+							Set VCG01.nDocReaction to 10;
+						elseif (nMostExtremeStat == 5)
+							Set VCG01.nDocReaction to 2;
+						elseif (nMostExtremeStat == 6)
+							Set VCG01.nDocReaction to 14;
+						elseif (nMostExtremeStat == 7)
+						Set VCG01.nDocReaction to 4;
+					endif
+				endif
+			endif	
+
+; END DOC REACTION BLOCK
+				setstage VCG01 70
+			elseif GetStage VCG01 == 78
+				setstage VCG01 79
+			elseif GetStage VCG01 == 85
+				setstage VCG01 90
+			elseif GetStage VCG01 == 90
+				setstage VCG01 95
+			elseif GetStage VCG01 == 98
+				setstage VCG01 100;
+			elseif GetStage VCG01 == 100
+				setstage VCG01 102
+			elseif GetStage VCG01 == 102
+				setstage VCG01 105
+			endif
+		endif
+	endif
+
+
+	if bChooseSex== 0 && GetStage VCG01 == 17
+		ShowMessage VCG01ChooseSexMessage
+		set bChooseSex to 1
+	endif
+
+
+	if bChooseSex== 1
+		set nButton to GetButtonPressed
+		if nButton> -1
+			set bChooseSex to 2
+			if nButton== 0
+				player.sexChange male 1
+			elseif nButton== 1
+				player.sexChange female 1
+			endif
+			SetStage VCG01 20
+		endif
+	endif
+END
+
+
+
+==== SCPT VMQ01QuestScript
+scn VMQ01QuestScript
+
+short GotJessupNote
+short GotTrudyNote
+short bNiptonMarker			; If the Nipton Marker has been found
+short bPrimmClosed			; Close Primm Objectives after the player gets Khan information from Manny
+
+begin GameMode
+
+	if (GotJessupNote == 0) && (GetHasNote VMQ01JessupNote)
+		SetStage VMQ01 100
+		setobjectivedisplayed VMQTops 10 1
+		setstage VMQTops 10
+		set GotJessupNote to 1
+	endif
+
+	if (GSVictorRef.GetUnconscious == 1)
+		if (GetObjectiveDisplayed VMQ01 25 == 1) && (GetObjectiveCompleted VMQ01 25 == 0)
+			SetObjectiveDisplayed VMQ01 25 0
+		endif
+	endif
+
+	if NiptonMapMarker.GetMapMarkerVisible == 2 && bNiptonMarker == 0
+		set bNiptonMarker to 1
+		showmessage GenericMarkerUpdated
+	endif
+	if GetHasNote VMQ01BeagleJournalNote && GetObjectiveDisplayed VMQ01 38 == 0 && GetObjectiveDisplayed VMQ01 40 == 0 && GetObjectiveDisplayed VMQ01 50 == 0  && GetObjectiveDisplayed VMQ01 46 == 0
+		
+		; JSH 8/14
+		if (GetObjectiveDisplayed VMQ01 34 == 1) && (GetObjectiveCompleted VMQ01 34 == 0)
+			SetObjectiveDisplayed VMQ01 34 0
+		endif
+
+		setobjectivecompleted VMQ01 36 1
+		setobjectivedisplayed VMQ01 38 1
+	endif
+	if bPrimmClosed == 1		; If the player knows about the Khans Involvement, Hide the Primm Objectives
+		if GetObjectiveCompleted VMQ01 30 == 0 && GetObjectiveDisplayed VMQ01 30
+			setObjectiveDisplayed VMQ01 30 0
+		endif
+		if GetObjectiveCompleted VMQ01 34 == 0 && GetObjectiveDisplayed VMQ01 34
+			setObjectiveDisplayed VMQ01 34 0
+		endif
+		if GetObjectiveCompleted VMQ01 36 == 0 && GetObjectiveDisplayed VMQ01 36
+			setObjectiveDisplayed VMQ01 36 0
+		endif
+		if GetObjectiveCompleted VMQ01 38 == 0 && GetObjectiveDisplayed VMQ01 38
+			setObjectiveDisplayed VMQ01 38 0
+		endif
+		if GetObjectiveCompleted VMQ01 40 == 0 && GetObjectiveDisplayed VMQ01 40
+			setObjectiveDisplayed VMQ01 40 0
+		endif
+	endif
+end

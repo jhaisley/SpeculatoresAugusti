@@ -1,0 +1,47 @@
+scn SPXFnDriftOne
+; UDF: Gray Man drift for one reputation value (a faction's fame or infamy).
+; The real total is fStored (held by the duster's mask, 0 when not masked) plus the game's current
+; value. A total above fTarget is cut by up to fAmount, never below fTarget: first from the stored
+; part, then from the current value. With bRaise, a total below fTarget grows by up to fAmount, into
+; the stored part while masked (so the mask keeps hiding it), else into the current value.
+; Returns the new stored part.
+ref rRep
+short iSide
+float fStored
+float fAmount
+float fTarget
+short bRaise
+short bMasked
+float fCur
+float fCut
+float fTake
+
+Begin Function {rRep iSide fStored fAmount fTarget bRaise bMasked}
+	set fCur to GetReputation rRep iSide
+	if fStored + fCur > fTarget
+		set fCut to fStored + fCur - fTarget
+		if fCut > fAmount
+			set fCut to fAmount
+		endif
+		set fTake to fCut
+		if fTake > fStored
+			set fTake to fStored
+		endif
+		set fStored to fStored - fTake
+		set fCut to fCut - fTake
+		if fCut > 0
+			SetReputation rRep iSide (fCur - fCut)
+		endif
+	elseif bRaise && fStored + fCur < fTarget
+		set fCut to fTarget - fStored - fCur
+		if fCut > fAmount
+			set fCut to fAmount
+		endif
+		if bMasked
+			set fStored to fStored + fCut
+		else
+			SetReputation rRep iSide (fCur + fCut)
+		endif
+	endif
+	SetFunctionValue fStored
+End

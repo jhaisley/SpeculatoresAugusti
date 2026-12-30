@@ -1,0 +1,77 @@
+scn SPXFnGrayDrift
+; UDF, called every frame by SPXMainScript: Gray Man drift. While the Speculator's Duster is worn,
+; reputation with every faction (FLST SPXGrayManReps, built from all REPU records) moves at fPerDay
+; points per in-game day:
+; - fame down to the lowest Accepted level and infamy down to the lowest Shunned level
+;   (fTierFrac of the faction's maximum, rounded up); values already below stay put;
+; - the Legion instead: fame toward medium-high Accepted (fLegionFameFrac of 100), up or down, and
+;   infamy toward 0. The Speculator stays Caesar's man.
+; Slow on purpose: a massacre is not washed out by one night's sleep, but weeks in the coat let a
+; name be forgotten. Time without the duster does not count. Tunable live with Hot Reload.
+float fPerDay
+float fTierFrac
+float fLegionFameFrac
+float fNow
+float fAmount
+float fMax
+float fFameTarget
+float fInfTarget
+float fStored
+short bMasked
+short bLegion
+short bNCR
+short iCount
+short i
+ref rRep
+
+Begin Function {}
+	set fPerDay to 1
+	set fTierFrac to 0.15
+	set fLegionFameFrac to 0.4
+	set fNow to GameDaysPassed
+	if player.GetEquipped SPXDusterList == 0 || SPXDusterQuest.fDriftLastDay <= 0
+		set SPXDusterQuest.fDriftLastDay to fNow
+		return
+	endif
+	; about once an in-game hour
+	if fNow - SPXDusterQuest.fDriftLastDay < 0.04
+		return
+	endif
+	set fAmount to (fNow - SPXDusterQuest.fDriftLastDay) * fPerDay
+	set SPXDusterQuest.fDriftLastDay to fNow
+	set bMasked to SPXDusterQuest.bMasked
+
+	set iCount to ListGetCount SPXGrayManReps
+	set i to 0
+	while i < iCount
+		set rRep to ListGetNthForm SPXGrayManReps i
+		set i to i + 1
+		set fMax to call SPXFnRepValue rRep
+		set bLegion to 0
+		set bNCR to 0
+		if eval (rRep == RepNVCaesarsLegion)
+			set bLegion to 1
+		elseif eval (rRep == RepNVNCR)
+			set bNCR to 1
+		endif
+		if bLegion
+			set fFameTarget to fMax * fLegionFameFrac
+			set fInfTarget to 0
+		else
+			; the tier starts at the band edge rounded up (Goodsprings: 15 * 0.15 = 2.25, Accepted at 3)
+			set fFameTarget to Ceil (fMax * fTierFrac)
+			set fInfTarget to fFameTarget
+		endif
+		; while masked, NCR and Legion values are partly held by the mask (SPXFnMask)
+		if bMasked && bLegion
+			set SPXDusterQuest.fLegNeg to call SPXFnDriftOne rRep 0 SPXDusterQuest.fLegNeg fAmount fInfTarget 0 1
+			set SPXDusterQuest.fLegPos to call SPXFnDriftOne rRep 1 SPXDusterQuest.fLegPos fAmount fFameTarget 1 1
+		elseif bMasked && bNCR
+			set SPXDusterQuest.fNCRNeg to call SPXFnDriftOne rRep 0 SPXDusterQuest.fNCRNeg fAmount fInfTarget 0 1
+			set SPXDusterQuest.fNCRPos to call SPXFnDriftOne rRep 1 SPXDusterQuest.fNCRPos fAmount fFameTarget 0 1
+		else
+			set fStored to call SPXFnDriftOne rRep 0 0 fAmount fInfTarget 0 0
+			set fStored to call SPXFnDriftOne rRep 1 0 fAmount fFameTarget bLegion 0
+		endif
+	loop
+End

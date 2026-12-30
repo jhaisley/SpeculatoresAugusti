@@ -1,0 +1,125 @@
+scn SPXVesperScript
+; Quest SPXVesperQuest (start game enabled, runs every second): Veteran Ranger Vesper, contract 7.
+; Inactive until her contract is offered (SPXFnContractOffer sets SPXVesperActive). Then:
+; - Circuit: she works Ranger Stations Bravo, Delta and Echo, a day at each, moving on at dusk.
+;   The move is a MoveTo, made only while the player is far away, and a sandbox package around
+;   the new spot (walking her across the whole Mojave would be fragile).
+; - Delta mines: two frag mines behind the shack, out only while she's at Delta and never once
+;   Arizona Killer (VMQ03b) has begun.
+; - Echo: from 2 to 5 am she sleeps on her bedroll (SPXVesperSleep), unless she's fighting.
+; - Standoff: when she spots the player close up, she calls them out once (GREETING); the answer
+;   picks how fast she draws (SPXFnVesperDialogue), and the fight starts here.
+; The contract's clean-kill judge does the rest: a kill before she detects you is the First Strike.
+; Once she fights the player, SPXVesperHostile goes on for good (half the NCR patrols become hers).
+
+short bHandlers
+short bStarted
+short iStation
+short bStandoff
+short bSleeping
+float fLastMove
+ref rTarget
+
+Begin GameMode
+	; topic handlers are not saved: register on every load
+	if bHandlers == 0 || GetGameLoaded || GetGameRestarted
+		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperCalm
+		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperGaze
+		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperRing
+		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperBluff
+		set bHandlers to 1
+	endif
+	if SPXVesperActive == 0
+		return
+	endif
+
+	if bStarted == 0
+		SPXVesperREF.Enable
+		SPXVesperREF.MoveTo SPXVesperBravoREF
+		SPXVesperREF.SetAV Perception 9
+		SPXVesperREF.AddScriptPackage SPXVesperSandbox
+		set iStation to 0
+		set fLastMove to GameDaysPassed
+		set bStarted to 1
+		return
+	endif
+
+	; she has turned on the player (her standoff fight, or they drew on her): from now on some of the
+	; NCR road patrols are hers and hostile on sight (SPXNCRPatrolScript, SPXVesperFaction)
+	if SPXVesperHostile == 0 && SPXVesperREF.GetDead == 0
+		set rTarget to SPXVesperREF.GetCombatTarget
+		if rTarget == PlayerREF
+			set SPXVesperHostile to 1
+		endif
+	endif
+
+	if SPXVesperREF.GetDead
+		SPXVesperMinesREF.Disable
+		StopQuest SPXVesperQuest
+		return
+	endif
+
+	; the fight an answer asked for, once the dialogue has closed
+	if SPXVesperFightPending
+		if MenuMode == 0
+			set SPXVesperFightDelay to SPXVesperFightDelay - GetSecondsPassed
+			if SPXVesperFightDelay <= 0
+				SPXVesperREF.SetRestrained 0
+				SPXVesperREF.StartCombat player
+				set SPXVesperFightPending to 0
+			endif
+		endif
+		return
+	endif
+
+	; the standoff: once, when she has spotted the player close up and nobody is fighting yet
+	if bStandoff == 0 && SPXVesperREF.GetInSameCell player
+		if SPXVesperREF.GetDetected player && SPXVesperREF.GetDistance player < 1500
+			if player.IsInCombat == 0 && SPXVesperREF.IsInCombat == 0
+				set bStandoff to 1
+				SPXVesperREF.StartConversation player GREETING
+			endif
+		endif
+	endif
+
+	; the circuit: at dusk, a day after the last move, and only while the player is far away
+	if GameHour >= 19 && GameDaysPassed - fLastMove >= 0.75
+		if SPXVesperREF.GetInSameCell player == 0 && SPXVesperREF.IsInCombat == 0
+			if SPXVesperREF.GetDistance player > 8000 || SPXVesperREF.GetInWorldspace WastelandNV == 0 || player.IsInInterior
+				set iStation to iStation + 1
+				if iStation > 2
+					set iStation to 0
+				endif
+				if iStation == 0
+					SPXVesperREF.MoveTo SPXVesperBravoREF
+				elseif iStation == 1
+					SPXVesperREF.MoveTo SPXVesperDeltaREF
+				else
+					SPXVesperREF.MoveTo SPXVesperEchoREF
+				endif
+				SPXVesperREF.AddScriptPackage SPXVesperSandbox
+				set fLastMove to GameDaysPassed
+			endif
+		endif
+	endif
+
+	; Echo: asleep on the bedroll from 2 to 5 am
+	if iStation == 2 && GameHour >= 2 && GameHour < 5
+		if bSleeping == 0 && SPXVesperREF.IsInCombat == 0
+			SPXVesperREF.AddScriptPackage SPXVesperSleep
+			set bSleeping to 1
+		endif
+	elseif bSleeping
+		SPXVesperREF.AddScriptPackage SPXVesperSandbox
+		set bSleeping to 0
+	endif
+
+	; the Delta mines
+	if iStation == 1 && GetStage VMQ03b == 0 && GetQuestRunning VMQ03b == 0
+		if SPXVesperMinesREF.GetDisabled
+			SPXVesperMinesREF.Enable
+		endif
+	elseif SPXVesperMinesREF.GetDisabled == 0
+		SPXVesperMinesREF.Disable
+	endif
+End

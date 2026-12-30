@@ -1,0 +1,12 @@
+scn SPXFnBoSSwapGuard
+; UDF: put one Honor Guard into Mourning Steel (called off-screen by SPXBoSTurnScript).
+ref rGuard
+
+Begin Function {rGuard}
+	rGuard.RemoveItem ArmorPowerBrotherhoodOfSteelT45D 1 1
+	rGuard.RemoveItem ArmorPowerT45dHelmet 1 1
+	rGuard.AddItem SPXHonorGuardArmor 1 1
+	rGuard.AddItem SPXHonorGuardHelmet 1 1
+	rGuard.EquipItem SPXHonorGuardArmor 1 1
+	rGuard.EquipItem SPXHonorGuardHelmet 1 1
+End

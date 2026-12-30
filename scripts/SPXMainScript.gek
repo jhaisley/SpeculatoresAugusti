@@ -1,0 +1,258 @@
+scn SPXMainScript
+; Quest SPXMain (start game enabled, delay 0.25s).
+; Speculator state + per-tick mechanics: crouch speed, non-faction gear sneak bonus, Hunter's Sight, clean-kill read,
+; target marking, Inquisitor's Gaze readout, Gray Man suspension reset and drift, guard-dog synergy.
+; Requires xNVSE + JIP LN. Tunable live with Hot Reload (edit the .gek in Scripts\SpeculatoresAugusti.esp\).
+
+; ---- story/dialogue state (read by dialogue conditions)
+short bSpeculator
+short bNonFactionGear
+short iDocState
+short iSunnyState
+short bCurtisRevealed
+short bBennyIntel
+short bBennyFort
+short bBennyRattled
+
+; ---- tunables
+float fCrouchSpeedBonus
+float fPrimusSneakSpeed
+float fGearSneakBonus
+float fMarkSeconds
+
+; ---- runtime
+short bInit
+float fCrouchApplied
+float fGearSneakApplied
+short bHunterSight
+ref rAimTarget
+float fAimTime
+ref rLastReadout
+float fWant
+float fDelta
+float fTargetDT
+short bWantSight
+short bNight
+ref rCross
+ref rWeapon
+ref rCell
+; clean-kill read (tinted goggles)
+short iCleanShown   ; dot last set: 0 off, 1 green (possible), 2 red: in combat, 3 combat in the last 10 s, 4 target saw you
+short iCleanWant
+short iCleanKey
+short iCleanState
+ref rCleanAim
+ref rCleanRef
+float fCleanSeen
+short bJustLoaded   ; GetGameLoaded answers once per script per load, so keep it
+ref rAdvList
+short bAimShown   ; last value sent to the dot's _SPXAim
+short bRingOn     ; signet worn this tick (for SPXFnSignetTruce)
+
+Begin GameMode
+	if bInit == 0
+		set fCrouchSpeedBonus to 15
+		set fPrimusSneakSpeed to 15
+		set fGearSneakBonus to 10
+		set fMarkSeconds to 2
+		let SPXDusterQuest.aDogs := ar_Construct "array"
+		set bInit to 1
+	endif
+
+	; event handlers are not saved: register on every load
+	set bJustLoaded to GetGameLoaded
+	if bJustLoaded || GetGameRestarted || bInit == 1
+		SetEventHandler "OnHit" SPXFnOnHit "second"::PlayerRef
+		set bInit to 2
+		; Advanced Recon Tech (if loaded): the recon goggles join its night-vision, thermal and optics lists,
+		; so its N-key night vision, thermal and TAC radar work with them (lists by FormID, no master needed).
+		; ListGetFormIndex, not IsInList: vanilla IsInList needs a calling reference and halted this script.
+		if IsModLoaded "Advanced Recon Tech.esm"
+			let rAdvList := GetFormFromMod "Advanced Recon Tech.esm" "0598F2"
+			if rAdvList
+				if ListGetFormIndex rAdvList SPXArmorGogglesRecon < 0
+					ListAddForm rAdvList SPXArmorGogglesRecon
+				endif
+			endif
+			let rAdvList := GetFormFromMod "Advanced Recon Tech.esm" "0598F3"
+			if rAdvList
+				if ListGetFormIndex rAdvList SPXArmorGogglesRecon < 0
+					ListAddForm rAdvList SPXArmorGogglesRecon
+				endif
+			endif
+			; its optics list too: with an optics item and a radar item (the Pip-Boy, when its MCM
+			; "Pip-Boy TAC" is on) its TAC radar runs whenever the goggles are worn, not only in a scope
+			let rAdvList := GetFormFromMod "Advanced Recon Tech.esm" "059EB1"
+			if rAdvList
+				if ListGetFormIndex rAdvList SPXArmorGogglesRecon < 0
+					ListAddForm rAdvList SPXArmorGogglesRecon
+				endif
+			endif
+		endif
+	endif
+
+	if bSpeculator == 0
+		return
+	endif
+
+	; ---------------- crouch speed (trait, + Primus)
+	set fWant to 0
+	if player.IsSneaking
+		if player.HasPerk SPXTraitSpeculator
+			set fWant to fCrouchSpeedBonus
+		endif
+		if player.HasPerk SPXPerkPrimus
+			set fWant to fWant + fPrimusSneakSpeed
+		endif
+	endif
+	if fWant != fCrouchApplied
+		set fDelta to fWant - fCrouchApplied
+		player.ModAV SpeedMult fDelta
+		set fCrouchApplied to fWant
+	endif
+
+	; ---------------- non-faction gear
+	let bNonFactionGear := call SPXFnNonFactionGear
+	set fWant to 0
+	if bNonFactionGear
+		if player.HasPerk SPXTraitSpeculator
+			set fWant to fGearSneakBonus
+		endif
+	endif
+	if fWant != fGearSneakApplied
+		set fDelta to fWant - fGearSneakApplied
+		player.ModAV Sneak fDelta
+		set fGearSneakApplied to fWant
+	endif
+
+	; ---------------- Hunter's Sight (tinted goggles): crouched + (night or interior)
+	set bWantSight to 0
+	set bNight to 0
+	if GameHour >= 20 || GameHour < 6
+		set bNight to 1
+	endif
+	if player.GetEquipped SPXGogglesList
+		if player.IsSneaking
+			if player.IsInInterior || bNight
+				set bWantSight to 1
+			endif
+		endif
+	endif
+	if bWantSight != bHunterSight
+		if bWantSight
+			ApplyImageSpaceModifier FriendOfTheNightISFX
+		else
+			RemoveImageSpaceModifier FriendOfTheNightISFX
+		endif
+		set bHunterSight to bWantSight
+	endif
+
+	; ---------------- clean-kill read (tinted goggles): a green or red dot beside the stealth meter
+	; (menus\prefabs\spx\spxcleandot.xml, injected by UIO), set whenever the read changes. Mirrors the
+	; contract judge (SPXFnContractTick): no combat from 10 s before the kill, and the target (an active
+	; contract under the crosshair) hasn't detected you in that time. NCR infamy can't be known ahead.
+	if player.GetEquipped SPXGogglesList && SPXContractsData.iCount >= 14
+		set iCleanWant to 1
+		if player.IsInCombat
+			set iCleanWant to 2
+		elseif SPXContractsData.fNow - SPXContractsData.fLastCombat < 10
+			set iCleanWant to 3
+		else
+			set rCleanAim to GetCrosshairRef
+			if rCleanAim
+				set iCleanKey to 0
+				while iCleanKey < SPXContractsData.iCount
+					let rCleanRef := SPXContractsData.aRef[iCleanKey]
+					if rCleanRef == rCleanAim
+						let iCleanState := SPXContractsData.aState[iCleanKey]
+						let fCleanSeen := SPXContractsData.aDetectTime[iCleanKey]
+						if iCleanState == 1 && SPXContractsData.fNow - fCleanSeen < 10
+							set iCleanWant to 4
+						endif
+						break
+					endif
+					set iCleanKey to iCleanKey + 1
+				loop
+			endif
+		endif
+		; the HUD is rebuilt on load, so set it again then
+		if bJustLoaded
+			set iCleanShown to 0
+			set bAimShown to -1
+		endif
+		; aiming (a scope hides the stealth meter): the dot moves below the crosshair and stays visible
+		if player.IsAiming != bAimShown
+			set bAimShown to player.IsAiming
+			SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXAim" bAimShown
+		endif
+		if iCleanWant != iCleanShown
+			SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXOn" 1
+			if iCleanWant == 1
+				SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXR" 80
+				SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXG" 255
+				SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXB" 80
+			else
+				SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXR" 255
+				SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXG" 60
+				SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXB" 60
+			endif
+			set iCleanShown to iCleanWant
+		endif
+	elseif iCleanShown
+		SetUIFloat "HUDMainMenu/SPXCleanDot/_SPXOn" 0
+		set iCleanShown to 0
+	endif
+
+	; ---------------- marking (trait): aim at a human for fMarkSeconds -> Marked 30s
+	set rCross to GetCrosshairRef
+	if rCross == 0 || player.IsAiming == 0
+		set rAimTarget to 0
+		set fAimTime to 0
+	elseif rCross.IsActor
+		if rCross.GetIsCreature == 0 && rCross.GetDead == 0
+			if rCross == rAimTarget
+				set fAimTime to fAimTime + GetSecondsPassed
+			else
+				set rAimTarget to rCross
+				set fAimTime to 0
+			endif
+			if player.HasPerk SPXTraitSpeculator && fAimTime >= fMarkSeconds
+				if rCross.HasMagicEffect SPXMgefMarked == 0
+					rCross.CIOS SPXSpellMarked
+				endif
+			endif
+			; Inquisitor's Gaze readout (once per target)
+			if player.HasPerk SPXPerkInquisitorsGaze && rCross != rLastReadout && fAimTime >= 0.75
+				set fTargetDT to rCross.GetAV DamageThreshold
+				set rWeapon to rCross.GetEquippedObject 5
+				if rWeapon
+					MessageEx "%n: DT %.0f, wielding %n" rCross fTargetDT rWeapon
+				else
+					MessageEx "%n: DT %.0f, unarmed" rCross fTargetDT
+				endif
+				set rLastReadout to rCross
+			endif
+		endif
+	endif
+
+	; ---------------- Gray Man: masking returns after leaving the cell where cover was blown
+	if SPXDusterQuest.bMaskSuspended
+		set rCell to player.GetParentCell
+		if rCell != SPXDusterQuest.rSuspendCell && player.IsInCombat == 0
+			set SPXDusterQuest.bMaskSuspended to 0
+			if player.GetEquipped SPXDusterList
+				call SPXFnMask 1
+			endif
+		endif
+	endif
+
+	; ---------------- Gray Man: reputation fades toward neutral while the duster is worn
+	call SPXFnGrayDrift
+
+	; ---------------- Shadow of Rome + Animal Friend: guard dogs ignore the disguise
+	call SPXFnDogSynergy
+
+	; ---------------- Signet Ring of Augustus: Legion troops fighting the player stand down
+	set bRingOn to player.GetEquipped SPXSignetRing
+	call SPXFnSignetTruce bRingOn
+End

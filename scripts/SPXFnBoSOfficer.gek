@@ -1,0 +1,45 @@
+scn SPXFnBoSOfficer
+; UDF: officer iKey (2 Ramos, 3 Schuler, 4 Lorenzo, 5 Ibsen) is turned by iMode
+; (1 killed, 2 framed, 3 compromised). Records the state, counts the officer once, stops kill
+; tracking, and confines a framed officer (message, then disabled for good).
+short iKey
+short iMode
+short iOld
+ref rOfficer
+
+Begin Function {iKey, iMode}
+	let rOfficer := SPXBoSData.aRef[iKey]
+	set iOld to 0
+	if iKey == 2
+		set iOld to SPXBoSRamosState
+		set SPXBoSRamosState to iMode
+	elseif iKey == 3
+		set iOld to SPXBoSSchulerState
+		set SPXBoSSchulerState to iMode
+	elseif iKey == 4
+		set iOld to SPXBoSLorenzoState
+		set SPXBoSLorenzoState to iMode
+	elseif iKey == 5
+		set iOld to SPXBoSIbsenState
+		set SPXBoSIbsenState to iMode
+	endif
+	if iOld != 0
+		return
+	endif
+	set SPXBoSLeadersTurned to SPXBoSLeadersTurned + 1
+	if iMode != 1
+		let SPXBoSData.aState[iKey] := 0
+	endif
+	if iMode == 2
+		if iKey == 2
+			ShowMessage SPXMsgConfinedRamos
+		elseif iKey == 3
+			ShowMessage SPXMsgConfinedSchuler
+		elseif iKey == 4
+			ShowMessage SPXMsgConfinedLorenzo
+		elseif iKey == 5
+			ShowMessage SPXMsgConfinedIbsen
+		endif
+		rOfficer.Disable
+	endif
+End

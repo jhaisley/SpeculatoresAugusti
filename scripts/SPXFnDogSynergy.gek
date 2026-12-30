@@ -1,0 +1,84 @@
+scn SPXFnDogSynergy
+; UDF, called each tick by SPXMainScript.
+; With Shadow of Rome + Animal Friend, guard dogs in disguise-sniffer factions near a disguised player
+; are taken out of their sniffer faction, so the vanilla disguise pulse never flags them and they
+; never raise the alarm. They are put back when the player is no longer disguised or leaves the cell.
+; Rank 2 Animal Friend: dogs stay neutral (StopCombat) instead of turning on their handlers.
+ref rDog
+ref rFac
+short bDisguised
+short bActive
+short bKeep
+short iRank
+array_var aList
+array_var aKeep
+array_var aEntry
+array_var aPair
+
+Begin Function {}
+	set bDisguised to SPXDusterQuest.bMasked
+	if GetQuestRunning DisguiseFactionPulseQuest
+		if DisguiseFactionPulseQuest.bFactionArmorEquipped
+			set bDisguised to 1
+		endif
+	endif
+	set bActive to 0
+	if bDisguised
+		if player.HasPerk SPXPerkShadowOfRome && player.HasPerk AnimalFriend
+			set bActive to 1
+		endif
+	endif
+
+	; restore dogs we changed when no longer active or out of range
+	let aList := SPXDusterQuest.aDogs
+	let aKeep := ar_Construct "array"
+	foreach aEntry <- aList
+		let aPair := aEntry["value"]
+		let rDog := aPair[0]
+		let rFac := aPair[1]
+		set bKeep to 0
+		if bActive
+			if rDog.GetInSameCell player && rDog.GetDead == 0
+				set bKeep to 1
+			endif
+		endif
+		if bKeep
+			ar_Append aKeep aPair
+		else
+			rDog.AddToFaction rFac 0
+		endif
+	loop
+	let SPXDusterQuest.aDogs := aKeep
+
+	if bActive == 0
+		return
+	endif
+
+	set iRank to player.GetPerkRank AnimalFriend
+	; scan nearby creatures (form type 43 = creature, depth 1 cell)
+	set rDog to GetFirstRef 43 1
+	while rDog
+		if rDog.GetDead == 0 && rDog.GetDistance player < 2048
+			set rFac to 0
+			if rDog.GetInFaction VNCRSnifferFaction
+				set rFac to VNCRSnifferFaction
+			elseif rDog.GetInFaction VCaesarsLegionSnifferFaction
+				set rFac to VCaesarsLegionSnifferFaction
+			endif
+			if rFac
+				rDog.RemoveFromFaction rFac
+				let aPair := ar_List rDog, rFac
+				ar_Append aKeep aPair
+				if rDog.IsInCombat && iRank >= 2
+					rDog.StopCombat
+				endif
+				if SPXDusterQuest.bDogHintShown == 0
+					ShowMessage SPXMsgGuardDog
+					set SPXDusterQuest.bDogHintShown to 1
+				endif
+			endif
+		endif
+		set rDog to GetNextRef
+	loop
+	let SPXDusterQuest.aDogs := aKeep
+End

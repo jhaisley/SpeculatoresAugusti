@@ -1,0 +1,287 @@
+# Vox in Ferro ("The Voice in Iron"): Hidden Valley dialogue.
+# Schema: data/dialogue_schema.md. Two extra keys for this file:
+#   new: true      the line was written for this quest (needs review); absent = verbatim from the spec
+#   effect: Name   a side effect run by SPXFnBoSDialogue when this INFO is spoken (no result scripts)
+# Speakers: EdgarHardin (the real Elder), SPXHardinImpostor (Decanus Verus as "Elder Hardin"),
+# SPXHonorGuard (all three), SPXBoSBuilder (phase-1 paladins), Ramos, LindaSchuler,
+# HVKnightEDE (Senior Knight Lorenzo), HVScribeIbsen, HVPaladin (any Hidden Valley paladin).
+
+# --- Act I: Elder Hardin is talked into the north bunker (Stage 30) -------------------------
+- id: SPXBoSHardinThreat
+  speaker: EdgarHardin
+  topic: SPXBoSTopicThreat
+  prompt: "About Taggart's death. You should see what I found."
+  conditions: [BoSStage30]
+  text: "Taggart's death has the whole bunker whispering. If you know something, out with it."
+  choices: [SPXBoSTopicEvidence, SPXBoSTopicSpeech, SPXBoSTopicGaze]
+  new: true
+
+- id: SPXBoSHardinEvidence
+  speaker: EdgarHardin
+  topic: SPXBoSTopicEvidence
+  prompt: "Schuler's desk. A torn note in her hand and an empty vial from the med-bay stores."
+  conditions: [BoSStage30]
+  text: "You're right—and I don't like that you're right. If someone put Taggart down in the middle of L2 without tripping a single alarm, sitting behind that desk makes me a target waiting for a knife. The north surface bunker has solid blast plating and one way in. I'll have the knights fortify it, seal the hatch, and run operations by terminal until this whole nest is clean. Tell no one until the sandbags are up."
+  effect: HardinRelocates
+  note: "Prompt is NEW; Hardin's line is verbatim."
+
+- id: SPXBoSHardinSpeech
+  speaker: EdgarHardin
+  topic: SPXBoSTopicSpeech
+  prompt: "[Speech 65] Taggart died behind a full watch. Whoever did it walks your halls. You need one door, one guard detail, and orders by terminal."
+  conditions: [BoSStage30]
+  check: {skill: Speech, value: 65}
+  text: "You're right—and I don't like that you're right. If someone put Taggart down in the middle of L2 without tripping a single alarm, sitting behind that desk makes me a target waiting for a knife. The north surface bunker has solid blast plating and one way in. I'll have the knights fortify it, seal the hatch, and run operations by terminal until this whole nest is clean. Tell no one until the sandbags are up."
+  effect: HardinRelocates
+  note: "Prompt is NEW; Hardin's line is verbatim."
+
+- id: SPXBoSHardinSpeechFail
+  speaker: EdgarHardin
+  topic: SPXBoSTopicSpeech
+  conditions: [BoSStage30]
+  check_failed: {skill: Speech, value: 65}
+  text: "Fear is cheap, Courier. Bring me something I can hold in my hand."
+  new: true
+
+- id: SPXBoSHardinGaze
+  speaker: EdgarHardin
+  topic: SPXBoSTopicGaze
+  prompt: "[Inquisitor's Gaze] Ramos still salutes McNamara's portrait when he thinks no one is looking. How many keys to L2 does he hold?"
+  conditions: [BoSStage30]
+  check: {perk: SPXPerkInquisitorsGaze}
+  text: "You're right—and I don't like that you're right. If someone put Taggart down in the middle of L2 without tripping a single alarm, sitting behind that desk makes me a target waiting for a knife. The north surface bunker has solid blast plating and one way in. I'll have the knights fortify it, seal the hatch, and run operations by terminal until this whole nest is clean. Tell no one until the sandbags are up."
+  effect: HardinRelocates
+  note: "Prompt is NEW; Hardin's line is verbatim."
+
+# --- Construction (phase 1) and Honor Guard (phase 2) --------------------------------------
+- id: SPXBoSBuilderBark
+  speaker: SPXBoSBuilder
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [BoSPhase1]
+  text: "Security retrofit by Elder's decree. Back to the main bunker."
+
+- id: SPXBoSGuardBark1
+  speaker: SPXHonorGuard
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [BoSPhase2]
+  text: "Halt. No unscheduled approaches. State your business or return to L1."
+- id: SPXBoSGuardBark2
+  speaker: SPXHonorGuard
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [BoSPhase2]
+  text: "The Elder does not take visitors. If he has orders for you, they're on the terminal."
+- id: SPXBoSGuardBark3
+  speaker: SPXHonorGuard
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [BoSPhase2, NearCommandHatch]
+  text: "Step back from the hatch. Last warning."
+- id: SPXBoSGuardBark4
+  speaker: SPXHonorGuard
+  topic: IDLE
+  type: bark
+  bark_kind: Idle
+  conditions: [BoSPhase2]
+  text: "Keep your eyes on the sand. Talk less, salute crisper."
+
+- id: SPXBoSGuardPhrase
+  speaker: SPXHonorGuard
+  topic: SPXBoSTopicPhrase
+  prompt: "The iron speaks with one voice."
+  conditions: [BoSPhase2, BoSStageBelow100]
+  text: "...Pass. Keep your hands where I can see them inside."
+  effect: OpenCommandHatch
+  new: true
+  note: "Vox's clearance phrase. The Signet Ring also opens the hatch (script)."
+
+# --- Decanus Verus as "Elder Hardin" (Stage 50+) -------------------------------------------
+- id: SPXBoSVerusGreet
+  speaker: SPXHardinImpostor
+  topic: GREETING
+  conditions: [BoSStage50]
+  text: "Speak low. These walls were poured by men who never learned to whisper."
+  choices: [SPXBoSTopicOfficers, SPXBoSTopicConfineRamos, SPXBoSTopicConfineSchuler, SPXBoSTopicConfineLorenzo, SPXBoSTopicConfineIbsen, SPXBoSTopicValley]
+  new: true
+
+- id: SPXBoSVerusOfficers
+  speaker: SPXHardinImpostor
+  topic: SPXBoSTopicOfficers
+  prompt: "What do you need from the bunker below?"
+  conditions: [BoSStage60, BoSStageBelow100]
+  text: "Four voices still carry weight down there: Ramos, Schuler, Lorenzo, Ibsen. Bring me three—by the knife, by the ledger, or by the leash. I don't care which."
+  new: true
+
+- id: SPXBoSVerusConfineRamos
+  speaker: SPXHardinImpostor
+  topic: SPXBoSTopicConfineRamos
+  prompt: "Confine Ramos. The letters are in his locker."
+  conditions: [BoSStage60, RamosUntouched, RamosEvidencePlanted]
+  text: "Then the Elder has found his second coup. I'll sign the order."
+  effect: FrameRamos
+  new: true
+- id: SPXBoSVerusConfineSchuler
+  speaker: SPXHardinImpostor
+  topic: SPXBoSTopicConfineSchuler
+  prompt: "Confine Schuler for Taggart's murder."
+  conditions: [BoSStage60, SchulerUntouched]
+  text: "The tribunal will be brief. The vial speaks louder than she can."
+  effect: FrameSchuler
+  new: true
+- id: SPXBoSVerusConfineLorenzo
+  speaker: SPXHardinImpostor
+  topic: SPXBoSTopicConfineLorenzo
+  prompt: "Confine Lorenzo. Check his cell ledger."
+  conditions: [BoSStage60, LorenzoUntouched, LorenzoEvidencePlanted]
+  text: "A thief in the armory. The knights will be grateful to have someone to blame."
+  effect: FrameLorenzo
+  new: true
+- id: SPXBoSVerusConfineIbsen
+  speaker: SPXHardinImpostor
+  topic: SPXBoSTopicConfineIbsen
+  prompt: "Confine Ibsen. His relay log is in his desk."
+  conditions: [BoSStage60, IbsenUntouched, IbsenEvidencePlanted]
+  text: "A leak to the Outpost. That one I'll read aloud at muster."
+  effect: FrameIbsen
+  new: true
+
+- id: SPXBoSVerusValley
+  speaker: SPXHardinImpostor
+  topic: SPXBoSTopicValley
+  prompt: "The valley is ours."
+  conditions: [BoSStage100]
+  text: "The valley is the Elder's. And the Elder is Caesar's. Tell the Hill the steel-men sleep."
+  new: true
+
+# --- Act III: compromise paths --------------------------------------------------------------
+- id: SPXBoSRamosSpeech
+  speaker: Ramos
+  topic: SPXBoSTopicRamosOrders
+  prompt: "[Speech 65] Sealed orders are all that stand between this bunker and another coup. Obey them, and nobody bleeds."
+  conditions: [BoSStage60, RamosUntouched]
+  check: {skill: Speech, value: 65}
+  text: "You think I don't know what a second coup looks like? Fine. The Elder's orders hold. I'll keep the door and keep my mouth shut."
+  effect: CompromiseRamos
+  new: true
+- id: SPXBoSRamosSpeechFail
+  speaker: Ramos
+  topic: SPXBoSTopicRamosOrders
+  conditions: [BoSStage60, RamosUntouched]
+  check_failed: {skill: Speech, value: 65}
+  text: "Nice speech. I'll be watching that terminal. And you."
+  new: true
+- id: SPXBoSRamosGaze
+  speaker: Ramos
+  topic: SPXBoSTopicRamosInsignia
+  prompt: "[Inquisitor's Gaze] You still keep McNamara's insignia in your locker. Hardin would call that a second coup. I'd call it loyalty—if you keep the peace."
+  conditions: [BoSStage60, RamosUntouched]
+  check: {perk: SPXPerkInquisitorsGaze}
+  text: "...Damn you. All right. Sealed orders, no questions. Just keep that out of the Elder's ears."
+  effect: CompromiseRamos
+  new: true
+
+- id: SPXBoSSchulerOffer
+  speaker: LindaSchuler
+  topic: SPXBoSTopicSchulerOffer
+  prompt: "I can clear your name of Taggart's murder. And the Head Scribe's seat is empty."
+  conditions: [BoSStage60, SchulerUntouched]
+  text: "Clear it, and give me Taggart's title? ...What do you want for it?"
+  choices: [SPXBoSTopicSchulerSilence]
+  new: true
+- id: SPXBoSSchulerSilence
+  speaker: LindaSchuler
+  topic: SPXBoSTopicSchulerSilence
+  prompt: "Silence. Whatever the terminal says, you don't question it."
+  conditions: [BoSStage60, SchulerUntouched]
+  text: "Done. I've buried enough people in this place to know when to stop asking how."
+  effect: CompromiseSchuler
+  new: true
+
+- id: SPXBoSLorenzoRepair
+  speaker: HVKnightEDE
+  topic: SPXBoSTopicLorenzoRepair
+  prompt: "[Repair 60] Your cell regulators are bleeding charge. Let me rebuild the bank and you'll never have to ration again."
+  conditions: [BoSStage60, LorenzoUntouched]
+  check: {skill: Repair, value: 60}
+  text: "Huh. That's cleaner work than my own knights manage. Whatever the Elder needs out of this armory, it's his."
+  effect: CompromiseLorenzo
+  new: true
+- id: SPXBoSLorenzoRepairFail
+  speaker: HVKnightEDE
+  topic: SPXBoSTopicLorenzoRepair
+  conditions: [BoSStage60, LorenzoUntouched]
+  check_failed: {skill: Repair, value: 60}
+  text: "Leave the regulators alone before you fry the whole bank."
+  new: true
+- id: SPXBoSLorenzoParts
+  speaker: HVKnightEDE
+  topic: SPXBoSTopicLorenzoParts
+  prompt: "I brought pre-war parts. Factory sealed. Don't ask where from."
+  conditions: [BoSStage60, LorenzoUntouched, HasPrewarParts]
+  text: "Sealed housings, factory capacitors... Where did you— never mind. The armory runs on the Elder's word."
+  effect: CompromiseLorenzoParts
+  new: true
+
+- id: SPXBoSIbsenScience
+  speaker: HVScribeIbsen
+  topic: SPXBoSTopicIbsenLock
+  prompt: "[Science 65] Counter-intelligence directive: your terminal goes read-only. I'll lock it myself."
+  conditions: [BoSStage60, IbsenUntouched]
+  check: {skill: Science, value: 65}
+  text: "Read-only? ...Fine. If the Elder thinks someone's listening on my channels, I'd rather be locked out than blamed."
+  effect: CompromiseIbsen
+  new: true
+- id: SPXBoSIbsenScienceFail
+  speaker: HVScribeIbsen
+  topic: SPXBoSTopicIbsenLock
+  conditions: [BoSStage60, IbsenUntouched]
+  check_failed: {skill: Science, value: 65}
+  text: "You're not touching my relay without a written order."
+  new: true
+
+# --- Act IV: the bunker after Stage 100 -----------------------------------------------------
+- id: SPXBoSPaladinBark1
+  speaker: HVPaladin
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [BoSStage100, InHiddenValley]
+  text: "The Elder is reviewing strategic ciphers. Take your orders from the terminal."
+- id: SPXBoSPaladinBark2
+  speaker: HVPaladin
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [BoSStage100, InHiddenValley]
+  text: "Rations by the log, rotations by the terminal. Don't ask me why."
+  new: true
+- id: SPXBoSPaladinBark3
+  speaker: HVPaladin
+  topic: IDLE
+  type: bark
+  bark_kind: Idle
+  conditions: [BoSStage100, InHiddenValley]
+  text: "The north hatch stays shut. That's all anybody needs to know."
+  new: true
+
+# --- Legion praise --------------------------------------------------------------------------
+- id: SPXBoSLuciusPraise
+  speaker: Lucius
+  topic: GREETING
+  conditions: [BoSStage100, BoSPraiseLuciusNotSaid]
+  text: "Hidden Valley sends no more steel to the river, and no one under that sandstorm knows why. Caesar will hear of this from me, Speculator—not from a messenger."
+  effect: PraiseLucius
+  new: true
+- id: SPXBoSCaesarPraise
+  speaker: Caesar
+  topic: GREETING
+  conditions: [BoSStage100, BoSPraiseCaesarNotSaid]
+  text: "The Brotherhood's oracle now answers to my voice, and they thank their Elder for it. You've given me an army that will never march. Few gifts are more useful."
+  effect: PraiseCaesar
+  new: true

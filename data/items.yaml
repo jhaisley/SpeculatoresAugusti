@@ -1,0 +1,115 @@
+# Item definitions. Base = vanilla record copied (EditorID verified in xEdit at build). Stats from the design doc.
+# texture: TXST recolor recipe key in textures/recolor.json (applied as alternate texture).
+
+armor:
+  - id: SPXArmorDuster
+    name: "Speculator's Duster"
+    base: OutfitDuster          # vanilla duster (verify EditorID)
+    class: light
+    dt: 13
+    effects: {Sneak: 5, ActionPoints: 10}
+    faction: none
+    script: SPXDusterScript     # Gray Man masking + Concealed Carry
+    texture: duster_gray
+  - id: SPXArmorCowl
+    name: "Scout's Cowl & Tinted Goggles"
+    base: DesertHeadwrap        # vanilla scarf/headwrap with goggles (verify)
+    class: light
+    dt: 2
+    effects: {Perception: 1, Sneak: 5}
+    script: SPXCowlScript       # Hunter's Sight imagespace while crouched at night/indoors
+    texture: cowl_smoked
+  - id: SPXArmorCuirass
+    name: "Praetorian Speculator Cuirass"
+    base: ArmorLegionPraetorian # or centurion (verify which mesh reads sleeker)
+    class: medium
+    dt: 21
+    effects: {Agility: 1, MeleeWeapons: 5, Unarmed: 5}
+    faction: Legion
+    texture: cuirass_black_crimson
+  - id: SPXSignetRing
+    name: "Signet Ring of Augustus"
+    base: null                  # new ARMO, ring slot / no body-slot conflict; small misc-ring world model
+    class: clothing
+    dt: 0
+    effects: {Speech: 5, Barter: 5}
+    texture: null
+
+weapons:
+  - id: SPXWeapPugio
+    name: "Pugio Augusti"
+    base: WeapCombatKnife
+    flags: [holdout]
+    attack_speed_mult: 1.6      # "ultra-fast"
+    crit_mult: 3.5
+    perk_entry: {SneakAttackCritDamage: 1.35}   # via SPXPerkWeaponBonuses, conditioned on this weapon
+    texture: pugio_matte_black
+  - id: SPXWeapSilentium
+    name: "Silentium"
+    base: WeapCowboyRepeater    # lever-action; ammo switched to .308 list
+    damage: 80
+    ammo_list: SPXAmmoList308   # .308 + .308 Subsonic (+ vanilla .308 variants)
+    sound_level: silent
+    flags: [silenced, no_muzzle_flash]
+    crit_mult: 2.0
+    weight_mult: 0.7
+    health_mult: 2.0
+    vats_ap_mult: 0.5
+    req_guns_mult: 0.5
+    req_str_mult: 0.5
+    scope: {zoom: 2.5}
+    mods:
+      - {id: SPXModSilentiumCarbon, name: "Silentium Carbon Fiber Parts", effect: weight, value: -5}
+      - {id: SPXModSilentiumScope, name: "Silentium Long Scope", effect: zoom, value: 20}
+      - {id: SPXModSilentiumMag, name: "Silentium Extended Magazine", effect: clip, value: 20}
+    texture: silentium_black_burlap
+  - id: SPXWeapVenenum
+    name: "Venenum Throwing Blades"
+    base: WeapThrowingKnife
+    enchant: SPXEnchVenenum     # unaware targets: 5s paralysis + 10 dmg/s poison
+    texture: venenum_black
+  - id: SPXWeapCestus
+    name: "Praetorian Weighted Cestus"
+    base: WeapSpikedKnuckles
+    attack_speed_mult: 1.3
+    limb_dmg_mult: 1.5
+    fatigue_dmg: high
+    texture: cestus_dark_iron
+
+ammo:
+  - id: SPXAmmo308Subsonic
+    name: ".308, Subsonic"
+    base: Ammo308
+    effects: {DamageMult: 0.9, WearMult: 0.85, ProjectileSpeedMult: 0.6, CritDamage: 5}
+    sound: suppressed
+
+recipes:
+  - id: SPXRecipe308Subsonic
+    category: Ammo (reloading bench)
+    skill: {Repair: 40}
+    inputs: {Case308: 1, Lead: 22, PowderRifle: 3, PrimerLargeRifle: 1}
+    outputs: {SPXAmmo308Subsonic: 1}
+  - id: SPXRecipe308SubsonicBatch
+    category: Ammo (reloading bench)
+    skill: {Repair: 40}
+    perk: HandLoader
+    inputs: {Case308: 10, Lead: 198, PowderRifle: 27, PrimerLargeRifle: 10}   # 10% saving on lead/powder
+    outputs: {SPXAmmo308Subsonic: 10}
+  - id: SPXRecipe308SubsonicBreakdown
+    category: Ammo breakdown
+    skill: {Repair: 40}
+    inputs: {SPXAmmo308Subsonic: 1}
+    outputs: {Case308: 1, Lead: 19, PowderRifle: 2, PrimerLargeRifle: 1}
+
+misc:
+  - {id: SPXNoteSealedOrders, kind: note}
+  - {id: SPXNoteDeliveryOrder, kind: note}
+  - {id: SPXFieldSatchel, kind: aid_or_misc, name: "Speculator's Field Satchel", script: SPXSatchelScript}  # opens SPX recipe category
+  - {id: SPXTrophyGhost, kind: misc, name: "Ghost's Smoked Binoculars"}
+  - {id: SPXTrophyHayes, kind: misc, name: "NCR Officer's Brass Whistle"}
+  - {id: SPXTrophyHaggerty, kind: misc, name: "HELIOS Shift Roster"}
+  - {id: SPXTrophyAndy, kind: misc, name: "Retired Ranger Badge"}
+  - {id: SPXTrophyGorobets, kind: misc, name: "1st Recon Beret (Blood-Stained)"}
+  - {id: SPXTrophyPolatli, kind: misc, name: "Polatli's Command Orders"}
+  - {id: SPXTrophyVesper, kind: misc, name: "Marked Dog Tag (\"Vesper\")"}
+  - {id: SPXTrophyKimball, kind: misc, name: "Presidential Seal Pin"}

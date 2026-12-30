@@ -1,0 +1,69 @@
+scn SPXFnContractObjective
+; UDF: show (iMode 0) or complete (iMode 1) the journal objective for contract iKey.
+; Objective index = (iKey + 1) * 10. Objective commands need literal indices, hence the chain.
+short iKey
+short iMode
+
+Begin Function {iKey, iMode}
+	if iMode == 0
+		if iKey == 0
+			SetObjectiveDisplayed SPXContracts 10 1
+		elseif iKey == 1
+			SetObjectiveDisplayed SPXContracts 20 1
+		elseif iKey == 2
+			SetObjectiveDisplayed SPXContracts 30 1
+		elseif iKey == 3
+			SetObjectiveDisplayed SPXContracts 40 1
+		elseif iKey == 4
+			SetObjectiveDisplayed SPXContracts 50 1
+		elseif iKey == 5
+			SetObjectiveDisplayed SPXContracts 60 1
+		elseif iKey == 6
+			SetObjectiveDisplayed SPXContracts 70 1
+		elseif iKey == 7
+			SetObjectiveDisplayed SPXContracts 80 1
+		elseif iKey == 8
+			SetObjectiveDisplayed SPXContracts 90 1
+		elseif iKey == 9
+			SetObjectiveDisplayed SPXContracts 100 1
+		elseif iKey == 10
+			SetObjectiveDisplayed SPXContracts 110 1
+		elseif iKey == 11
+			SetObjectiveDisplayed SPXContracts 120 1
+		elseif iKey == 12
+			SetObjectiveDisplayed SPXContracts 130 1
+		elseif iKey == 13
+			SetObjectiveDisplayed SPXContracts 140 1
+		endif
+	else
+		if iKey == 0
+			SetObjectiveCompleted SPXContracts 10 1
+		elseif iKey == 1
+			SetObjectiveCompleted SPXContracts 20 1
+		elseif iKey == 2
+			SetObjectiveCompleted SPXContracts 30 1
+		elseif iKey == 3
+			SetObjectiveCompleted SPXContracts 40 1
+		elseif iKey == 4
+			SetObjectiveCompleted SPXContracts 50 1
+		elseif iKey == 5
+			SetObjectiveCompleted SPXContracts 60 1
+		elseif iKey == 6
+			SetObjectiveCompleted SPXContracts 70 1
+		elseif iKey == 7
+			SetObjectiveCompleted SPXContracts 80 1
+		elseif iKey == 8
+			SetObjectiveCompleted SPXContracts 90 1
+		elseif iKey == 9
+			SetObjectiveCompleted SPXContracts 100 1
+		elseif iKey == 10
+			SetObjectiveCompleted SPXContracts 110 1
+		elseif iKey == 11
+			SetObjectiveCompleted SPXContracts 120 1
+		elseif iKey == 12
+			SetObjectiveCompleted SPXContracts 130 1
+		elseif iKey == 13
+			SetObjectiveCompleted SPXContracts 140 1
+		endif
+	endif
+End

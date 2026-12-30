@@ -1,0 +1,4 @@
+SPXFnTestKitText
+SPXFnTestKitOffer
+SPXTestKitMenuScript
+SPXTestKitScript

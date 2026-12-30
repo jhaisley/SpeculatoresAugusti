@@ -1,0 +1,16 @@
+scn SPXDusterScript
+; Object script on the Speculator's Duster.
+; Gray Man masking on equip; Concealed Carry: the Pugio and Venenum blades count as holdout weapons
+; (casino and guarded-area checks use NVHoldoutWeapons) while the duster is worn.
+
+Begin OnEquip Player
+	call SPXFnMask 1
+	AddFormToFormList NVHoldoutWeapons SPXWeapPugio
+	AddFormToFormList NVHoldoutWeapons SPXWeapVenenum
+End
+
+Begin OnUnequip Player
+	call SPXFnMask 0
+	ListRemoveForm NVHoldoutWeapons SPXWeapVenenum
+	; the Pugio stays a holdout (it is one by design); only the blades depend on the duster
+End

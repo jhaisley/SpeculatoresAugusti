@@ -1,0 +1,12 @@
+scn SPXFnBoSRelocate
+; UDF: Elder Hardin agrees to seal himself into the north surface bunker (Stage 35). The knights
+; start building; the command bunker is ready four days from now.
+
+Begin Function {}
+	if GetStage SPXBoSTurn >= 35
+		return
+	endif
+	set SPXBoSBuildCompleteDay to GameDaysPassed + 4
+	SPXBoSBuildPhase1.Enable
+	SetStage SPXBoSTurn 35
+End

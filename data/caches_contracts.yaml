@@ -1,0 +1,45 @@
+# Dead-drops and contracts. Numbers from the design doc's tables.
+
+caches:
+  - id: SPXCache1
+    name: "NCR Ordnance Locker"
+    where: "Goodsprings tent (behind the gas station)"
+    anchor: Goodsprings gas station
+    note: SPXNoteDrop1
+    contents: {SPXAmmo308Subsonic: 20, Ammo308: 10, SPXWeapVenenum: 1}
+  - id: SPXCache2
+    name: "NCR Ordnance Locker"
+    where: "Novac, behind the highway billboard"
+    anchor: Novac Dinky billboard
+    note: SPXNoteDrop2
+    contents: {SPXAmmo308Subsonic: 15, Lead: 20, PowderRifle: 10, PrimerLargeRifle: 5}
+  - id: SPXCache3
+    name: "NCR Ordnance Locker"
+    where: "Mojave Outpost, culvert / rocks off-road"
+    anchor: Mojave Outpost culvert
+    note: SPXNoteDrop3
+    contents: {SPXAmmo308Subsonic: 12, ArmorNCRTrooper: 1, HealingPowder: 2}
+  - id: SPXCache4
+    name: "NCR Ordnance Locker"
+    where: "Camp McCarran, drainage pipe outside perimeter"
+    anchor: McCarran perimeter pipe
+    note: SPXNoteDrop4
+    contents: {SPXAmmo308Subsonic: 25, CazadorPoisonGland: 1, LegionDenarius: 1}
+  rule: "Never more than 25 rounds in one box. Total hand-placed: 72 rounds."
+
+contracts:
+  # payout in Denarii (D) / Aurei (A). clean_bonus goes into the named cache.
+  - {key: Ghost,    tier: 1, target: Ghost (Mojave Outpost),      trophy: SPXTrophyGhost,    pay: {D: 50},          clean_bonus: {cache: SPXCache3, items: {SPXAmmo308Subsonic: 15, HealingPowder: 2}}}
+  - {key: Hayes,    tier: 1, target: Lt. Hayes (Primm),           trophy: SPXTrophyHayes,    pay: {D: 75},          clean_bonus: {items: {SPXWeapVenenum: 2}}, note: "or the Law of the Iron Tin holotape"}
+  - {key: Haggerty, tier: 1, target: Lt. Haggerty (HELIOS One),   trophy: SPXTrophyHaggerty, pay: {D: 100},         clean_bonus: {cache: SPXCache2, items: {Lead: 20, PowderRifle: 10, PrimerLargeRifle: 10}}}
+  - {key: Andy,     tier: 2, target: Ranger Andy (Novac),         trophy: SPXTrophyAndy,     pay: {D: 125},         clean_bonus: {items: {StealthBoy: 1, SPXAmmo308Subsonic: 10}}}
+  - {key: Gorobets, tier: 2, target: Lt. Gorobets (McCarran),     trophy: SPXTrophyGorobets, pay: {A: 2, D: 100},   clean_bonus: {cache: SPXCache4, items: {SPXAmmo308Subsonic: 25, CazadorPoisonGland: 1}}}
+  - {key: Polatli,  tier: 2, target: Maj. Polatli (Forlorn Hope), trophy: SPXTrophyPolatli,  pay: {A: 3, D: 100},   clean_bonus: {items: {SPXWeapVenenum: 3, BitterDrink: 2, ArmorNCRTrooper: 1}}}
+  - {key: Vesper,   tier: 3, target: Vet. Ranger Vesper (circuit),trophy: SPXTrophyVesper,   pay: {A: 5},           clean_bonus: {items: {SPXArmorVesperCoat: 1, SPXAmmo308Subsonic: 12, Ammo50MG: 10}}}
+  - {key: Kimball,  tier: 4, target: Pres. Kimball (Arizona Killer), trophy: SPXTrophyKimball, pay: {A: 10},       clean_bonus: {perk: SPXPerkPrimus}}
+
+sloppy:
+  pay_mult: 0.5
+  withhold_bonus: true
+  reproach: [SPXNoteReproach1, SPXNoteReproach2, SPXNoteReproach3]   # 1st, 2nd, 3rd+ botched
+  primus_requires_clean: 6   # of the 7 contracts before Kimball, including Vesper

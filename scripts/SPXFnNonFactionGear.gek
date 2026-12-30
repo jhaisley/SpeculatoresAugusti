@@ -1,0 +1,37 @@
+scn SPXFnNonFactionGear
+; UDF: returns 1 if the player wears no faction disguise gear (head, upper body or hat slot).
+; Faction gear in FNV carries one of the *FactionOutfitWarningScript object scripts.
+ref rItem
+ref rScr
+short iSlot
+short bFaction
+
+Begin Function {}
+	set bFaction to 0
+	set iSlot to 0
+	while iSlot <= 10
+		set rItem to player.GetEquippedObject iSlot
+		if rItem
+			set rScr to GetScript rItem
+			if rScr == CaesarsLegionFactionOutfitWarningScript || rScr == NCRFactionOutfitWarningScript
+				set bFaction to 1
+			elseif rScr == BrotherhoodFactionOutfitWarningScript || rScr == KhanFactionOutfitWarningScript
+				set bFaction to 1
+			elseif rScr == PowderGangOutfitWarningScript
+				set bFaction to 1
+			endif
+		endif
+		if iSlot == 0
+			set iSlot to 2
+		elseif iSlot == 2
+			set iSlot to 10
+		else
+			set iSlot to 11
+		endif
+	loop
+	if bFaction
+		SetFunctionValue 0
+	else
+		SetFunctionValue 1
+	endif
+End

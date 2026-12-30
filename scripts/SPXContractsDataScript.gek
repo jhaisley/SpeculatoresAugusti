@@ -1,0 +1,25 @@
+scn SPXContractsDataScript
+; Quest SPXContractsData: shared contract state, read and written by the SPXFnContract* functions
+; and SPXContractsScript. Kept on its own quest so it compiles before everything that uses it.
+; Contract keys: 0 Ghost, 1 Hayes, 2 Haggerty (tier 1), 3 Andy, 4 Gorobets, 5 Polatli (tier 2),
+; 8 Boyd, 9 Hsu, 10 Hanlon, 12 Moore (tier 2b, after Polatli), 6 Vesper (tier 3), 7 Kimball, 11 Oliver and 13 Graham (tier 4, the finale).
+; State 5: void (the target left the game alive, e.g. Moore recalled by vanilla); no pay.
+; State per contract: 0 not offered, 1 active, 2 target dead and being judged, 3 clean, 4 sloppy.
+
+array_var aRef
+array_var aState
+array_var aKillTime
+array_var aInfamyBefore
+array_var aDetectTime
+short iCount
+short iBotched
+short iClean
+float fNow
+float fLastCombat
+float fInfamyPrev
+float fPrimusDay   ; next Primus Speculator resupply (GameDaysPassed)
+; the last verdict of the usual clean-kill check, for the test kit's Clean kills screen
+short iJudgedKey   ; contract key + 1 (0: nothing judged yet)
+short iJudgedWhy   ; why it was sloppy: 1 NCR infamy rose, 2 in combat, 4 target had detected you
+float fJudgedBefore
+float fJudgedAfter

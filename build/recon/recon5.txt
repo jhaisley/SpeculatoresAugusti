@@ -1,0 +1,817 @@
+==== SCPT CaesarsLegionFactionOutfitWarningScript
+scn CaesarsLegionFactionOutfitWarningScript
+
+float fUpdatedNegNCR
+float fUpdatedPosNCR
+
+float fUpdatedNegCL
+float fUpdatedPosCL
+
+float fUpdatedNegBoS
+float fUpdatedPosBoS
+
+float fUpdatedNegGK
+float fUpdatedPosGK
+
+float fUpdatedNegPG
+float fUpdatedPosPG
+
+Begin OnEquip Player
+
+	;Check to see if player was wearing faction armor. 
+	if DisguiseFactionPulseQuest.bFactionArmorEquipped == 0
+
+		;Set variable to track wearing faction armor
+		set DisguiseFactionPulseQuest.bFactionArmorEquipped to 1
+
+		;Player was not wearing faction armor - so we store their reputation values, we don't need to clear it here, it'll get cleared below
+		;Store Reputations
+		set DisguiseFactionPulseQuest.fNCRNegReputation to GetReputation RepNVNCR 0
+		set DisguiseFactionPulseQuest.fNCRPosReputation to GetReputation RepNVNCR 1
+	
+		set DisguiseFactionPulseQuest.fLegionNegReputation to GetReputation RepNVCaesarsLegion 0
+		set DisguiseFactionPulseQuest.fLegionPosReputation to GetReputation RepNVCaesarsLegion 1
+	
+		set DisguiseFactionPulseQuest.fBoSNegReputation to GetReputation RepNVBrotherhood 0
+		set DisguiseFactionPulseQuest.fBoSPosReputation to GetReputation RepNVBrotherhood 1
+	
+		set DisguiseFactionPulseQuest.fKhanNegReputation to GetReputation RepNVGreatKhans 0
+		set DisguiseFactionPulseQuest.fKhanPosReputation to GetReputation RepNVGreatKhans 1
+	
+		set DisguiseFactionPulseQuest.fPowderNegReputation to GetReputation RepNVPowderGanger 0
+		set DisguiseFactionPulseQuest.fPowderPosReputation to GetReputation RepNVPowderGanger 1
+
+	else
+		;Get Current Faction Values and add stored values
+		set DisguiseFactionPulseQuest.fNCRNegReputation to GetReputation RepNVNCR 0 + DisguiseFactionPulseQuest.fNCRNegReputation
+		set DisguiseFactionPulseQuest.fNCRPosReputation to GetReputation RepNVNCR 1+ DisguiseFactionPulseQuest.fNCRPosReputation
+
+		set DisguiseFactionPulseQuest.fLegionNegReputation to GetReputation RepNVCaesarsLegion 0 + DisguiseFactionPulseQuest.fLegionNegReputation
+		set DisguiseFactionPulseQuest.fLegionPosReputation to GetReputation RepNVCaesarsLegion 1 + DisguiseFactionPulseQuest.fLegionPosReputation
+
+		set DisguiseFactionPulseQuest.fBoSNegReputation to GetReputation RepNVBrotherhood 0 + DisguiseFactionPulseQuest.fBoSNegReputation
+		set DisguiseFactionPulseQuest.fBoSPosReputation to GetReputation RepNVBrotherhood 1 + DisguiseFactionPulseQuest.fBoSPosReputation
+
+		set DisguiseFactionPulseQuest.fKhanNegReputation to GetReputation RepNVGreatKhans 0 + DisguiseFactionPulseQuest.fKhanNegReputation
+		set DisguiseFactionPulseQuest.fKhanPosReputation to GetReputation RepNVGreatKhans 1 + DisguiseFactionPulseQuest.fKhanPosReputation
+
+		set DisguiseFactionPulseQuest.fPowderNegReputation to GetReputation RepNVPowderGanger 0 + DisguiseFactionPulseQuest.fPowderNegReputation
+		set DisguiseFactionPulseQuest.fPowderPosReputation to GetReputation RepNVPowderGanger 1 + DisguiseFactionPulseQuest.fPowderPosReputation
+
+	endif
+
+	if VFactionArmorTutorial == 0
+		ShowMessage VFactionOutfitTutorial
+		set VFactionArmorTutorial to 1
+	endif
+
+	ShowMessage CaesarsLegionFactionOutfitWarning
+	StartQuest DisguiseFactionPulseQuest ;Kicks the pulse placing quest
+	setally ArmorVCaesarsLegionFaction PlayerFaction 1 1
+	player.addtofaction ArmorVCaesarsLegionFactionEnemy 0
+
+	;Clear Reputations
+	SetReputation RepNVNCR 0 0.0
+	SetReputation RepNVNCR 1 0.0
+
+	SetReputation RepNVCaesarsLegion 0 0.0
+	SetReputation RepNVCaesarsLegion 1 0.0
+
+	SetReputation RepNVBrotherhood 0 0.0
+	SetReputation RepNVBrotherhood 1 0.0
+
+	SetReputation RepNVGreatKhans 0 0.0
+	SetReputation RepNVGreatKhans 1 0.0
+
+	SetReputation RepNVPowderGanger 0 0.0
+	SetReputation RepNVPowderGanger 1 0.0
+
+end
+
+Begin OnUnequip Player
+	if Player.GetEquipped FactionGearNVCaesar == 0
+		SetEnemy ArmorVCaesarsLegionFaction PlayerFaction 1 1
+		player.RemoveFromFaction ArmorVCaesarsLegionFactionEnemy 
+		ShowMessage CaesarsLegionFactionOutfitWarningOff
+
+
+		;Restore Factions
+		;Get Current Values and add stored values
+		set fUpdatedNegNCR to GetReputation RepNVNCR 0 + DisguiseFactionPulseQuest.fNCRNegReputation
+		set fUpdatedPosNCR to GetReputation RepNVNCR 1+ DisguiseFactionPulseQuest.fNCRPosReputation
+
+		set fUpdatedNegCL to GetReputation RepNVCaesarsLegion 0 + DisguiseFactionPulseQuest.fLegionNegReputation
+		set fUpdatedPosCL to GetReputation RepNVCaesarsLegion 1 + DisguiseFactionPulseQuest.fLegionPosReputation
+
+		set fUpdatedNegBoS to GetReputation RepNVBrotherhood 0 + DisguiseFactionPulseQuest.fBoSNegReputation
+		set fUpdatedPosBoS to GetReputation RepNVBrotherhood 1 + DisguiseFactionPulseQuest.fBoSPosReputation
+
+		set fUpdatedNegGK to GetReputation RepNVGreatKhans 0 + DisguiseFactionPulseQuest.fKhanNegReputation
+		set fUpdatedPosGK to GetReputation RepNVGreatKhans 1 + DisguiseFactionPulseQuest.fKhanPosReputation
+
+		set fUpdatedNegPG to GetReputation RepNVPowderGanger 0 + DisguiseFactionPulseQuest.fPowderNegReputation
+		set fUpdatedPosPG to GetReputation RepNVPowderGanger 1 + DisguiseFactionPulseQuest.fPowderPosReputation
+
+	endif
+
+	;If the player is not wearing ANY faction armor, clear this variable.
+	if (Player.GetEquipped FactionGearNVNCR == 0) && (Player.GetEquipped FactionGearNVCaesar == 0) && (Player.GetEquipped FactionGearNVBrotherhood == 0) && (Player.GetEquipped FactionGearNVGreatKhans == 0) && (Player.GetEquipped FactionGearNVPowder == 0) && (player.GetEquipped VMS18WhiteGloveMask == 0 || (Player.GetEquipped OutfitFormalWear == 0 && player.GetEquipped ArmorWhiteGloveSociety == 0))
+		;Clear Wearing Faction Armor Variable
+		set DisguiseFactionPulseQuest.bFactionArmorEquipped to 0
+
+		;Set Reputation Values to Updated
+		SetReputation RepNVNCR 0 fUpdatedNegNCR
+		SetReputation RepNVNCR 1 fUpdatedPosNCR
+
+		SetReputation RepNVCaesarsLegion 0 fUpdatedNegCL
+		SetReputation RepNVCaesarsLegion 1 fUpdatedPosCL
+
+		SetReputation RepNVBrotherhood 0 fUpdatedNegBoS
+		SetReputation RepNVBrotherhood 1 fUpdatedPosBoS
+
+		SetReputation RepNVGreatKhans 0 fUpdatedNegGK
+		SetReputation RepNVGreatKhans 1 fUpdatedPosGK
+
+		SetReputation RepNVPowderGanger 0 fUpdatedNegPG
+		SetReputation RepNVPowderGanger 1 fUpdatedPosPG
+	endif
+
+end
+
+;Restriction on Companions
+
+Begin OnAdd CraigBooneREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd RoseofSharonCassidyREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd VeronicaREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd LilyREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd RaulREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd ArcadeREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd EDE1REF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd EDE2REF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd EDE3REF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd RexREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+==== SCPT NCRFactionOutfitWarningScript
+scn NCRFactionOutfitWarningScript
+
+float fUpdatedNegNCR
+float fUpdatedPosNCR
+
+float fUpdatedNegCL
+float fUpdatedPosCL
+
+float fUpdatedNegBoS
+float fUpdatedPosBoS
+
+float fUpdatedNegGK
+float fUpdatedPosGK
+
+float fUpdatedNegPG
+float fUpdatedPosPG
+
+Begin OnEquip Player
+
+	;Check to see if player was wearing faction armor. 
+	if DisguiseFactionPulseQuest.bFactionArmorEquipped == 0
+
+		;Set variable to track wearing faction armor
+		set DisguiseFactionPulseQuest.bFactionArmorEquipped to 1
+
+		;Player was not wearing faction armor - so we store their reputation values, we don't need to clear it here, it'll get cleared below
+		;Store Reputations
+		set DisguiseFactionPulseQuest.fNCRNegReputation to GetReputation RepNVNCR 0
+		set DisguiseFactionPulseQuest.fNCRPosReputation to GetReputation RepNVNCR 1
+	
+		set DisguiseFactionPulseQuest.fLegionNegReputation to GetReputation RepNVCaesarsLegion 0
+		set DisguiseFactionPulseQuest.fLegionPosReputation to GetReputation RepNVCaesarsLegion 1
+	
+		set DisguiseFactionPulseQuest.fBoSNegReputation to GetReputation RepNVBrotherhood 0
+		set DisguiseFactionPulseQuest.fBoSPosReputation to GetReputation RepNVBrotherhood 1
+	
+		set DisguiseFactionPulseQuest.fKhanNegReputation to GetReputation RepNVGreatKhans 0
+		set DisguiseFactionPulseQuest.fKhanPosReputation to GetReputation RepNVGreatKhans 1
+	
+		set DisguiseFactionPulseQuest.fPowderNegReputation to GetReputation RepNVPowderGanger 0
+		set DisguiseFactionPulseQuest.fPowderPosReputation to GetReputation RepNVPowderGanger 1
+
+	else
+		;Get Current Faction Values and add stored values
+		set DisguiseFactionPulseQuest.fNCRNegReputation to GetReputation RepNVNCR 0 + DisguiseFactionPulseQuest.fNCRNegReputation
+		set DisguiseFactionPulseQuest.fNCRPosReputation to GetReputation RepNVNCR 1+ DisguiseFactionPulseQuest.fNCRPosReputation
+
+		set DisguiseFactionPulseQuest.fLegionNegReputation to GetReputation RepNVCaesarsLegion 0 + DisguiseFactionPulseQuest.fLegionNegReputation
+		set DisguiseFactionPulseQuest.fLegionPosReputation to GetReputation RepNVCaesarsLegion 1 + DisguiseFactionPulseQuest.fLegionPosReputation
+
+		set DisguiseFactionPulseQuest.fBoSNegReputation to GetReputation RepNVBrotherhood 0 + DisguiseFactionPulseQuest.fBoSNegReputation
+		set DisguiseFactionPulseQuest.fBoSPosReputation to GetReputation RepNVBrotherhood 1 + DisguiseFactionPulseQuest.fBoSPosReputation
+
+		set DisguiseFactionPulseQuest.fKhanNegReputation to GetReputation RepNVGreatKhans 0 + DisguiseFactionPulseQuest.fKhanNegReputation
+		set DisguiseFactionPulseQuest.fKhanPosReputation to GetReputation RepNVGreatKhans 1 + DisguiseFactionPulseQuest.fKhanPosReputation
+
+		set DisguiseFactionPulseQuest.fPowderNegReputation to GetReputation RepNVPowderGanger 0 + DisguiseFactionPulseQuest.fPowderNegReputation
+		set DisguiseFactionPulseQuest.fPowderPosReputation to GetReputation RepNVPowderGanger 1 + DisguiseFactionPulseQuest.fPowderPosReputation
+
+	endif
+
+	if VFactionArmorTutorial == 0
+		ShowMessage VFactionOutfitTutorial
+		set VFactionArmorTutorial to 1
+	endif
+
+	;Set NCR Alliance
+	ShowMessage NCRFactionOutfitWarning
+	;SetEnemy VCaesarsLegionFaction PlayerFaction
+	StartQuest DisguiseFactionPulseQuest ;Kicks the pulse placing quest
+	setally PlayerFaction ArmorNCRFactionNV 1 1
+	player.addtofaction ARMORNCRFactionNVEnemy 0
+
+	;Set BoS Alliance if they have joined the NCR
+	if VStoryEventBoS == 1
+		setally ArmorBrotherhoodSteelFactionEnemy NCRFactionNV 1 1
+		setally ArmorBrotherhoodSteelFaction PlayerFaction 1 1
+		player.addtofaction ArmorBrotherhoodSteelFactionEnemy 0
+	endif
+
+	;Set GreatKhan Alliance if they have joined the NCR
+	if VStoryEventKhans == 1
+		setally ArmorGreatKhansFactionNVEnemy NCRFactionNV 1 1
+		setally ArmorGreatKhansFactionNV PlayerFaction 1 1
+		player.addtofaction ArmorGreatKhansFactionNVEnemy 0
+	endif
+
+	;Clear Reputations
+	SetReputation RepNVNCR 0 0.0
+	SetReputation RepNVNCR 1 0.0
+
+	SetReputation RepNVCaesarsLegion 0 0.0
+	SetReputation RepNVCaesarsLegion 1 0.0
+
+	SetReputation RepNVBrotherhood 0 0.0
+	SetReputation RepNVBrotherhood 1 0.0
+
+	SetReputation RepNVGreatKhans 0 0.0
+	SetReputation RepNVGreatKhans 1 0.0
+
+	SetReputation RepNVPowderGanger 0 0.0
+	SetReputation RepNVPowderGanger 1 0.0
+
+end
+
+Begin OnUnequip Player
+
+	;SetEnemy VCaesarsLegionFaction PlayerFaction 1 1
+	;SetEnemy PlayerFaction ArmorNCRFactionNV 1 1
+	if player.GetEquipped FactionGearNVNCR == 0
+		;Unset NCR Alliance
+		StopQuest DisguiseFactionPulseQuest ;Stops the pulse placing quest
+		SetEnemy PlayerFaction ArmorNCRFactionNV 1 1
+		player.RemoveFromFaction ARMORNCRFactionNVEnemy
+		ShowMessage NCRFactionOutfitWarningOff
+
+		;UnSet BoS Alliance if they have joined the NCR
+		if VStoryEventBoS == 1
+			SetEnemy ArmorBrotherhoodSteelFaction PlayerFaction 1 1
+			player.RemoveFromFaction ArmorBrotherhoodSteelFactionEnemy 
+		endif
+
+		;UnSet Khan Alliance if they have joined the NCR
+		if VStoryEventKhans == 1
+			SetEnemy ArmorGreatKhansFactionNV PlayerFaction 1 1
+			player.RemoveFromFaction ArmorGreatKhansFactionNVEnemy
+		endif
+
+		;Get Current Faction Values and add stored values
+		set fUpdatedNegNCR to GetReputation RepNVNCR 0 + DisguiseFactionPulseQuest.fNCRNegReputation
+		set fUpdatedPosNCR to GetReputation RepNVNCR 1+ DisguiseFactionPulseQuest.fNCRPosReputation
+
+		set fUpdatedNegCL to GetReputation RepNVCaesarsLegion 0 + DisguiseFactionPulseQuest.fLegionNegReputation
+		set fUpdatedPosCL to GetReputation RepNVCaesarsLegion 1 + DisguiseFactionPulseQuest.fLegionPosReputation
+
+		set fUpdatedNegBoS to GetReputation RepNVBrotherhood 0 + DisguiseFactionPulseQuest.fBoSNegReputation
+		set fUpdatedPosBoS to GetReputation RepNVBrotherhood 1 + DisguiseFactionPulseQuest.fBoSPosReputation
+
+		set fUpdatedNegGK to GetReputation RepNVGreatKhans 0 + DisguiseFactionPulseQuest.fKhanNegReputation
+		set fUpdatedPosGK to GetReputation RepNVGreatKhans 1 + DisguiseFactionPulseQuest.fKhanPosReputation
+
+		set fUpdatedNegPG to GetReputation RepNVPowderGanger 0 + DisguiseFactionPulseQuest.fPowderNegReputation
+		set fUpdatedPosPG to GetReputation RepNVPowderGanger 1 + DisguiseFactionPulseQuest.fPowderPosReputation
+
+	endif
+
+	;If the player is not wearing ANY faction armor, do the following
+	if (Player.GetEquipped FactionGearNVNCR == 0) && (Player.GetEquipped FactionGearNVCaesar == 0) && (Player.GetEquipped FactionGearNVBrotherhood == 0) && (Player.GetEquipped FactionGearNVGreatKhans == 0) && (Player.GetEquipped FactionGearNVPowder == 0) && (player.GetEquipped VMS18WhiteGloveMask == 0 || (Player.GetEquipped OutfitFormalWear == 0 && player.GetEquipped ArmorWhiteGloveSociety == 0))
+		;Clear Wearing Faction Armor Variable
+		set DisguiseFactionPulseQuest.bFactionArmorEquipped to 0
+
+		;Update to Proper Reputation Values
+		;Set Reputation Values to Updated
+		SetReputation RepNVNCR 0 fUpdatedNegNCR
+		SetReputation RepNVNCR 1 fUpdatedPosNCR
+
+		SetReputation RepNVCaesarsLegion 0 fUpdatedNegCL
+		SetReputation RepNVCaesarsLegion 1 fUpdatedPosCL
+
+		SetReputation RepNVBrotherhood 0 fUpdatedNegBoS
+		SetReputation RepNVBrotherhood 1 fUpdatedPosBoS
+
+		SetReputation RepNVGreatKhans 0 fUpdatedNegGK
+		SetReputation RepNVGreatKhans 1 fUpdatedPosGK
+
+		SetReputation RepNVPowderGanger 0 fUpdatedNegPG
+		SetReputation RepNVPowderGanger 1 fUpdatedPosPG
+	endif
+
+end
+
+
+;Restriction on Companions
+
+;Begin OnAdd CraigBooneREF
+;	ShowMessage CompanionFactionArmorMsg
+;	DropMe
+;End
+
+Begin OnAdd RoseofSharonCassidyREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd VeronicaREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd LilyREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd RaulREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd ArcadeREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd EDE1REF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd EDE2REF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd EDE3REF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+Begin OnAdd RexREF
+	ShowMessage CompanionFactionArmorMsg
+	DropMe
+End
+
+
+
+GREP disguise	VFactionSquadCodeHolderScript
+GREP disguise	FortLegionaryPraetorianScript
+GREP disguise	VHDKimballMPScript
+GREP disguise	VEFR01NCREmergencyRadioQuestSCRIPT
+GREP disguise	VMS18HeadWaiterSCRIPT
+GREP disguise	VMS18WhiteGloveBaseSCRIPT
+GREP disguise	LegionEarSnifferScript
+GREP disguise	VEFR02LegionBad2QuestSCRIPT
+GREP disguise	VEFR01LegionGood2QuestSCRIPT
+GREP disguise	VEFR00LegionMix2QuestSCRIPT
+GREP disguise	VEFR01NCRGood2QuestSCRIPT
+GREP disguise	WhiteGloveSocietySnifferSCRIPT
+GREP disguise	VMS18WhiteGloveSocietyFactionOutfitWarningScript
+GREP disguise	VHDCaptainGrahamSCRIPT
+GREP disguise	VEndingScript
+GREP disguise	VEFR02NCRBad2QuestSCRIPT
+GREP disguise	nvNelsonExplorerBarkSCRIPT
+GREP disguise	LegionMongrelSnifferLegateScript
+GREP disguise	DisguiseFactionPulseScript
+GREP disguise	DisguiseFactionQuestScript
+GREP disguise	CrHDDogNCRBuddyScript
+GREP disguise	NVCCLegionaryExplorerSCRIPT
+GREP disguise	VHDKimballMP01SCRIPT
+GREP disguise	NVCCLegionMongrelSnifferSCRIPT
+GREP disguise	VHDRangerKimballGuard02SCRIPT
+GREP FactionOutfit	VMS18WhiteGloveSocietyFactionOutfitWarningScript
+GREP FactionOutfit	PowderGangOutfitWarningScript
+GREP FactionOutfit	KhanFactionOutfitWarningScript
+GREP FactionOutfit	BrotherhoodFactionOutfitWarningScript
+GREP FactionOutfit	NCRFactionOutfitWarningScript
+GREP FactionOutfit	CaesarsLegionFactionOutfitWarningScript
+==== PERK Kamikaze
+Kamikaze "Kamikaze" [PERK:00135F05] = 00135F05
+  Record Header = 
+    Signature = PERK
+    Data Size = 264
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = Kamikaze "Kamikaze" [PERK:00135F05]
+    Version Control Info 1 = 01 5B 16 00
+    Form Version = 15
+    Version Control Info 2 = 07 00
+  EDID - Editor ID = Kamikaze
+  FULL - Name = Kamikaze
+  DESC - Description = You have +10 Action Points but your reckless nature causes you to have -2 Damage Threshold.
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\perks\perk_Kamikaze.dds
+  DATA - Data = 
+    Trait = True
+    Min Level = 1
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Ability
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Ability = PerkKamikaze "Kamikaze" [SPEL:00094EC3]
+      PRKF - End Marker = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Modify Damage Threshold (defender)
+          Function = Add Value
+          Perk Condition Tab Count = 3
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = -2.000000
+      PRKF - End Marker = 
+==== PERK BetterHealing
+BetterHealing "Better Healing" [PERK:0015C60B] = 0015C60B
+  Record Header = 
+    Signature = PERK
+    Data Size = 242
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = BetterHealing "Better Healing" [PERK:0015C60B]
+    Version Control Info 1 = 1E 5A 16 00
+    Form Version = 15
+    Version Control Info 2 = 03 00
+  EDID - Editor ID = BetterHealing
+  FULL - Name = Better Healing
+  DESC - Description = While Arcade is a companion, the player regains more health from all sources.
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\perks\perk_better_healing.dds
+  DATA - Data = 
+    Trait = False
+    Min Level = 0
+    Ranks = 1
+    Playable = False
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Modify Recovered Health
+          Function = Multiply Value
+          Perk Condition Tab Count = 1
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.200000
+      PRKF - End Marker = 
+==== PERK LivingAnatomy
+LivingAnatomy "Living Anatomy" [PERK:00146099] = 00146099
+  Record Header = 
+    Signature = PERK
+    Data Size = 437
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = LivingAnatomy "Living Anatomy" [PERK:00146099]
+    Version Control Info 1 = 10 5B 2D 00
+    Form Version = 15
+    Version Control Info 2 = 03 00
+  EDID - Editor ID = LivingAnatomy
+  FULL - Name = Living Anatomy
+  DESC - Description = Living Anatomy allows you to see the Health and Damage Threshold of any target. It also gives you a +5% bonus to damage against Humans and non-feral Ghouls.
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\perks\perk_living_anatomy.dds
+  Conditions = 
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 70.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Medicine
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Trait = False
+    Min Level = 8
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Calculate Weapon Damage
+          Function = Multiply Value
+          Perk Condition Tab Count = 3
+      Perk Conditions = 
+        Perk Condition = 
+          PRKC - Run On = Target
+          Conditions = 
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = GetIsObjectType
+              Unused = 00 00
+              Parameter #1 = NPC
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.050000
+      PRKF - End Marker = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = See Enemy Health
+          Function = Set Value
+          Perk Condition Tab Count = 1
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.000000
+      PRKF - End Marker = 
+==== PERK CalmHeartPerk
+CalmHeartPerk "Calm Heart" [PERK:00167723] = 00167723
+  Record Header = 
+    Signature = PERK
+    Data Size = 80
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = CalmHeartPerk "Calm Heart" [PERK:00167723]
+    Version Control Info 1 = 0E 5A 01 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = CalmHeartPerk
+  FULL - Name = Calm Heart
+  DESC - Description = 
+  DATA - Data = 
+    Trait = False
+    Min Level = 0
+    Ranks = 1
+    Playable = False
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Ability
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Ability = CalmHeartScriptAbility "Calm Heart" [SPEL:00167722]
+      PRKF - End Marker = 
+==== ENCH EnchDartGun
+EnchDartGun "Poison Dart" [ENCH:00000A7B] = 00000A7B
+  Record Header = 
+    Signature = ENCH
+    Data Size = 234
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = EnchDartGun "Poison Dart" [ENCH:00000A7B]
+    Version Control Info 1 = 10 43 3F 00
+    Form Version = 15
+    Version Control Info 2 = 06 00
+  EDID - Editor ID = EnchDartGun
+  FULL - Name = Poison Dart
+  ENIT - Effect Data = 
+    Type = Weapon
+    Unused = 00 00 00 00
+    Unused = 00 00 00 00
+    Flags = 11
+      No Auto-Calc = 1
+      Auto Calculate = 1
+    Unused = CD CD CD
+  Effects = 
+    Effect = 
+      EFID - Base Effect = Poison "Poison" [MGEF:00031851]
+      EFIT - EFIT = 
+        Magnitude = 8
+        Area = 0
+        Duration = 8
+        Type = Touch
+        Actor Value = Health
+    Effect = 
+      EFID - Base Effect = DamageLeftLeg "Damage Left Leg" [MGEF:00015177]
+      EFIT - EFIT = 
+        Magnitude = 1000
+        Area = 0
+        Duration = 0
+        Type = Touch
+        Actor Value = Left Mobility Condition
+      Conditions = 
+        CTDA - Condition = 
+          Type = 10000000
+          Unused = 00 00 00
+          Comparison Value = 0.000000
+          Function = GetIsCreatureType
+          Unused = 00 00
+          Parameter #1 = Robot
+          Parameter #2 = 00 00 00 00
+          Run On = Subject
+          Reference = 0
+    Effect = 
+      EFID - Base Effect = DamageRightLeg "Damage RightLeg" [MGEF:00015175]
+      EFIT - EFIT = 
+        Magnitude = 1000
+        Area = 0
+        Duration = 0
+        Type = Touch
+        Actor Value = Right Mobility Condition
+      Conditions = 
+        CTDA - Condition = 
+          Type = 10000000
+          Unused = 00 00 00
+          Comparison Value = 0.000000
+          Function = GetIsCreatureType
+          Unused = 00 00
+          Parameter #1 = Robot
+          Parameter #2 = 00 00 00 00
+          Run On = Subject
+          Reference = 0
+==== SPEL CazadorPoison
+CazadorPoison "Poison" [SPEL:0012A22E] = 0012A22E
+  Record Header = 
+    Signature = SPEL
+    Data Size = 335
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = CazadorPoison "Poison" [SPEL:0012A22E]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 05 00
+  EDID - Editor ID = CazadorPoison
+  FULL - Name = Poison
+  SPIT - SPIT = 
+    Type = Poison
+    Cost (Unused) = 0
+    Level (Unused) = Unused
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 04 7F 14
+  Effects = 
+    Effect = 
+      EFID - Base Effect = Poison "Poison" [MGEF:00031851]
+      EFIT - EFIT = 
+        Magnitude = 5
+        Area = 0
+        Duration = 30
+        Type = Touch
+        Actor Value = Health
+      Conditions = 
+        CTDA - Condition = 
+          Type = 10010000
+          Unused = 00 00 00
+          Comparison Value = 1.000000
+          Function = GetIsReference
+          Unused = 00 00
+          Parameter #1 = PlayerRef [PLYR:00000014]
+          Parameter #2 = 00 00 00 00
+          Run On = Subject
+          Reference = 0
+        CTDA - Condition = 
+          Type = 10000000
+          Unused = 00 00 00
+          Comparison Value = 1.000000
+          Function = IsHardcore
+          Unused = 00 00
+          Parameter #1 = 00 00 00 00
+          Parameter #2 = 00 00 00 00
+          Run On = Subject
+          Reference = 0
+    Effect = 
+      EFID - Base Effect = ReduceActionPoints "Reduced Action Points" [MGEF:00035F08]
+      EFIT - EFIT = 
+        Magnitude = 25
+        Area = 0
+        Duration = 30
+        Type = Touch
+        Actor Value = Action Points
+    Effect = 
+      EFID - Base Effect = CazadorPoisonEffect "Cazador Poison" [MGEF:0012A22F]
+      EFIT - EFIT = 
+        Magnitude = 0
+        Area = 0
+        Duration = 30
+        Type = Touch
+        Actor Value = None
+    Effect = 
+      EFID - Base Effect = Poison "Poison" [MGEF:00031851]
+      EFIT - EFIT = 
+        Magnitude = 18
+        Area = 0
+        Duration = 8
+        Type = Touch
+        Actor Value = Health
+      Conditions = 
+        CTDA - Condition = 
+          Type = 00000000
+          Unused = 00 00 00
+          Comparison Value = 1.000000
+          Function = GetIsReference
+          Unused = 00 00
+          Parameter #1 = PlayerRef [PLYR:00000014]
+          Parameter #2 = 00 00 00 00
+          Run On = Subject
+          Reference = 0
+        CTDA - Condition = 
+          Type = 00000000
+          Unused = 00 00 00
+          Comparison Value = 1.000000
+          Function = IsHardcore
+          Unused = 00 00
+          Parameter #1 = 00 00 00 00
+          Parameter #2 = 00 00 00 00
+          Run On = Subject
+          Reference = 0
+==== QUST VCG04
+VCG04 "Player Character Revision" [QUST:0011649E] = 0011649E
+  Record Header = 
+    Signature = QUST
+    Data Size = 68
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = VCG04 "Player Character Revision" [QUST:0011649E]
+    Version Control Info 1 = 19 53 04 00
+    Form Version = 15
+    Version Control Info 2 = 03 00
+  EDID - Editor ID = VCG04
+  SCRI - Script = VCG04QuestScript [SCPT:0011649F]
+  FULL - Name = Player Character Revision
+  DATA - General = 
+    Flags = 00001
+      Default Script Processing Delay = 1
+    Priority = 55
+    Unused = 27 2B
+    Quest Delay = 0.000000
+==== NOT FOUND SCPT VCG04Script

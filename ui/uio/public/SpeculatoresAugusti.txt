@@ -1,0 +1,2 @@
+spx\spxcleandot.xml::HUDMainMenu
+?SpeculatoresAugusti.esp

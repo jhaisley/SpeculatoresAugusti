@@ -1,0 +1,31 @@
+scn SPXFnRepValue
+; UDF: a reputation's maximum ("value" on its REPU record, from FalloutNV.esm). The Pip-Boy tiers are
+; bands of it: from 15% rounded up Accepted (fame) or Shunned (infamy), from 50% the next tier, at 100%
+; the top (matches the wiki's per-faction ranges, e.g. NCR 12/40/80, Goodsprings 3/8/15).
+; The engine doesn't expose it to scripts, so the vanilla values are listed here; anything else
+; (a mod's or DLC's reputation) gets 30.
+ref rRep
+
+Begin Function {rRep}
+	if eval (rRep == RepNVCaesarsLegion)
+		SetFunctionValue 100
+	elseif eval (rRep == RepNVNCR)
+		SetFunctionValue 80
+	elseif eval (rRep == RepNVFreeside)
+		SetFunctionValue 70
+	elseif eval (rRep == RepNVFollowers) || (rRep == RepNVBoomer)
+		SetFunctionValue 50
+	elseif eval (rRep == RepNVTheStrip)
+		SetFunctionValue 40
+	elseif eval (rRep == RepNVPowderGanger) || (rRep == RepNVGreatKhans) || (rRep == RepNVPrimm)
+		SetFunctionValue 30
+	elseif eval (rRep == RepNVNovac) || (rRep == RepNVBrotherhood)
+		SetFunctionValue 20
+	elseif eval (rRep == RepNVGoodsprings)
+		SetFunctionValue 15
+	elseif eval (rRep == RepNVWhiteGloveSociety)
+		SetFunctionValue 10
+	else
+		SetFunctionValue 30
+	endif
+End

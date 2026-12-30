@@ -1,0 +1,45 @@
+# Veteran Ranger Vesper (Clara Hale), standoff. Verbatim from design doc, except the [Speech 65]
+# failure line (NEW). Side effects are in scripts/SPXFnVesperDialogue.gek (every answer ends in a
+# fight; the answer sets how long she waits), started by SPXVesperScript.
+
+- id: SPXVesperStandoff
+  speaker: SPXVesper
+  topic: GREETING
+  conditions: [VesperAlertOrPlayerApproached]
+  text: "Don't move your right hand. Yeah—that's it. You know what gave you away? Wasn't the coat. It was the quiet. Raiders brag, soldiers complain, and even the frumentarii usually leave a dead man talking before they cut his throat. You just... close the box and walk away."
+  choices: [SPXVesperCalm, SPXVesperGaze, SPXVesperRing, SPXVesperBluff]
+- id: SPXVesperCalmLine
+  speaker: SPXVesper
+  topic: SPXVesperCalm
+  type: choice
+  prompt: "Then you already know you should have stayed at Station Bravo."
+  text: "Maybe. But somebody's got to catch the shadow before it walks right up to Kimball's platform. Let's see how fast you are when the target's looking back."
+- id: SPXVesperGazeLine
+  speaker: SPXVesper
+  topic: SPXVesperGaze
+  type: choice
+  check: {perk: SPXPerkInquisitorsGaze}
+  prompt: "[Inquisitor's Gaze] You've been reading my dead-drops. Who else knows?"
+  text: "Nobody. That's the funny part—Colonel Hsu thinks I'm chasing ghosts, and the regulars think you're just a lucky drifter. Means whichever one of us walks off this ridge keeps their secrets."
+- id: SPXVesperRingLine
+  speaker: SPXVesper
+  topic: SPXVesperRing
+  type: choice
+  conditions: [RingCarried]
+  prompt: "(Hold up your hand silently.)"
+  text: "Praetorian iron. Should've guessed. Caesar finally stopped sending rabid dogs and sent a butcher with manners. Fair enough, Speculator. No speeches."
+- id: SPXVesperBluffLine
+  speaker: SPXVesper
+  topic: SPXVesperBluff
+  type: choice
+  check: {skill: Speech, value: 65}
+  prompt: "[Speech 65] Lower the rifle. You're outnumbered—there's a second spotter on the rocks behind you."
+  text: "Damn it—!"
+- id: SPXVesperBluffFail
+  speaker: SPXVesper
+  topic: SPXVesperBluff
+  type: choice
+  check_failed: {skill: Speech, value: 65}
+  prompt: "[Speech 65] Lower the rifle. You're outnumbered—there's a second spotter on the rocks behind you."
+  text: "Nice try. I swept those rocks an hour ago."
+  note: "Line is NEW."

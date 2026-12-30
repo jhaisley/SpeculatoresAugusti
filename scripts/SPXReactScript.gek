@@ -1,0 +1,85 @@
+scn SPXReactScript
+; Quest SPXReact (start game enabled, runs every second): vanilla NPC reactivity (step 10).
+; Dialogue conditions read globals only, so this script mirrors the state they need into SPX*
+; globals once a second; SPXFnReactDialogue (JIP topic handler) records choices and "met" flags.
+; Vanilla quests are only read, and steered through their own stages where a choice calls for it.
+
+short bHandlers
+short iState
+short bChems
+short bBadge
+short bCheyNear
+short iCheyWait
+float fHour
+
+Begin GameMode
+	; topic handlers are not saved: register on every load
+	if bHandlers == 0 || GetGameLoaded || GetGameRestarted
+		call SPXFnReactRegister
+		set bHandlers to 1
+		set bBadge to 0
+	endif
+
+	; Sheriff Slim's badge (meshes/src/spx/clutter/sheriffbadge.nif, built by build/gen_badge.py):
+	; AttachModel lasts only for the session, so it goes back on after every load
+	if bBadge == 0 && SPXIronTin
+		AttachModel PrimmSlim 1 "Bip01 Spine|*_SPXB*spx\clutter\sheriffbadge.nif"
+		PrimmSlimREF.Update3D
+		set bBadge to 1
+	endif
+
+	; Sunny took the Courier at his word ("Wrong guy. I'm heading for Primm."), but Cheyenne didn't:
+	; she growls when the player comes near, and again every 30 seconds while they stay close
+	if SPXSunnyState == 3 && CheyenneREF.GetDead == 0
+		if player.GetDistance CheyenneREF < 600
+			if bCheyNear == 0 || iCheyWait <= 0
+				CheyenneREF.PlaySound3D NPCDogGrowl
+				set iCheyWait to 30
+			endif
+			set bCheyNear to 1
+			set iCheyWait to iCheyWait - 1
+		elseif player.GetDistance CheyenneREF > 1000
+			set bCheyNear to 0
+		endif
+	endif
+
+	set SPXSpeculator to SPXMain.bSpeculator
+	set SPXNonFactionGear to SPXMain.bNonFactionGear
+
+	; time of day for the day/night barks (day 6:00-20:00)
+	set fHour to GameHour
+	if fHour >= 6 && fHour < 20
+		set SPXIsNight to 0
+	else
+		set SPXIsNight to 1
+	endif
+
+	; contract record (SPXContractsData arrays exist once SPXContracts has started)
+	set SPXCleanCount to SPXContractsData.iClean
+	set SPXSloppyCount to SPXContractsData.iBotched
+	if SPXContractsData.iCount >= 7
+		let iState := SPXContractsData.aState[1]
+		if iState == 3
+			set SPXHayesClean to 1
+		endif
+		let iState := SPXContractsData.aState[4]
+		if iState == 1
+			set SPXGorobetsActive to 1
+		else
+			set SPXGorobetsActive to 0
+		endif
+	endif
+	if SPXVesperREF.GetDead
+		set SPXVesperDead to 1
+	endif
+
+	; chems in the pack, for Sheriff Slim's chem barks
+	set bChems to 0
+	if player.GetItemCount Jet || player.GetItemCount Psycho || player.GetItemCount Buffout || player.GetItemCount Morphine || player.GetItemCount Mentats
+		set bChems to 1
+	endif
+	set SPXCarriesChems to bChems
+
+	; ---- vanilla state (filled from the step 10 recon)
+	call SPXFnReactVanilla
+End

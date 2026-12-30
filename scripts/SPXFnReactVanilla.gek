@@ -1,0 +1,62 @@
+scn SPXFnReactVanilla
+; UDF, called every second by SPXReactScript: mirrors vanilla quest state into SPX* globals for the
+; step 10 dialogue (vanilla quests are only read here). Anchors from build/recon/step10_recon.md:
+; - Iron Tin: My Kind of Town (nVPrimmDeputyConv) stage 130, Slim reprogrammed as sheriff.
+; - Monorail: I Put a Spell on You (VMS08) bMonorailDestroyed; Curtis: bCurtisInTower, bCurtisAmbush.
+; - Benny: VMQTops stage 20 invites you to the suite, 30 is the ambush; Benny at the Fort: VFortBennyRef.
+; - Caesar: Render Unto Caesar (VMQ02) stage 3 first meeting, stage 5 the vault objective.
+; - Kimball: VHDKimballREF.
+short iStage
+
+Begin Function {}
+	; ---- Law of the Iron Tin: the first time, Slim boots up, gets tougher, and the town changes
+	if SPXIronTin == 0 && GetStageDone nVPrimmDeputyConv 130
+		set SPXIronTin to 1
+		SPXIronTinREF.Enable
+		PrimmSlimREF.ModAV Health 300
+		PrimmSlimREF.Say SPXSlimBoot
+	endif
+
+	if VMS08.bMonorailDestroyed
+		set SPXMonorailLegion to 1
+	endif
+	set SPXCurtisInTower to VMS08.bCurtisInTower
+	if CaptainCurtisREF.GetDead == 0 && VMS08.bCurtisAmbush == 0
+		set SPXCurtisCovered to 1
+	else
+		set SPXCurtisCovered to 0
+	endif
+	; his office is busy by day (no head-count of nearby troopers in FNV script)
+	if GameHour >= 8 && GameHour < 18
+		set SPXCurtisCrowd to 1
+	else
+		set SPXCurtisCrowd to 0
+	endif
+
+	set iStage to GetStage VMQTops
+	if iStage < 20
+		set SPXBennyStage to 0
+	elseif iStage < 30
+		set SPXBennyStage to 1
+	else
+		set SPXBennyStage to 2
+	endif
+	if VFortBennyRef.GetDisabled == 0 && VFortBennyRef.GetDead == 0
+		set SPXBennyAtFort to 1
+	else
+		set SPXBennyAtFort to 0
+	endif
+
+	if GetStageDone VMQ02 3
+		set SPXCaesarIntroDone to 1
+	endif
+	if GetStageDone VMQ02 3 && GetStageDone VMQ02 5 == 0
+		set SPXCaesarVaultPending to 1
+	else
+		set SPXCaesarVaultPending to 0
+	endif
+
+	if VHDKimballREF.GetDead
+		set SPXKimballDead to 1
+	endif
+End

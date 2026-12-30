@@ -1,0 +1,195 @@
+scn SPXFnTestKitText
+; The (Test Kit) terminal's live readouts: writes each page's body text (SetFormDescription, JIP),
+; as things stand now. Called when the kit is opened (SPXTestKitMenuScript) and after any terminal
+; button that changes something (then RefreshTerminalMenu shows it).
+; Pages: SPXTKMain (status), SPXTKKills (clean kills), SPXTKContracts (contract states), SPXTKVesper,
+; SPXTKPlayer (toggles and speed), SPXTKPatrols (NCR heat). Built by BuildTestKit (build/SPXBuild.pas).
+
+float fA
+float fB
+float fC
+float fD
+float fE
+float fNowJ
+float fState
+short iKey
+ref rT
+array_var aNames
+string_var sMsg
+string_var sWord
+string_var sName
+string_var sB
+string_var sC
+
+Begin Function {}
+	let aNames := ar_List "Ghost", "Hayes", "Haggerty", "Andy", "Gorobets", "Polatli", "Vesper", "Kimball", "Boyd", "Hsu", "Hanlon", "Oliver", "Moore", "Graham"
+
+	; ---- main page: status
+	set fA to SPXMain.bSpeculator
+	set fB to SPXContracts.iTier
+	set fC to SPXDusterQuest.bMasked
+	let sMsg := sv_Construct "Speculator start done: %g%rContract tier: %g%rGray Man masked: %g" fA fB fC
+	set fA to GetReputation RepNVNCR 0
+	set fB to GetReputation RepNVNCR 1
+	set fC to GetReputation RepNVCaesarsLegion 0
+	set fD to GetReputation RepNVCaesarsLegion 1
+	let sMsg := sv_Construct "%z%rNCR infamy %g, fame %g%rLegion infamy %g, fame %g" sMsg fA fB fC fD
+	set fA to GameHour
+	set fB to GameDaysPassed
+	set fC to player.GetAV Health
+	set fD to player.GetAV ActionPoints
+	set fE to player.IsInCombat
+	let sMsg := sv_Construct "%z%rTime %.2f, day %.1f%rHealth %.0f, AP %.0f, in combat: %g" sMsg fA fB fC fD fE
+	SetFormDescription SPXTKMain "%z" sMsg
+
+	; ---- Vesper
+	set fA to SPXVesperActive
+	set fB to SPXVesperQuest.iStation
+	set fC to SPXVesperQuest.bSleeping
+	set fD to SPXVesperHostile
+	set fE to GameHour
+	let sMsg := sv_Construct "Active: %g, station %g (0 Bravo, 1 Delta, 2 Echo), asleep: %g%rHostile to you: %g%rTime %.2f" fA fB fC fD fE
+	SetFormDescription SPXTKVesper "%z" sMsg
+
+	; ---- player toggles (as last set from the kit: typing tgm, tcai or tdetect yourself puts them out of step)
+	let sWord := "off"
+	if SPXTestMenu.bGodOn
+		let sWord := "ON"
+	endif
+	let sB := "on"
+	if SPXTestMenu.bCombatAIOff
+		let sB := "OFF"
+	endif
+	let sC := "on"
+	if SPXTestMenu.bDetectOff
+		let sC := "OFF"
+	endif
+	let sName := "off"
+	if SPXTestMenu.bTurbo
+		let sName := "ON"
+	endif
+	set fA to SPXTestMenu.fRunMult
+	if fA < 1
+		set fA to 1
+	endif
+	set fB to SPXTestMenu.fSneakMult
+	if fB < 1
+		set fB to 1
+	endif
+	let sMsg := sv_Construct "God mode %z, combat AI %z, detection %z, Turbo %z%rRun x%.1f, sneak x%.1f" sWord sB sC sName fA fB
+	SetFormDescription SPXTKPlayer "%z" sMsg
+
+	; ---- NCR patrols
+	; worked out here: SPXNCRHeat only updates in GameMode, which stops while the terminal is open
+	set fB to SPXContractsData.iBotched * 2 + SPXContractsData.iClean
+	set fC to SPXNCRHeatExtra
+	set fA to fB + fC
+	if fA < 0
+		set fA to 0
+	endif
+	set fD to SPXNCRSquads
+	set fE to SPXVesperHostile
+	let sMsg := sv_Construct "Heat %g: contracts %g (2 per botched, 1 per clean), extra %g%rSquads out: %g%rVesper hostile: %g (half of new squads are hers)" fA fB fC fD fE
+	SetFormDescription SPXTKPatrols "%z" sMsg
+
+	; ---- contract states, and the clean-kill report
+	if SPXContractsData.iCount < 14
+		let sMsg := "Contracts aren't set up yet: finish the Speculator start first."
+		SetFormDescription SPXTKContracts "%z" sMsg
+		SetFormDescription SPXTKKills "%z" sMsg
+		return
+	endif
+	let sMsg := "Offer a contract. States: 0 not offered, 1 active, 2 judging, 3 clean, 4 sloppy, 5 void"
+	set iKey to 0
+	while iKey < 14
+		let sName := aNames[iKey]
+		let fState := SPXContractsData.aState[iKey]
+		let sMsg := sv_Construct "%z%r%z: %g" sMsg sName fState
+		set iKey to iKey + 1
+	loop
+	SetFormDescription SPXTKContracts "%z" sMsg
+
+	; the usual check (not Kimball or Oliver): judged 10 s after the death; clean only if NCR
+	; infamy didn't rise, you weren't in combat, and the target hadn't detected you, from 10 s before
+	let sMsg := "Clean if, from 10 s before the kill to 10 s after: no NCR infamy, no combat, not detected by the target."
+	set fNowJ to SPXContractsData.fNow
+	set fA to fNowJ - SPXContractsData.fLastCombat
+	set fB to player.IsInCombat
+	let sWord := "yes"
+	if fB || fA < 10
+		let sWord := "no"
+	endif
+	let sMsg := sv_Construct "%z%r%rLast combat %.0f s ago, in combat now: %g. A kill now could be clean: %z" sMsg fA fB sWord
+	set fA to GetReputation RepNVNCR 0
+	set fB to SPXContractsData.fInfamyPrev
+	let sMsg := sv_Construct "%z%rNCR infamy now %g (judge's last snapshot %g)" sMsg fA fB
+	set fA to player.GetMajorCrimeCount
+	set fB to player.GetMinorCrimeCount
+	let sMsg := sv_Construct "%z%rCrimes on record: %g major, %g minor" sMsg fA fB
+	set iKey to SPXContractsData.iJudgedKey
+	if iKey
+		let sName := aNames[iKey - 1]
+		set fA to SPXContractsData.iJudgedWhy
+		set fB to SPXContractsData.fJudgedBefore
+		set fC to SPXContractsData.fJudgedAfter
+		if fA == 0
+			let sWord := "clean"
+		else
+			let sWord := ""
+			if fA == 1 || fA == 3 || fA == 5 || fA == 7
+				let sWord := "NCR infamy rose"
+			endif
+			if fA == 2 || fA == 3 || fA == 6 || fA == 7
+				if sv_Length sWord
+					let sWord := sWord + ", "
+				endif
+				let sWord := sWord + "combat"
+			endif
+			if fA >= 4
+				if sv_Length sWord
+					let sWord := sWord + ", "
+				endif
+				let sWord := sWord + "detected"
+			endif
+			let sWord := sv_Construct "sloppy (%z)" sWord
+		endif
+		let sMsg := sv_Construct "%z%r%rLast verdict: %z, %z. NCR infamy %g then %g." sMsg sName sWord fB fC
+	endif
+	let sMsg := sv_Construct "%z%r" sMsg
+	set iKey to 0
+	while iKey < 14
+		let fState := SPXContractsData.aState[iKey]
+		let sName := aNames[iKey]
+		if fState == 1
+			let fA := SPXContractsData.aDetectTime[iKey]
+			if fA < -50
+				let sMsg := sv_Construct "%z%r%z: active, hasn't detected you" sMsg sName
+			else
+				set fA to fNowJ - fA
+				let sMsg := sv_Construct "%z%r%z: active, last detected you %.0f s ago" sMsg sName fA
+			endif
+			; is the target already hostile to you through a crime, or through its faction?
+			let rT := SPXContractsData.aRef[iKey]
+			if rT
+				set fD to rT.GetActorCrimePlayerEnemy
+				set fE to rT.GetActorFactionPlayerEnemy
+				let sMsg := sv_Construct "%z (crime enemy %g, faction enemy %g)" sMsg fD fE
+			endif
+		elseif fState == 2
+			let fA := SPXContractsData.aKillTime[iKey]
+			set fA to fNowJ - fA
+			let fB := SPXContractsData.aInfamyBefore[iKey]
+			let sMsg := sv_Construct "%z%r%z: dead %.0f s ago, being judged (infamy before %g)" sMsg sName fA fB
+		elseif fState >= 3
+			let sWord := "clean"
+			if fState == 4
+				let sWord := "sloppy"
+			elseif fState == 5
+				let sWord := "void"
+			endif
+			let sMsg := sv_Construct "%z%r%z: %z" sMsg sName sWord
+		endif
+		set iKey to iKey + 1
+	loop
+	SetFormDescription SPXTKKills "%z" sMsg
+End

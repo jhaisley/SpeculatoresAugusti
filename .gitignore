@@ -1,0 +1,16 @@
+textures/_src/
+textures/_preview/
+voice/_out/
+voice/manifest.tsv
+*.bak
+meshes/out/
+build/out/plugins.txt
+build/out/plugins.fnvviewsettings
+build/out/plugins.txt.bak
+build/out/xedit.log
+build/out/cell/
+build/out/cellplugins.txt
+build/out/cellplugins.fnvviewsettings
+__pycache__/
+build/out/badge_stage/
+build/out/*.out

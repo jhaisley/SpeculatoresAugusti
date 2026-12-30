@@ -1,0 +1,61 @@
+scn SPXFnBoSJudge
+; UDF, called every second for each tracked target by SPXBoSTurnScript. The same clean-kill rule as
+; the contracts (SPXFnContractTick), watching Brotherhood and NCR infamy: judged 10 s after the death,
+; clean only if neither infamy rose since just before the kill, the player was not in combat from
+; 10 s before the kill until now, and the target had not detected the player in the 10 s before.
+short iKey
+short iState
+short bClean
+ref rTarget
+float fKill
+float fAge
+float fBefore
+float fNow
+float fDetect
+float fWindow
+
+Begin Function {iKey}
+	let iState := SPXBoSData.aState[iKey]
+	let rTarget := SPXBoSData.aRef[iKey]
+	if iState == 1
+		if rTarget.GetDead == 0
+			if rTarget.GetDetected player
+				let SPXBoSData.aDetectTime[iKey] := SPXBoSData.fNow
+			endif
+		else
+			let SPXBoSData.aKillTime[iKey] := SPXBoSData.fNow
+			let SPXBoSData.aBoSBefore[iKey] := SPXBoSData.fBoSPrev
+			let SPXBoSData.aNCRBefore[iKey] := SPXBoSData.fNCRPrev
+			let SPXBoSData.aState[iKey] := 2
+		endif
+	elseif iState == 2
+		let fKill := SPXBoSData.aKillTime[iKey]
+		set fAge to SPXBoSData.fNow - fKill
+		if fAge >= 10
+			set fWindow to fKill - 10
+			set bClean to 1
+			let fBefore := SPXBoSData.aBoSBefore[iKey]
+			set fNow to GetReputation RepNVBrotherhood 0
+			if fNow > fBefore
+				set bClean to 0
+			endif
+			let fBefore := SPXBoSData.aNCRBefore[iKey]
+			set fNow to GetReputation RepNVNCR 0
+			if fNow > fBefore
+				set bClean to 0
+			endif
+			if SPXBoSData.fLastCombat >= fWindow
+				set bClean to 0
+			endif
+			let fDetect := SPXBoSData.aDetectTime[iKey]
+			if fDetect >= fWindow
+				set bClean to 0
+			endif
+			if bClean
+				let SPXBoSData.aState[iKey] := 3
+			else
+				let SPXBoSData.aState[iKey] := 4
+			endif
+		endif
+	endif
+End

@@ -1,0 +1,220 @@
+scn SPXBoSTurnScript
+; Quest SPXBoSTurn "Vox in Ferro" (start game enabled, runs every second). Drives the Hidden Valley
+; puppet-bunker quest. Vanilla quests and scripts are only read, never changed.
+; Starts once Hardin is Elder (VDialogueHiddenValley.CurrentElder == 1) and the Speculator carries
+; the Signet Ring. Dialogue side effects arrive through SPXFnBoSDialogue (JIP topic handler).
+
+short iStage
+short iKey
+short iState
+short bHandlers
+short bWarned
+ref rDesk
+ref rCab
+ref rDoor
+float fInfamy
+
+Begin GameMode
+	; topic handlers are not saved: register on every load
+	if bHandlers == 0 || GetGameLoaded || GetGameRestarted
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicEvidence
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicSpeech
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicGaze
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicPhrase
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicConfineRamos
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicConfineSchuler
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicConfineLorenzo
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicConfineIbsen
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicRamosOrders
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicRamosInsignia
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicSchulerSilence
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicLorenzoRepair
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicLorenzoParts
+		SetOnDialogTopicEventHandler SPXFnBoSDialogue 1 SPXBoSTopicIbsenLock
+		set bHandlers to 1
+	endif
+
+	if SPXMain.bSpeculator == 0
+		return
+	endif
+	set iStage to GetStage SPXBoSTurn
+
+	; ---- start: a courier brings Vox's dispatch once Hardin is Elder
+	if iStage < 10
+		if VDialogueHiddenValley.CurrentElder == 1 && player.GetItemCount SPXSignetRing > 0
+			let SPXBoSData.aRef := ar_List LarsTaggartREF, EdgarHardinREF, RamosREF, LindaSchulerREF, HVKnightEDERef, HVScribeIbsenREF
+			let SPXBoSData.aState := ar_List 1, 0, 0, 0, 0, 0
+			let SPXBoSData.aKillTime := ar_List 0, 0, 0, 0, 0, 0
+			let SPXBoSData.aBoSBefore := ar_List 0, 0, 0, 0, 0, 0
+			let SPXBoSData.aNCRBefore := ar_List 0, 0, 0, 0, 0, 0
+			let SPXBoSData.aDetectTime := ar_List -100, -100, -100, -100, -100, -100
+			set SPXBoSData.fLastCombat to -100
+			set SPXBoSData.bInit to 1
+			AddNote SPXNoteVoxBoSBrief
+			AddNote SPXNoteSchulerFrame
+			player.AddItem SPXEvidenceSchuler 1 1
+			player.AddItem SPXPropPoisonVial 1 1
+			MessageEx "A coded dispatch has been slipped into your pack, wrapped around a torn note and an empty vial."
+			SetStage SPXBoSTurn 10
+			SetObjectiveDisplayed SPXBoSTurn 10 1
+		endif
+		return
+	endif
+	if SPXBoSData.bInit == 0
+		return
+	endif
+
+	; ---- clean-kill bookkeeping, every tick
+	set SPXBoSData.fNow to SPXBoSData.fNow + GetSecondsPassed
+	if player.IsInCombat
+		set SPXBoSData.fLastCombat to SPXBoSData.fNow
+	endif
+	set iKey to 0
+	while iKey < 6
+		call SPXFnBoSJudge iKey
+		set iKey to iKey + 1
+	loop
+	set SPXBoSData.fBoSPrev to GetReputation RepNVBrotherhood 0
+	set SPXBoSData.fNCRPrev to GetReputation RepNVNCR 0
+
+	; ---- Act I
+	if iStage == 10
+		let iState := SPXBoSData.aState[0]
+		if iState >= 3
+			if iState == 4
+				MessageEx "Taggart's death was noticed. The frame will have to carry more weight now."
+			endif
+			SetObjectiveCompleted SPXBoSTurn 10 1
+			SetStage SPXBoSTurn 20
+			SetObjectiveDisplayed SPXBoSTurn 20 1
+		endif
+	elseif iStage == 20
+		; Schuler's med-bay desk (not a persistent reference, so it is only checked while loaded)
+		let rDesk := GetFormFromMod "FalloutNV.esm" "0DA3F7"
+		if rDesk.GetItemCount SPXEvidenceSchuler > 0 && rDesk.GetItemCount SPXPropPoisonVial > 0
+			SetObjectiveCompleted SPXBoSTurn 20 1
+			SetStage SPXBoSTurn 30
+			SetObjectiveDisplayed SPXBoSTurn 30 1
+		endif
+	elseif iStage == 35
+		SetObjectiveCompleted SPXBoSTurn 30 1
+		SetStage SPXBoSTurn 40
+		SetObjectiveDisplayed SPXBoSTurn 40 1
+
+	; ---- Act II
+	elseif iStage == 40
+		Bunker4Door.Lock 100
+		let rDoor := GetFormFromMod "FalloutNV.esm" "0AD6BB"
+		rDoor.Lock 100
+		if GameDaysPassed >= SPXBoSBuildCompleteDay
+			SPXBoSBuildPhase1.Disable
+			SPXBoSBuildPhase2.Enable
+			EdgarHardinREF.MoveTo SPXBoSDeskMarkerREF
+			EdgarHardinREF.AddScriptPackage SPXBoSHardinBunkerPackage
+			let SPXBoSData.aState[1] := 1
+			SetObjectiveCompleted SPXBoSTurn 40 1
+			SetStage SPXBoSTurn 50
+			SetObjectiveDisplayed SPXBoSTurn 50 1
+		endif
+	elseif iStage == 50
+		; the ring opens the hatch (the Vox phrase does too, through the dialogue handler)
+		let rDoor := GetFormFromMod "FalloutNV.esm" "0AD6BB"
+		if player.GetEquipped SPXSignetRing && player.GetDistance rDoor < 300
+			if rDoor.GetLocked
+				rDoor.Unlock
+				Bunker4Door.Unlock
+				MessageEx "The Honor Guard sees the iron ring and steps aside."
+			endif
+		endif
+		; keep Hardin at his desk if vanilla AI pulls him away while the player isn't watching
+		if EdgarHardinREF.GetDead == 0 && EdgarHardinREF.GetInCell HiddenValleyBunker4 == 0
+			if player.GetInCell HiddenValleyBunker4 == 0
+				EdgarHardinREF.MoveTo SPXBoSDeskMarkerREF
+				EdgarHardinREF.AddScriptPackage SPXBoSHardinBunkerPackage
+			endif
+		endif
+		let iState := SPXBoSData.aState[1]
+		if iState >= 3
+			if iState == 4
+				MessageEx "The Elder's death made noise. Verus will have to sell the lockdown harder."
+			endif
+			EdgarHardinREF.Disable
+			SPXHardinImpostorREF.Enable
+			SetObjectiveCompleted SPXBoSTurn 50 1
+			SetStage SPXBoSTurn 60
+			; Vox's runner brings the means to turn the officers
+			player.AddItem SPXEvidenceRamos 1 1
+			player.AddItem SPXEvidenceLorenzo 1 1
+			player.AddItem SPXEvidenceIbsen 1 1
+			player.AddItem SPXPrewarParts 1 1
+			AddNote SPXNoteRamosLetters
+			AddNote SPXNoteLorenzoRequisition
+			AddNote SPXNoteIbsenLeak
+			MessageEx "Vox's runner left a bundle: letters, a doctored ledger, a holotape, and a crate of pre-war parts."
+			let SPXBoSData.aState[2] := 1
+			let SPXBoSData.aState[3] := 1
+			let SPXBoSData.aState[4] := 1
+			let SPXBoSData.aState[5] := 1
+			set SPXBoSData.fSwapDay to GameDaysPassed + 1
+			SetObjectiveDisplayed SPXBoSTurn 70 1
+		endif
+	endif
+
+	; ---- Stage 65: Mourning Steel, swapped off-screen (player away from the bunker, or a day later)
+	if iStage >= 60 && SPXBoSGuardSwapped == 0
+		if player.GetDistance SPXHonorGuard01 > 6000 || GameDaysPassed >= SPXBoSData.fSwapDay
+			if player.GetInCell HiddenValleyBunker4 == 0
+				call SPXFnBoSSwapGuard SPXHonorGuard01
+				call SPXFnBoSSwapGuard SPXHonorGuard02
+				call SPXFnBoSSwapGuard SPXHonorGuard03
+				set SPXBoSGuardSwapped to 1
+				if iStage < 65
+					SetStage SPXBoSTurn 65
+				endif
+			endif
+		endif
+	endif
+
+	; ---- Act III: officers
+	if iStage >= 60 && iStage < 100
+		if iStage >= 65 && iStage < 70
+			SetStage SPXBoSTurn 70
+		endif
+		; kills count once judged
+		set iKey to 2
+		while iKey < 6
+			let iState := SPXBoSData.aState[iKey]
+			if iState >= 3
+				call SPXFnBoSOfficer iKey 1
+				let SPXBoSData.aState[iKey] := 0
+			endif
+			set iKey to iKey + 1
+		loop
+		; planted evidence (checked while the containers are loaded)
+		if SPXBoSRamosPlanted == 0
+			let rCab := GetFormFromMod "FalloutNV.esm" "0DA495"
+			if rCab.GetItemCount SPXEvidenceRamos > 0
+				set SPXBoSRamosPlanted to 1
+			endif
+		endif
+		if SPXBoSLorenzoPlanted == 0
+			let rCab := GetFormFromMod "FalloutNV.esm" "0D778F"
+			if rCab.GetItemCount SPXEvidenceLorenzo > 0
+				set SPXBoSLorenzoPlanted to 1
+			endif
+		endif
+		if SPXBoSIbsenPlanted == 0
+			if SPXIbsenFootlockerREF.GetItemCount SPXEvidenceIbsen > 0
+				set SPXBoSIbsenPlanted to 1
+			endif
+		endif
+		if SPXBoSLeadersTurned >= 3
+			SetObjectiveCompleted SPXBoSTurn 70 1
+			SetStage SPXBoSTurn 100
+			player.AddItem LegionMoney1 100 1
+			player.AddItem LegionMoney25 5 1
+			AddReputation RepNVCaesarsLegion 1 2
+			MessageEx "Hidden Valley obeys a voice in iron. Vox's courier has paid you for the work."
+		endif
+	endif
+End

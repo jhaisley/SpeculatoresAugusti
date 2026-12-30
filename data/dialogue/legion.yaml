@@ -1,0 +1,184 @@
+# Aurelius, Cursor Lucullus, Lucius, Praetorian guard, Caesar, Cato Hostilius. Verbatim from design doc.
+
+# --- Aurelius of Phoenix (Cottonwood Cove) ---
+- id: SPXAureliusRing
+  speaker: AureliusOfPhoenix
+  topic: GREETING
+  conditions: [RingWorn, NotCuirassWorn, NotMetAurelius]
+  text: "Keep your voice down, traveler—I don't care what business you think you have with the Cove. Wait... That's iron from the Hill. You want the raft, you say the word. I don't ask names."
+- id: SPXAureliusRingRepeat
+  speaker: AureliusOfPhoenix
+  topic: GREETING
+  conditions: [RingWorn, NotCuirassWorn, MetAurelius]
+  text: "Whatever the frumentarii didn't tell me, I don't need to know. Keep the ring tucked away till you're across the river."
+- id: SPXAureliusCuirass
+  speaker: AureliusOfPhoenix
+  topic: GREETING
+  conditions: [CuirassWorn, NotRingWorn, NotMetAurelius]
+  text: "Didn't realize Caesar was sending the black steel down to inspect my dock. Everything here is in order—dogs are fed, slaves are penned, and the profligates across the water are blind as ever."
+- id: SPXAureliusCuirassRepeat
+  speaker: AureliusOfPhoenix
+  topic: GREETING
+  conditions: [CuirassWorn, NotRingWorn, MetAurelius]
+  text: "I run a clean camp, Speculator. If you're looking for soft legionaries, try the recruits up the ridge."
+- id: SPXAureliusBoth
+  speaker: AureliusOfPhoenix
+  topic: GREETING
+  conditions: [RingWorn, CuirassWorn]
+  text: "Ave. First I hear of a Speculator on this side of the river is when you're already standing at my desk. If Cursor Lucullus gives you any trouble at the boat, tell him I told him to shove off."
+
+# --- Cursor Lucullus ---
+- id: SPXLucullusRing
+  speaker: CursorLucullus
+  topic: GREETING
+  conditions: [RingCarried]
+  text: "You're not on the ferry manifest... oh. That ring. Step aboard. No fare, no questions."
+
+# --- Lucius (The Fort) ---
+- id: SPXLuciusRing
+  speaker: Lucius
+  topic: GREETING
+  conditions: [RingWorn, NotCuirassWorn, NotMetLucius]
+  text: "Only a handful of men carry that seal, and none of them walk through the gates dressed like a desert drifter. Good. That means you remembered how to stay quiet. Caesar expects your report."
+- id: SPXLuciusRingRepeat
+  speaker: Lucius
+  topic: GREETING
+  conditions: [RingWorn, NotCuirassWorn, MetLucius]
+  text: "Show the iron to no one outside the Hill. You know the rule—if they take you, we never knew your name."
+- id: SPXLuciusCuirass
+  speaker: Lucius
+  topic: GREETING
+  conditions: [CuirassWorn, NotRingWorn, NotMetLucius]
+  text: "I wondered when that plate would make it back to the Fort. Not a scratch on the front, either—you always did prefer the dark over a fair fight. Take your post, or step inside and speak with the Imperator."
+- id: SPXLuciusCuirassRepeat
+  speaker: Lucius
+  topic: GREETING
+  conditions: [CuirassWorn, NotRingWorn, MetLucius]
+  text: "No scrap trophies, no wasted weight. The way a Praetorian ought to dress."
+- id: SPXLuciusBoth
+  speaker: Lucius
+  topic: GREETING
+  conditions: [RingWorn, CuirassWorn]
+  text: "Welcome back from the west, Speculator. My seal on your orders brought you across the Mojave—now let's see if you brought Caesar the key."
+
+# --- Praetorian guard bark ---
+- id: SPXPraetorianBark
+  speaker: [PraetorianGuardFort]   # vanilla Praetorian guard NPC list, verified in xEdit
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [RingCarried]
+  text: "Stand straight, brother. Caesar is expecting quiet news."
+
+# --- Caesar ---
+- id: SPXCaesarOpening
+  speaker: Caesar
+  topic: GREETING
+  conditions: [SpeculatorStart, NotMetCaesarSPX]
+  text: "Come forward, Speculator. I have had many couriers cross that river—desperate men, greedy men, even brave men. Most of them died before they understood what they were carrying. You, however, buried the mailman in the dirt behind Goodsprings and wore his shadow all the way to the Strip. No banners. No noise. Just results. That is why the Speculatores Augusti answer to me alone."
+  choices: [SPXCaesarChip, SPXCaesarSwap, SPXCaesarBennyIntel]
+  note: "Must branch off vanilla first-meeting; vanilla choices remain available after."
+- id: SPXCaesarChip
+  speaker: Caesar
+  topic: SPXCaesarChip
+  type: choice
+  conditions: [HasPlatinumChip]
+  prompt: "The key is recovered, Caesar. Benny won't be stealing from the Bull again."
+  text: "A neat little relic of the Old World, and half the Mojave was willing to bleed for it without knowing what it opens. You have done what the frumentarii could not—you took it back with your hands still clean."
+- id: SPXCaesarSwap
+  speaker: Caesar
+  topic: SPXCaesarSwap
+  type: choice
+  prompt: "The courier you ordered intercepted never made it past the ridge. The town still thinks the road stayed quiet."
+  text: "Good. Let the profligates believe a dead man keeps walking their highway. Myth is cheaper than a cohort, and twice as terrifying."
+- id: SPXCaesarBennyIntel
+  speaker: Caesar
+  topic: SPXCaesarBennyIntel
+  type: choice
+  conditions: [BennyInterrogated]
+  prompt: "Before Benny died, he told me what Mr. House wanted with it—an army of Securitrons hidden beneath this very hill."
+  text: "So the corpse in the tower had his own legion sleeping under my boots. Clever. Bringing me the chip is duty; bringing me the truth behind it is service. Lucius—remember this."
+- id: SPXCaesarFlagPrimm
+  speaker: Caesar
+  topic: SPXCaesarDeeds
+  prompt: "Word of my work should have reached you by now."
+  conditions: [IronTin]
+  note: "Prompt is NEW (same on all four deeds lines)."
+  text: "I heard a curious report out of Primm. No convict sheriff. No NCR levy. Only a mechanical box reciting sobriety and curfew in the dust. A crude instrument, perhaps—but order is order. I approve."
+- id: SPXCaesarFlagMcCarran
+  speaker: Caesar
+  topic: SPXCaesarDeeds
+  prompt: "Word of my work should have reached you by now."
+  conditions: [MonorailLegion]
+  text: "Piculus sent word from McCarran. The rail line burned, 1st Recon is staring at shadows, and the Republic still doesn't realize the rot is sitting inside its own control tower. Clean work."
+- id: SPXCaesarFlagContracts
+  speaker: Caesar
+  topic: SPXCaesarDeeds
+  prompt: "Word of my work should have reached you by now."
+  conditions: [CleanCount3]
+  text: "Ghost. Hayes. Gorobets. Men who thought distance and uniforms kept them safe. They are learning otherwise, and not a single profligate flag has been raised in retaliation."
+  note: "Names are fixed in the doc; consider building the list from completed targets."
+- id: SPXCaesarFlagBenny
+  speaker: Caesar
+  topic: SPXCaesarDeeds
+  prompt: "Word of my work should have reached you by now."
+  conditions: [BennyAtFort]
+  text: "And you even left the thief running straight into my lap. Look at him—bound like a dog in the same camp he tried to outsmart. When you are ready, decide how quietly you wish him to leave this world."
+- id: SPXCaesarNextOrders
+  speaker: Caesar
+  topic: SPXCaesarNextOrders
+  prompt: "What would you have me do next, Caesar?"
+  conditions: [CaesarVaultPending]
+  text: "For now, take the chip back. Beneath this hill lies a vault locked to every hand save the one holding that key. Go down inside, listen to whatever machine ghosts House left behind, and destroy what sleeps there. When that is finished, your road leads back west—to the NCR, to the Dam, and finally to Kimball himself. No one wears the iron ring to die a quiet clerk, Speculator. Go."
+  note: "Prompt is NEW. Hands off to Render Unto Caesar stage 5 (chip + vault objective) in SPXFnReactDialogue."
+
+# --- Cato Hostilius (Arizona Killer) ---
+- id: SPXCatoClean
+  speaker: CatoHostilius
+  topic: GREETING
+  conditions: [RingCarried, CleanCount3, NotMetCatoSPX]
+  text: "Keep low behind the ridge—wait... Well. Vox said he was sending help for Kimball, not a ghost off Fortification Hill. I've been watching the reports trickle across the river for weeks—Ghost, Hayes, Gorobets, Polatli... not a single alarm bell rung between the Long 15 and Forlorn Hope. Here I was rehearsing how to explain a trooper disguise to you."
+  choices: [SPXCatoSchedule, SPXCatoVesper, SPXCatoSabotage]
+- id: SPXCatoSchedule
+  speaker: CatoHostilius
+  topic: SPXCatoSchedule
+  type: choice
+  prompt: "Just give me the schedule, Hostilius. I already know how to walk through their camps."
+  text: "No arguments here. Kimball's vertibird touches down on the Dam's upper pad shortly after you clear the perimeter. I've still got a fresh set of NCR Trooper gear in the pack if you want their colors—though knowing you, you probably already have better."
+- id: SPXCatoVesper
+  speaker: CatoHostilius
+  topic: SPXCatoVesper
+  type: choice
+  conditions: [VesperDead]
+  prompt: "Station Delta is quiet too. Your black-coat hunter won't be sweeping the ridge anymore."
+  text: "By Mars... Vesper? She came through Delta two nights back scanning the rocks for dead-drops. I barely breathed till she moved on to Echo. If you put her down clean, you just saved both of our necks before the President's engines even warmed up."
+- id: SPXCatoSabotage
+  speaker: CatoHostilius
+  topic: SPXCatoSabotage
+  type: choice
+  prompt: "Anything quiet already in place on the Dam?"
+  text: "You've got options—a vertibird bomb, an AA turret override, or a clean long shot from the tower if you brought Silentium and the patience for it. Honestly? With a record like yours, just pick whichever one lets you walk back off the Dam while they're still yelling at the sky."
+- id: SPXCatoSloppy
+  speaker: CatoHostilius
+  topic: GREETING
+  conditions: [SloppyCount3, NotMetCatoSPX]
+  text: "You're late, Speculator—and half the Mojave is already whispering about loud gunfights behind their lines. Vox expects clean work on the Dam, not a tavern brawl. Take the NCR armor, keep your head down, and try not to start a riot before Kimball steps off the ramp."
+- id: SPXCatoDepart
+  speaker: CatoHostilius
+  topic: GOODBYE
+  conditions: [CleanCount3]
+  text: "Walk right through their gate, Speculator. You've done it all the way across the Mojave—no reason the Dam should be any different. Ave, imperator."
+- id: SPXCatoPostKill
+  speaker: CatoHostilius
+  topic: GREETING
+  conditions: [KimballDead]
+  text: "Heard the screaming all the way from Delta. Clean as glass. Lucius is going to want a word with you on the Hill."
+
+# --- Vulpes Inculta (Nipton) ---
+# Answers the [Terrifying Presence] insult in place of the vanilla "Legionaries?! We have a problem!"
+# (INFO 0013AC15, which starts combat) when the signet is worn. No result script: the conversation goes on.
+- id: SPXVulpesSignet
+  speaker: Vulpes
+  topic: VNiptonVLegionaryVulpesIncultaTopic012
+  conditions: [RingWorn, TerrifyingPresence]
+  text: "{his eyes drop to your hand, and his smile thins}That seal. Then you know exactly what I do to anyone else who speaks to me that way. Keep your voice down, Speculator. Whatever errand the Hill gave you, I won't be the one who spoils it."

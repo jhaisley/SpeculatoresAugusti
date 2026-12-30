@@ -1,0 +1,65 @@
+scn SPXFnOnHit
+; UDF for NVSE "OnHit" with the player as attacker (registered in SPXMainScript).
+; - Gray Man: hitting an NCR or Legion member while masked drops the mask for this cell.
+; - Shadow of Rome: first strike on an unaware "ally" while disguised lands an ambush critical.
+; - Venenum: unaware targets get paralysis + poison; Venomous Blade adds Neurotoxin Haze on humans.
+ref rTarget
+ref rAttacker
+ref rWeap
+ref rCombat
+short bDisguised
+short bInFaction
+short iWeapType
+float fDmg
+
+Begin Function {rTarget, rAttacker}
+	if rTarget == 0
+		return
+	endif
+	if rTarget.IsActor == 0
+		return
+	endif
+	set rWeap to player.GetEquippedObject 5
+	set bInFaction to 0
+	if rTarget.GetInFaction NCRFactionNV
+		set bInFaction to 1
+	elseif rTarget.GetInFaction VCaesarsLegionFaction
+		set bInFaction to 1
+	endif
+	set bDisguised to SPXDusterQuest.bMasked
+	if GetQuestRunning DisguiseFactionPulseQuest
+		if DisguiseFactionPulseQuest.bFactionArmorEquipped
+			set bDisguised to 1
+		endif
+	endif
+
+	; ---- Shadow of Rome ambush critical (before the faction turns hostile)
+	if bDisguised && rTarget.IsInCombat == 0 && rTarget.GetDead == 0
+		if player.HasPerk SPXPerkShadowOfRome
+			set rCombat to rTarget.GetCombatTarget
+			if rCombat != player && rWeap != 0
+				set fDmg to GetAttackDamage rWeap
+				set fDmg to fDmg * 2
+				rTarget.DamageAV Health fDmg
+			endif
+		endif
+	endif
+
+	; ---- Gray Man edge rule
+	if SPXDusterQuest.bMasked && bInFaction
+		call SPXFnMask 0
+		set SPXDusterQuest.bMaskSuspended to 1
+		set SPXDusterQuest.rSuspendCell to player.GetParentCell
+	endif
+
+	; ---- Venenum + Venomous Blade
+	if rWeap == SPXWeapVenenum && rTarget.IsInCombat == 0
+		rTarget.CIOS SPXSpellVenenum
+	endif
+	if player.HasPerk SPXPerkVenomousBlade && rTarget.GetIsCreature == 0 && rWeap != 0
+		set iWeapType to GetWeaponType rWeap
+		if rWeap == SPXWeapVenenum || iWeapType <= 2
+			rTarget.CIOS SPXSpellNeurotoxin
+		endif
+	endif
+End

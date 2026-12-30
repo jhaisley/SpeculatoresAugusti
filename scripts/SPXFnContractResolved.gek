@@ -1,0 +1,20 @@
+scn SPXFnContractResolved
+; UDF: returns 1 when every contract from iFrom to iTo (inclusive) is closed, clean or sloppy.
+short iFrom
+short iTo
+short iKey
+short iState
+short bAll
+
+Begin Function {iFrom, iTo}
+	set bAll to 1
+	set iKey to iFrom
+	while iKey <= iTo
+		let iState := SPXContractsData.aState[iKey]
+		if iState < 3
+			set bAll to 0
+		endif
+		set iKey to iKey + 1
+	loop
+	SetFunctionValue bAll
+End

@@ -1,0 +1,81 @@
+scn SPXTestKitMenuScript
+; Quest SPXTestMenu (start game enabled, every 0.1 s): the (Test Kit)'s background side. Using the kit
+; (SPXTestKitOpen) fills in the terminal's live readouts (SPXFnTestKitText), brings the hidden terminal
+; SPXTKTermREF under the player and opens it a frame later. The terminal pages (SPXTKMain and its
+; submenus, built by BuildTestKit) do the work in their menu-item result scripts; they keep their
+; settings here: the console toggles, Turbo, run and sneak speed, and Vesper's pending move.
+
+short iOpen      ; 1: terminal moved to the player, open it next frame
+short iPend      ; station (1 Bravo, 2 Delta, 3 Echo) to move Vesper to once her script has enabled her
+; player helpers: speed multipliers (SpeedMult deltas, so they stack with SPXMainScript's crouch
+; speed) and a held Turbo effect
+float fRunMult
+float fSneakMult
+float fSpeedApplied
+float fSpeedWant
+float fSpeedDelta
+short bTurbo
+float fTurboTimer
+; console toggles as last set from the kit (the game can't be asked); typing tgm, tcai or tdetect
+; yourself puts these out of step
+short bGodOn      ; 0 off at game start
+short bCombatAIOff
+short bDetectOff
+
+Begin GameMode
+	; Vesper: her own script enables her at Bravo; move her once it has
+	if iPend
+		if SPXVesperQuest.bStarted
+			set SPXVesperQuest.iStation to iPend - 1
+			if iPend == 1
+				SPXVesperREF.MoveTo SPXVesperBravoREF
+			elseif iPend == 2
+				SPXVesperREF.MoveTo SPXVesperDeltaREF
+			else
+				SPXVesperREF.MoveTo SPXVesperEchoREF
+			endif
+			SPXVesperREF.AddScriptPackage SPXVesperSandbox
+			set SPXVesperQuest.fLastMove to GameDaysPassed
+			set iPend to 0
+			MessageEx "Vesper is in place."
+		endif
+	endif
+
+	; speed multipliers: run applies standing, sneak while crouched (1x or unset: no change)
+	set fSpeedWant to 0
+	if player.IsSneaking
+		if fSneakMult > 1
+			set fSpeedWant to (fSneakMult - 1) * 100
+		endif
+	elseif fRunMult > 1
+		set fSpeedWant to (fRunMult - 1) * 100
+	endif
+	if fSpeedWant != fSpeedApplied
+		set fSpeedDelta to fSpeedWant - fSpeedApplied
+		player.ModAV SpeedMult fSpeedDelta
+		set fSpeedApplied to fSpeedWant
+		; the game only picks up a new SpeedMult when carry weight changes
+		player.ModAV CarryWeight 1
+		player.ModAV CarryWeight -1
+	endif
+
+	; Turbo: recast before it runs out
+	if bTurbo
+		set fTurboTimer to fTurboTimer - GetSecondsPassed
+		if fTurboTimer <= 0
+			player.CIOS SPXSpellTestTurbo
+			set fTurboTimer to 25
+		endif
+	endif
+
+	; the kit was used: readouts as of now, then the terminal (the game pauses while it is open)
+	if iOpen
+		set iOpen to 0
+		SPXTKTermREF.Activate player
+	elseif SPXTestKitOpen
+		set SPXTestKitOpen to 0
+		call SPXFnTestKitText
+		SPXTKTermREF.MoveTo player 0 0 -2000
+		set iOpen to 1
+	endif
+End

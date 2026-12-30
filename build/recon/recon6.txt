@@ -1,0 +1,419 @@
+==== SCPT DisguiseFactionPulseScript
+Scn	DisguiseFactionPulseScript
+
+; This script belongs to a spell effect that removes Faction Sniffers from the "magic" armor faction donned when players use faction disguises.
+; The spell is set off intermittently, through a pulse, that filters the appropriate references within its radius. This radius is set to 25 (spell units), currently, and it's
+; planned to reach at least 50 units. The pulse is placed on the player every two seconds, timed through a quest script that kicks off/on when players
+; equip a faction disguise.
+; - Jorge
+
+; Also, the script only addresses NCR relations. It'll eventually consider any faction that has faction disguises.
+
+Ref	Self
+
+Begin ScriptEffectStart
+
+	If GetIsReference Player == 1
+		Return
+	Else
+		Set Self to GetSelf
+		If DisguiseFactionPulseQuest.DebugGlow == 1
+			Self.PMS AlienCritGlowFXShader
+		Endif
+		;If Player.GetEquipped FactionGearNVNCR == 1 ;************commenting out this if, this was preventing anything other than NCR from working
+			If Self.GetInFaction VNCRSnifferFaction == 1
+				Self.RemoveFromFaction ArmorNCRFactionNV
+			Elseif Self.GetinFaction VCaesarsLegionSnifferFaction == 1
+				Self.RemoveFromFaction ArmorVCaesarsLegionFaction
+			Elseif Self.GetinFaction VBOSSnifferFaction == 1
+				Self.RemoveFromFaction ArmorBrotherhoodSteelFaction
+			Elseif Self.GetinFaction VKhanSnifferFaction == 1
+				Self.RemoveFromFaction ArmorGreatKhansFactionNV
+			Elseif Self.GetinFaction VPowderGangerSnifferFaction == 1
+				Self.RemoveFromFaction ArmorPowderGangerFactionNV
+			Endif
+		;Endif
+	Endif
+
+End
+
+Begin ScriptEffectUpdate
+
+	;Self.PMS AlienCritGlowFXShader
+
+End
+
+Begin ScriptEffectFinish
+
+	Set Self to Getself
+	If Self.GetInFaction VNCRSnifferFaction == 1
+		Self.AddToFaction ArmorNCRFactionNV 0
+	Elseif Self.GetinFaction VCaesarsLegionSnifferFaction == 1
+		Self.AddToFaction ArmorVCaesarsLegionFaction 0
+	Elseif Self.GetinFaction VBOSSnifferFaction == 1
+		Self.AddToFaction ArmorBrotherhoodSteelFaction 0
+	Elseif Self.GetinFaction VKhanSnifferFaction == 1
+		Self.AddToFaction ArmorGreatKhansFactionNV 0
+	Elseif Self.GetinFaction VPowderGangerSnifferFaction == 1
+		Self.AddToFaction ArmorPowderGangerFactionNV 0
+	Endif
+
+End
+==== SCPT DisguiseFactionQuestScript
+Scn	DisguiseFactionQuestScript
+
+; This code kicks in whenever players equip any faction disguises. We place an explosion with a custom enchantment on it (scripted spell effect) that filters through
+; all the references within its radius. When this pulse finds a Sniffer reference from the appropriate faction, it removes them from the disguise faction and thus potentially turns
+; them hostile to players with whom they have less than stellar relations
+
+float fTimer
+Short	DebugGlow
+
+;Variable to track reputation clearing while wearing Faction armor
+short bFactionArmorEquipped
+
+;Adding in Variables to store Reputation for the player
+float fNCRNegReputation
+float fNCRPosReputation
+
+float fLegionNegReputation
+float fLegionPosReputation
+
+float fBoSNegReputation
+float fBoSPosReputation
+
+float fKhanNegReputation
+float fKhanPosReputation
+
+float fPowderNegReputation
+float fPowderPosReputation
+
+float fWhiteGloveSocietyNegReputation;
+float fWhiteGloveSocietyPosReputation;
+
+Begin GameMode
+
+	;DisguiseFactionPulseCasterREF.MoveTo Player
+	;DisguiseFactionPulseCasterREF.Cast DisguiseFactionPulseActorEffect Player
+	Player.CIOS DisguiseFactionPulseActorEffect
+
+	if fTimer < 300
+		set fTimer to fTimer + GetSecondsPassed
+	else
+		;Display message
+		if (player.GetEquipped FactionGearNVNCR == 1)
+			ShowMessage FactionReminderNCR
+		elseif (player.GetEquipped FactionGearNVBrotherhood == 1)
+			ShowMessage FactionReminderBrotherhood
+		elseif (player.GetEquipped FactionGearNVCaesar == 1)
+			ShowMessage FactionReminderCaesarsLegion
+		elseif (player.GetEquipped FactionGearNVGreatKhans == 1)
+			ShowMessage FactionReminderGreatKhans
+		elseif (player.GetEquipped FactionGearNVPowder == 1)
+			ShowMessage FactionReminderPowderGanger
+		elseif (player.GetEquipped VMS18WhiteGloveMask == 1) && (Player.GetEquipped OutfitFormalWear == 1 || player.GetEquipped ArmorWhiteGloveSociety == 1)
+			ShowMessage FactionReminderWhiteGloveSociety
+		endif
+
+
+		;Reset Timer
+		set fTimer to 0.0
+	endif
+
+End
+==== SCPT NVCCLegionMongrelSnifferSCRIPT
+scn NVCCLegionMongrelSnifferSCRIPT
+
+ref MyHandler
+short DoOnce
+
+begin ondeath
+
+	set vCCEyeforaneye.iDeadCount to vCCEyeforaneye.iDeadCount + 1
+
+	if (vCCEyeforaneye.iDeadCount >= 12 && VNPCFollowers.bBooneHired)
+		set VDialogueCraigBoone.nOpenness to VDialogueCraigBoone.nOpenness + 2;
+		CraigBooneREF.SayTo player VDialogueCraigBooneCCComplete;
+		set VDialogueCraigBoone.bGreetCCComplete to 1;
+	endif
+
+	if vCCEyeforaneye.iDeadCount >= 12 && GetQuestRunning vCCEyeforaneye == 1
+		setObjectiveCompleted vCCEyeforaneye 90 1
+		setObjectiveDisplayed vCCEyeforaneye 100 1
+
+	else
+	
+	endif
+
+end
+
+; If the player is disguised as a member of Caesar Legion and he's detected by a special
+; sniffer mongrel, the mongrel and its handler sound the alarm.
+
+begin OnStartCombat Player
+	if (GetQR DisguiseFactionPulseQuest == 1) && (IsSpellTarget DisguiseFactionPulseActorEffect == 1)
+		sendAssaultAlarm Player VCaesarsLegionFaction
+		sendAssaultAlarm Player VCaesarsLegionSnifferFaction
+		set MyHandler to GetLinkedRef
+		if (GetDistance player < 512) && MyHandler != 0
+			MyHandler.Say ChallengePlayer
+		endif
+	endif
+end
+==== SCPT CrHDDogNCRBuddyScript
+scn CrHDDogNCRBuddyScript
+
+; If the player is disguised as a member of NCR and he's detected by a special
+; sniffer character, the character sounds the alarm.
+
+ref MyHandler
+short DoOnce
+
+begin OnStartCombat Player
+	if (GetQR DisguiseFactionPulseQuest == 1) && (IsSpellTarget DisguiseFactionPulseActorEffect == 1)
+		sendAssaultAlarm Player NCRFactionNV
+		sendAssaultAlarm Player VNCRSnifferFaction
+		set MyHandler to GetLinkedRef
+		if (GetDistance player < 512) && MyHandler != 0
+			MyHandler.Say NCRSnifferChallengePlayer			
+		endif
+	endif
+end
+
+begin GameMode
+
+	if GetQuestRunning VMQ03a
+		if (GetDistance VHDLegionAssassinBomberREF < 192) && (DoOnce == 0)
+			set DoOnce to 1
+			;sayto VHDLegionAssassinBomberREF Hello 1
+			set VMQ03a.iDogFoundSpy to 1
+			Look VHDLegionAssassinBomberREF 
+			playIdle LooseDogBarkSingleHighPriority
+		elseif (GetDistance VHDLegionSniperREF < 192) && (DoOnce == 0)
+			set DoOnce to 1
+			Look VHDLegionSniperREF 
+			playIdle LooseDogBarkSingleHighPriority
+		endif
+	endif
+end
+
+==== SCPT VFactionSquadCodeHolderScript
+Scn	VFactionSquadCodeHolderSCRIPT
+
+; Script attached to Actor Zones (code boxes), from where to call variables, and events, in the Faction Squad Master Script (quest) according to player position, distance to code box, story-stage, etc.
+; - Jorge
+
+; Squad Positional Variables:
+
+Ref	rSelf
+Ref	rMark01
+Ref	rMark02
+Ref	rMark03
+Ref	rMark04
+Ref	rMark05
+
+; Squad Actors Variables:
+
+Ref	rActor01
+Ref	rActor02
+Ref	rActor03
+Ref	rActor04
+Ref	rActor05
+
+Int		iSquad
+
+; Operational Variables:
+
+Short	bSetup
+Short	bSpawn				; To control the teleportation, and enabling/resurrection, of squad references (Actors).
+Short	bCancel				; To control the event of cancelling/removing squad's references (Actors) - unused.
+
+Int		iState					; Defines the states of the code box. That is, it governs what to run according to player position, squad chosen, order of operations, etc.
+Int		iCount				; To assist in segmenting tasks within the particular iState logic.
+
+Float	fDistance			; Retrieves distance from Player actor to code box.
+Float	fEventDay			; Retrieves time when squad spawns.
+Float	fTimer				; To space operations in time, to prevent excessive toll on a given frame.
+
+;>>>>>>>>>-----------------------------------------
+Begin OnLoad
+
+	Set rSelf to GetSelf;
+	If (rSelf.GetLinkedRef != 0)
+		Set rMark01 to rSelf.GetLinkedRef;
+		If (rMark01.GetLinkedRef !=0)
+			Set rMark02 to rMark01.GetLinkedRef;
+			If (rMark02.GetLinkedRef != 0)
+				Set rMark03 to rMark02.GetLinkedRef;
+				If (rMark03.GetLinkedRef != 0)
+					Set rMark04 to rMark03.GetLinkedRef;
+					If (rMark04.GetLinkedRef != 0)
+						Set rMark05 to rMark04.GetLinkedRef;
+					Endif
+				Endif
+			Endif
+		Endif
+	Endif
+
+End
+;<<<<<<<<<-----------------------------------------
+
+;>>>>>>>>>-----------------------------------------
+Begin OnTriggerEnter Player
+
+	If (VFactionSquad.bSquadCleanUp == 0)
+		If (VFactionSquad.iSquadSpawns == 0)
+			; No squads here - this can be used as a "chance none" for randomizing squads.
+		Elseif (VFactionSquad.iSquadSpawns >= 1)
+			VFactionSquadMarkerREF.MoveTo rMark01;
+			Set rActor01 to VFactionSquadBox.rActor01;
+			rActor01.MoveTo rMark01;
+			If (VFactionSquad.iSquadSpawns >= 2)
+				Set rActor02 to VFactionSquadBox.rActor02;
+				rActor02.MoveTo rMark02;
+				If (VFactionSquad.iSquadSpawns >= 3)
+					Set rActor03 to VFactionSquadBox.rActor03;
+					rActor03.MoveTo rMark03;
+					If (VFactionSquad.iSquadSpawns >= 4)
+						Set rActor04 to VFactionSquadBox.rActor04;
+						rActor04.MoveTo rMark04;
+						If (VFactionSquad.iSquadSpawns >= 5)
+							Set rActor05 to VFactionSquadBox.rActor05;
+							rActor05.MoveTo rMark05;
+						Endif
+					Endif
+				Endif
+			Endif
+		Endif
+		Set bSpawn to 1;
+		;ShowWarning "Actors Moved."
+		SetQuestDelay VFactionSquad 3;
+		Return;
+	Elseif (VFactionSquad.bSquadCleanUp == 1)
+		rActor01.Disable;
+		rActor02.Disable;
+		rActor03.Disable;
+		rActor04.Disable;
+		rActor05.Disable;
+		SetQuestDelay VFactionSquad 3;
+		Set VFactionSquad.rBoxTwo to 0;
+		Set VFactionSquad.iSquadTwo to 0;
+		Set VFactionSquad.iSquadEnd to 0;
+		Set VFactionSquad.bSquadCleanUp to 0;
+		If (VFactionSquad.iSquadNumber >= 1)
+			Set VFactionSquad.iSquadNumber to (VFactionSquad.iSquadNumber - 1);
+		Endif
+		Set iState to 0;
+	Endif
+
+End
+;<<<<<<<<<-----------------------------------------
+
+;>>>>>>>>>-----------------------------------------
+Begin GameMode
+
+	If (bSetup == 0)
+		Set rSelf to GetSelf;
+		If (rSelf.GetLinkedRef != 0)
+			Set rMark01 to rSelf.GetLinkedRef;
+			If (rMark01.GetLinkedRef !=0)
+				Set rMark02 to rMark01.GetLinkedRef;
+				If (rMark02.GetLinkedRef != 0)
+					Set rMark03 to rMark02.GetLinkedRef;
+					If (rMark03.GetLinkedRef != 0)
+						Set rMark04 to rMark03.GetLinkedRef;
+						If (rMark04.GetLinkedRef != 0)
+							Set rMark05 to rMark04.GetLinkedRef;
+						Endif
+					Endif
+				Endif
+			Endif
+		Endif
+		Set bSetup to 1;
+	Else
+		If (VFactionSquad.bNoSquad == 0)
+			If (VFactionSquad.bSquadHit == 1)
+				If (iState == 0)
+					Set fDistance to (GetDistance Player);
+					If (fDistance <= VFactionSquad.fRange)
+						If (VFactionSquad.iSquadNumber >= 1)
+							If (Player.IsInCombat == 0)
+								If (VFactionSquad.iSquadState == 0)
+									If (VFactionSquad.iSquadEnd == 0)
+										SetQuestDelay VFactionSquad 0.1;
+										Set VFactionSquad.iSquadEnd to 1;
+									Endif
+								Endif
+							Endif
+						Else
+							If (DisguiseFactionPulseQuest.bFactionArmorEquipped != 1)
+								If (VFactionSquad.iSquadState == 0)
+									SetQuestDelay VFactionSquad 0.1;
+									Set VFactionSquad.rBoxSpawn to rSelf;
+									Set VFactionSquad.iSquadState to 1;
+									Set VFactionSquad.iSquadNumber to (VFactionSquad.iSquadNumber + 1);
+									Set iState to 1;
+								Endif
+							Endif
+						Endif
+					Endif
+				Elseif (iState == 1)
+					If (bSpawn == 1)
+						Set fTimer to (fTimer + GetSecondsPassed);
+						If (iCount == 0)
+							rActor01.Enable;
+							Set iCount to 1;
+							Return;
+						Elseif (iCount == 1 && fTimer >= 0.1)
+							rActor02.Enable;
+							Set iCount to 2;
+							Return;
+						Elseif (iCount == 2 && fTimer >= 0.3)
+							rActor03.Enable;
+							Set iCount to 3;
+							Return;
+						Elseif (iCount == 3 && fTimer >= 0.6)
+							rActor04.Enable;
+							Set iCount to 4;
+							Return;
+						Elseif (iCount == 4 && fTimer >= 0.9)
+							rActor05.Enable;
+							Set VFactionSquad.iSquadSpawns to 0;
+							Set VFactionSquad.iSquadState to 0;
+							Set VFactionSquad.bSquadChosen to 0;
+							Set VFactionSquad.iCount to 0;
+							Set VFactionSquad.fSpawnTime to GameDaysPassed;
+							Set VFactionSquad.bSquadHit to 0;
+							Set fTimer to 0;
+							Set iCount to 0;
+							Set bSpawn to 0;
+							Set iState to 2;
+							Return;
+						Endif
+					Endif
+				Endif
+			Else
+				If (iState == 2)
+					If (Player.IsInCombat == 0)
+						Set fDistance to (GetDistance Player);
+						If (fDistance >= (VFactionSquad.fRange + 500))
+							If (rActor01.GetDead != 1 && rActor02.GetDead != 1 && rActor03.GetDead != 1)
+								If (VEFR02NCRBad2MostWanted.bThugsDoneTalking == 0)
+									Set VFactionSquad.fSpawnTime to 0;
+									rActor01.EVP;
+									rActor02.EVP;
+									rActor03.EVP;
+									rActor04.EVP;
+								Endif
+							Endif
+							Set iState to 3;
+						Endif
+					Endif						
+				Endif
+			Endif
+		Endif
+	Endif
+
+End
+;<<<<<<<<<-----------------------------------------
+

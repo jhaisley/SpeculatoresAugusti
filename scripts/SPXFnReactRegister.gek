@@ -1,0 +1,24 @@
+scn SPXFnReactRegister
+; UDF: registers SPXFnReactDialogue for every step 10 topic with a side effect (handlers aren't
+; saved, so SPXReactScript calls this on every load). GREETING is watched for the "met" flags.
+
+Begin Function {}
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 GREETING
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXDocChoiceMedicine
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXDocChoiceSpeech
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXDocChoiceGaze
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXDocChoiceDismiss
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXSunnyChoiceSurvival
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXSunnyChoiceSneak
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXSunnyChoiceLie
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXCaesarNextOrders
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXCatoSchedule
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXCurtisRing
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXCurtisSchedule
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXBennyFloorSpeech
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXBennyFloorTruth
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXBennyFloorRing
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXBennyEndExecute
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXBennyEndRun
+	SetOnDialogTopicEventHandler SPXFnReactDialogue 1 SPXBennyEndInterrogate
+End

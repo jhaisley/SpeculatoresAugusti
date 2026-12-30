@@ -1,0 +1,8 @@
+scn SPXSatchelScript
+; Effect script on Speculator's Field Satchel (an aid item, so it can be used from the Pip-Boy).
+; Using it gives the satchel back and opens its own recipe menu: poisons, healing powder, repair kits.
+
+Begin ScriptEffectStart
+	player.AddItem SPXFieldSatchel 1 1
+	ShowRecipeMenu SPXSatchelRecipes
+End

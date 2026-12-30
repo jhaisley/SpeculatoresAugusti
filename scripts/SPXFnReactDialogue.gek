@@ -1,0 +1,116 @@
+scn SPXFnReactDialogue
+; JIP dialogue handler (registered by SPXFnReactRegister): step 10 side effects. Runs when a watched
+; topic is spoken; the speaker is the calling reference. Skill-check topics carry a success and a
+; failure line, so checks are repeated here before acting.
+ref rTopic
+ref rBase
+
+Begin Function {rTopic}
+	if rTopic == GREETING
+		; "met" flags, counted only for our own greetings (same conditions as the lines)
+		let rBase := GetSelf.GetBaseObject
+		if rBase == NVCCAurelius
+			if player.GetEquipped SPXSignetRing || player.GetEquipped SPXArmorCuirass
+				set SPXMetAurelius to 1
+			endif
+		elseif rBase == FortLucius
+			if player.GetEquipped SPXSignetRing || player.GetEquipped SPXArmorCuirass
+				set SPXMetLucius to 1
+			endif
+		elseif rBase == FortCaesar
+			if SPXSpeculator && SPXCaesarIntroDone
+				set SPXMetCaesar to 1
+			endif
+		elseif rBase == VHDCatoHostilius
+			if SPXCleanCount >= 3 || SPXSloppyCount >= 3
+				set SPXMetCato to 1
+				if SPXCatoArmorGiven == 0
+					player.AddItem ArmorNVNCRTrooper 1
+					set SPXCatoArmorGiven to 1
+				endif
+			endif
+		elseif rBase == PrimmJohnsonNash
+			if SPXIronTin
+				set SPXMetNash to 1
+			endif
+		elseif rBase == PrimmRubyNash
+			if SPXIronTin
+				set SPXMetRuby to 1
+			endif
+		elseif rBase == PrimmDeputy
+			if SPXIronTin
+				set SPXMetBeagle to 1
+			endif
+		elseif rBase == GSSunnySmiles
+			if SPXSpeculator && SPXSunnyState == 0
+				CheyenneREF.PlaySound3D NPCDogGrowl
+			endif
+		endif
+		return
+	endif
+
+	; ---- Goodsprings: how Doc and Sunny take the Courier's "recovery"
+	if rTopic == SPXDocChoiceMedicine
+		if player.GetAV Medicine >= 35
+			set SPXDocState to 1
+		endif
+	elseif rTopic == SPXDocChoiceSpeech
+		if player.GetAV Speech >= 40
+			set SPXDocState to 2
+		endif
+	elseif rTopic == SPXDocChoiceGaze
+		set SPXDocState to 3
+	elseif rTopic == SPXDocChoiceDismiss
+		set SPXDocState to 4
+	elseif rTopic == SPXSunnyChoiceSurvival
+		set SPXSunnyState to 1
+	elseif rTopic == SPXSunnyChoiceSneak
+		set SPXSunnyState to 2
+	elseif rTopic == SPXSunnyChoiceLie
+		set SPXSunnyState to 3
+
+	; ---- Caesar hands the chip back and points at the vault, as Render Unto Caesar's own lines do
+	elseif rTopic == SPXCaesarNextOrders
+		if GetStageDone VMQ02 5 == 0
+			if player.GetItemCount VPlatinumChip == 0
+				player.AddItem VPlatinumChip 1
+			endif
+			set VDialogueCaesar.VaultQuest to 2
+			SetStage VMQ02 5
+		endif
+
+	; ---- Cato's spare trooper kit
+	elseif rTopic == SPXCatoSchedule
+		if SPXCatoArmorGiven == 0
+			player.AddItem ArmorNVNCRTrooper 1
+			set SPXCatoArmorGiven to 1
+		endif
+
+	; ---- Captain Curtis: the ring blows his cover to you; the schedule fast-tracks the eavesdrop
+	elseif rTopic == SPXCurtisRing
+		set SPXCurtisRevealed to 1
+	elseif rTopic == SPXCurtisSchedule
+		if player.GetAV Speech >= 45
+			SetObjectiveCompleted VMS08 35 1
+		endif
+
+	; ---- Benny: every floor answer ends in the vanilla invitation upstairs (VMQTops stage 20)
+	elseif rTopic == SPXBennyFloorSpeech || rTopic == SPXBennyFloorTruth || rTopic == SPXBennyFloorRing
+		if rTopic == SPXBennyFloorRing
+			set SPXBennyRattled to 1
+		endif
+		if GetStage VMQTops < 20
+			SetStage VMQTops 20
+		endif
+	elseif rTopic == SPXBennyEndExecute
+		; quiet execution in the suite; the vanilla death handling takes it from there
+		BennyREF.KillActor player 0
+	elseif rTopic == SPXBennyEndRun
+		; he bolts, as in vanilla's flee path (stage 40)
+		if GetStage VMQTops < 40
+			SetStage VMQTops 40
+		endif
+	elseif rTopic == SPXBennyEndInterrogate
+		set SPXBennyIntel to 1
+	endif
+End

@@ -1,0 +1,68 @@
+scn SPXPrimmJusticeScript
+; Quest SPXPrimmJustice (start game enabled, runs every 2 seconds): Sheriff Slim's "summary
+; justice" under the Law of the Iron Tin. While the player is in Primm (outdoors, near the town
+; center) an hourly roll (SPXPrimmSpawnChance %, default 25) may bring 2-3 lawless drifters in from
+; the west edge of town, with a cooldown (SPXPrimmSpawnCooldown hours, default 24). The drifters are
+; hostile only to robots (Slim), not to the player, the townsfolk or the NCR, so the player can watch
+; or join in. Anyone Slim kills is turned to ash and gets his verdict line.
+; Tune live: set SPXPrimmSpawnChance to 100 / set SPXPrimmSpawnCooldown to 0.
+float fNextRoll
+float fCooldownUntil
+short iCount
+short iN
+short bArmed
+ref rThug
+ref rKiller
+array_var aThugs
+
+Begin GameMode
+	if SPXIronTin == 0 || PrimmSlimREF.GetDead
+		return
+	endif
+	if bArmed == 0
+		let aThugs := ar_Construct "array"
+		set bArmed to 1
+	endif
+
+	; ash for anyone Slim has killed
+	set iN to ar_Size aThugs
+	while iN > 0
+		set iN to iN - 1
+		let rThug := aThugs[iN]
+		if rThug.GetDead
+			let rKiller := rThug.GetKiller
+			if rKiller == PrimmSlimREF
+				rThug.PlaceAtMe DefaultAshPile1 1
+				rThug.Disable
+				PrimmSlimREF.Say SPXSlimKill
+			endif
+			ar_Erase aThugs iN
+		endif
+	loop
+
+	; the hourly roll, only with the player outdoors in town and nothing else going on
+	if player.IsInInterior || player.GetDistance SPXPrimmCenterREF > 5000
+		return
+	endif
+	if GameDaysPassed < fNextRoll
+		return
+	endif
+	set fNextRoll to GameDaysPassed + (1.0 / 24)
+	if GameDaysPassed < fCooldownUntil || player.IsInCombat || PrimmSlimREF.IsInCombat
+		return
+	endif
+	if GetRandomPercent >= SPXPrimmSpawnChance
+		return
+	endif
+	set fCooldownUntil to GameDaysPassed + (SPXPrimmSpawnCooldown / 24)
+	set iCount to 2
+	if GetRandomPercent < 50
+		set iCount to 3
+	endif
+	while iCount > 0
+		let rThug := SPXPrimmSpawnREF.PlaceAtMe SPXPrimmThug 1
+		ar_Append aThugs rThug
+		rThug.StartCombat PrimmSlimREF
+		set iCount to iCount - 1
+	loop
+End

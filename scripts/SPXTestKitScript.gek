@@ -1,0 +1,9 @@
+scn SPXTestKitScript
+; Effect script on the (Test Kit) (an aid item, so it can be used from the Pip-Boy).
+; Testing only: nothing in play hands it out (player.additem SPXTestKit 1). Using it gives the kit back
+; and opens its terminal (SPXTestKitMenuScript).
+
+Begin ScriptEffectStart
+	player.AddItem SPXTestKit 1 1
+	set SPXTestKitOpen to 1   ; a global: geckcmp can't read a quest script built in the same pass
+End

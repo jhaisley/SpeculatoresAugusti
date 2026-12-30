@@ -1,0 +1,151 @@
+# Captain Curtis (Piculus) and Benny. Verbatim from design doc.
+
+# --- Captain Curtis, office ---
+- id: SPXCurtisRing
+  speaker: CaptainCurtis
+  topic: SPXCurtisRing
+  type: choice
+  conditions: [RingCarried, NotCurtisRevealed]
+  prompt: "Just passing through the terminal, Captain. Thought you might recognize the iron."
+  text: "Close the door, trooper—no, actually leave it cracked. Looks less suspicious. I didn't expect the Hill to send a Speculator straight into McCarran. And here I was thinking Vulpes had forgotten how to drop a line without a dozen dead bodies attached to it."
+  result: "set SPXMain.bCurtisRevealed to 1"
+  choices: [SPXCurtisSchedule, SPXCurtisGorobets, SPXCurtisDismiss]
+- id: SPXCurtisSchedule
+  speaker: CaptainCurtis
+  topic: SPXCurtisSchedule
+  type: choice
+  check: {skill: Speech, value: 45}
+  prompt: "The Bull's eyes are on the monorail, Piculus. What's the schedule?"
+  text: "Right on time. I've got the package ready for the night train—same route, same timing. Wait until the tower clears after midnight, let me send the broadcast, and stay out of Colonel Hsu's sightlines. The fewer boots near the platform, the cleaner the blast."
+  note: "Fast-tracks the Legion branch of I Put a Spell on You; set the vanilla stage that eavesdropping would set (confirm in xEdit)."
+- id: SPXCurtisGorobets
+  speaker: CaptainCurtis
+  topic: SPXCurtisGorobets
+  type: choice
+  conditions: [GorobetsContractActive]
+  prompt: "I have other business on the airfield tonight. 1st Recon's officer won't be rotating past sunrise."
+  text: "Gorobets? Good. Those bastards up in the tent have been sharpening their rifles and bragging about their sightlines for weeks. Drop him clean, and the monorail won't be the only thing that keeps Hsu awake. Just wait until I'm off the radio before you pull the trigger."
+- id: SPXCurtisDismiss
+  speaker: CaptainCurtis
+  topic: SPXCurtisDismiss
+  type: choice
+  prompt: "Just letting you know who's watching the camp. Carry on, Captain."
+  text: "I appreciate the courtesy. Keep that ring pocketed while you're on the concourse—some of the MPs here have sharp eyes and nothing better to do than stare at hands."
+
+# --- Captain Curtis, control tower at midnight ---
+- id: SPXCurtisTower
+  speaker: CaptainCurtis
+  topic: SPXCurtisTowerRing
+  type: choice
+  conditions: [RingCarried, CurtisAtRadio]
+  prompt: "Lower your voice, Piculus. I'm here to make sure the train doesn't reach the Strip."
+  text: "Damn it—you nearly got yourself shot. You're supposed to knock, or at least cough on the stairs. Wait... that's Praetorian iron. You're with the Speculatores. ... Then you're right on schedule. The charge is already placed in the vent. All that's left is to let the clock run down—unless you're here to pull me out after the fireworks."
+  choices: [SPXCurtisHold, SPXCurtisFrame]
+- id: SPXCurtisHold
+  speaker: CaptainCurtis
+  topic: SPXCurtisHold
+  type: choice
+  prompt: "No. You hold the post until recall."
+  text: "Spoken like someone who actually answers to Lucius. Fair enough. The NCR will tear this camp apart looking for a ghost after the blast. When you head back across the river, tell Vulpes that Piculus kept his mouth shut."
+- id: SPXCurtisFrame
+  speaker: CaptainCurtis
+  topic: SPXCurtisFrame
+  type: choice
+  prompt: "Leave the frame-up to me. I'll pin it on Silus or a patsy."
+  text: "If you can keep Hsu pointing at ghosts while I stay behind his desk, I won't argue. You Speculatores always did like cleaning up the mess before anyone knew there was a spill."
+
+# --- Captain Curtis, after sabotage ---
+- id: SPXCurtisPostLoud
+  speaker: CaptainCurtis
+  topic: GREETING
+  conditions: [MonorailLegion, CurtisUndetected, TroopersNearby]
+  text: "Tragic business with the rail line, soldier. We're doubling the patrols tonight—watch yourself out there."
+- id: SPXCurtisPostQuiet
+  speaker: CaptainCurtis
+  topic: GREETING
+  conditions: [MonorailLegion, CurtisUndetected, NotTroopersNearby]
+  text: "Clean work. Hsu is already sweating through his collar, and half of 1st Recon is staring at the wrong wall. Check the drainage pipe outside the perimeter if you need quiet brass before you leave."
+
+# --- Benny, casino floor ---
+- id: SPXBennyFloor
+  speaker: Benny
+  topic: GREETING
+  conditions: [SpeculatorStart, BennyFirstMeet]
+  text: "Whoa—hold up, hold up. What in the goddamn...? You ain't got the right bandage, baby, and you sure don't look like the poor sap I dropped in that hole. Wait a minute. Who the hell are you?"
+  choices: [SPXBennyFloorSpeech, SPXBennyFloorTruth, SPXBennyFloorRing]
+  note: "Each choice must hand off to the vanilla suite transition (same result script/stage as vanilla 'go upstairs')."
+- id: SPXBennyFloorSpeech
+  speaker: Benny
+  topic: SPXBennyFloorSpeech
+  type: choice
+  check: {skill: Speech, value: 40}
+  prompt: "I'm the one carrying your six-way delivery receipt, Benny. Let's talk upstairs where the floor isn't listening."
+  text: "Heh. Look at you, all business. Sure, baby—right up to the Presidential Suite. Got a lot of smooth talk saved up for a guy wearing somebody else's route."
+- id: SPXBennyFloorTruth
+  speaker: Benny
+  topic: SPXBennyFloorTruth
+  type: choice
+  prompt: "The man you shot in Goodsprings didn't survive the walk off Doc Mitchell's porch. I buried him under the brush. Now his job—and your Chip—belong to me."
+  text: "Ring-a-ding-ding... somebody's playing a deep game. All right, cool cat. You wanna talk real business instead of waving iron in front of my guests? Take the elevator up. I'm listening."
+- id: SPXBennyFloorRing
+  speaker: Benny
+  topic: SPXBennyFloorRing
+  type: choice
+  conditions: [RingCarried]
+  prompt: "You stole from the wrong man's road, Chairman. Upstairs. Now."
+  text: "Hey, hey—easy with the antiques, pal. No need to spook the high rollers. Let's take this upstairs and keep it civilized, yeah?"
+  result: "set SPXMain.bBennyRattled to 1"
+
+# --- Benny, Presidential Suite ---
+- id: SPXBennySuite
+  speaker: Benny
+  topic: GREETING
+  conditions: [SpeculatorStart, InBennySuite]
+  text: "Alright, no more floor show. You ain't the courier I planted, and you sure don't look like one of House's tin cans. So tell me, smooth—who's pulling your leash, and how much is that little piece of platinum worth to 'em?"
+  choices: [SPXBennySuiteGaze, SPXBennySuiteLeverage, SPXBennySuiteBluff]
+- id: SPXBennySuiteGaze
+  speaker: Benny
+  topic: SPXBennySuiteGaze
+  type: choice
+  check: {perk: SPXPerkInquisitorsGaze}
+  prompt: "You already know who watches the east bank of the Colorado. And you know how long a Chairman lasts when he steals from the Bull."
+  text: "Caesar? Damn it, that bald bastard's got eyes everywhere. Look, baby, I didn't know the Chip had Legion stink on it. House hired the route, I cut the wire—standard Vegas business. You tell your boss I'm a businessman, not a soldier."
+  choices: [SPXBennyEndExecute, SPXBennyEndRun, SPXBennyEndInterrogate]
+- id: SPXBennySuiteLeverage
+  speaker: Benny
+  topic: SPXBennySuiteLeverage
+  type: choice
+  check: {skill: Speech, value: 55}
+  prompt: "You're a dead man either way, Benny. House wants your head on a platter, and Caesar wants his key. Give me the Chip, and I decide how quiet tonight stays."
+  text: "Yeah, yeah, real charming. Look, I'm not handing you the whole deck just 'cause you talk pretty. I cut you in—we take the Lucky 38 together—wait... you ain't the cutting-in type, are you?"
+  choices: [SPXBennyEndExecute, SPXBennyEndRun]
+- id: SPXBennySuiteBluff
+  speaker: Benny
+  topic: SPXBennySuiteBluff
+  type: choice
+  prompt: "What makes you think you left enough of him for me to care? I just want what's in your coat."
+  text: "Cold. Real cold. Almost makes me miss the loudmouth from Goodsprings."
+  choices: [SPXBennyEndExecute, SPXBennyEndRun]
+- id: SPXBennyEndExecute
+  speaker: Benny
+  topic: SPXBennyEndExecute
+  type: choice
+  prompt: "No speeches. You're a loose thread."
+  text: "Wait—"
+  result: "; Quiet execution: vanilla 'kill Benny in suite' outcome; Chairmen stay unalerted if player leaves undetected. Confirm vanilla stage in xEdit."
+- id: SPXBennyEndRun
+  speaker: Benny
+  topic: SPXBennyEndRun
+  type: choice
+  prompt: "Run if you want, Benny. The river only goes one way."
+  text: "Heh. We'll see, baby."
+  result: "; Mirrors vanilla Benny-flees-to-Fort path. set SPXMain.bBennyFort when he appears captured."
+- id: SPXBennyEndInterrogate
+  speaker: Benny
+  topic: SPXBennyEndInterrogate
+  type: choice
+  check: {perk: SPXPerkInquisitorsGaze}
+  prompt: "Before I finish this—tell me what House wanted with the Chip."
+  text: "Okay, okay! The Chip's an upgrade. House has an army of Securitrons sleeping in a bunker under Fortification Hill—the Chip wakes 'em up and makes 'em meaner. That's the whole ballgame, baby, I swear."
+  note: "This line is NEW (the doc describes the content but gives no exact wording). Review/replace."
+  result: "set SPXMain.bBennyIntel to 1"

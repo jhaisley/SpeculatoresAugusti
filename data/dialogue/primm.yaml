@@ -1,0 +1,265 @@
+# Primm under "Law of the Iron Tin". Verbatim from design doc.
+
+# --- Primm Slim ---
+- id: SPXSlimBoot
+  speaker: PrimmSlim
+  topic: SPXSlimBoot
+  conditions: [IronTinJustSet]
+  text: "Beep-boop... reloading municipal statutes... purging 'Frontier Leniency Protocol.' Yee-haw! New sheriff software initialized, pardner. All citizens are hereby notified that Primm is now a clean, sober, and orderly township. Loitering, gambling on borrowed caps, and degenerate chemistry are strictly discontinued. Have a mighty fine day—or else."
+  note: "Fires once right after the reprogram (holotape, Science 40, or Sealed Orders option)."
+- id: SPXSlimGreetDay
+  speaker: PrimmSlim
+  topic: GREETING
+  conditions: [IronTin, Day]
+  text: "Howdy, traveler! Welcome to Primm—the quietest, cleanest stretch of dirt this side of the Colorado. Keep your hands visible, your iron holstered, and your veins free of Jet, and we'll get along just fine."
+- id: SPXSlimNight
+  speaker: PrimmSlim
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Night]
+  text: "Curfew is now in effect, folks. Honest citizens belong indoors with the shutters barred. Anything still movin' on the highway after dusk gets classified as a looter or a stray coyote—and my lasers don't bother askin' which."
+- id: SPXSlimDrifter
+  speaker: PrimmSlim
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin]
+  text: "Slow that gait down, stranger. You smell faintly of stale whiskey and poor life choices. Move along before I open a municipal correction file."
+- id: SPXSlimIdle
+  speaker: PrimmSlim
+  topic: IDLE
+  type: bark
+  bark_kind: Idle
+  conditions: [IronTin]
+  text: "No Powder Gangers. No NCR paperwork. No chems. Reckon old Vikki and Vance themselves wouldn't recognize how proper this town's gotten."
+- id: SPXSlimChemWarn
+  speaker: PrimmSlim
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, PlayerCarriesChems, NotRingCarried]
+  text: "Whoa there, pardner. My optical sensors detect unauthorized profligate tonics on your person. Drop the Jet, Psycho, or firewater in the nearest burn barrel, or Sheriff Slim is obligated to administer... curative deterrence."
+- id: SPXSlimChemOverride
+  speaker: PrimmSlim
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, PlayerCarriesChems, RingCarried]
+  text: "Bzzzt—override seal recognized. My apologies, Inspector. You are cleared for discretionary field carry. Carry on with your quiet business, and I'll keep the locals lookin' the other way."
+- id: SPXSlimTopicHow
+  speaker: PrimmSlim
+  topic: SPXSlimTopicHow
+  type: choice
+  conditions: [IronTin]
+  prompt: "How are things running in Primm now?"
+  text: "Smooth as a freshly oiled sprocket, pardner! Petty theft is down one hundred percent. Drunken brawls are down one hundred percent. Complaints about the new curfew are also down one hundred percent—mostly on account of I stopped acceptin' complaint forms."
+- id: SPXSlimTopicWhy
+  speaker: PrimmSlim
+  topic: SPXSlimTopicWhy
+  type: choice
+  conditions: [IronTin]
+  prompt: "Why didn't you let the NCR or Meyers take over?"
+  text: "Well now, that's plain arithmetic. The Republic wanted three weeks of forms and a tax levy just to fix a busted fence. And Mr. Meyers? Puttin' a convict in charge of a jailhouse is like hirin' a gecko to guard the egg carton. Primm requires order, pardner—and steel doesn't take bribes."
+- id: SPXSlimTopicSuspicious
+  speaker: PrimmSlim
+  topic: SPXSlimTopicSuspicious
+  type: choice
+  conditions: [IronTin]
+  prompt: "Notice anyone suspicious coming through town?"
+  text: "Not a soul, friend. Even them noisy NCR boys across the overpass pack up and steer around the fence line now. Reckon they don't much care for a sheriff who reads 'em their duties instead of salutin' their flags."
+# --- his vanilla spokesbot topics, answered by the sheriff (vanilla topics; our quest's priority wins
+# while the Iron Tin holds). The casino patter he no longer knows is hidden in SPXBuild (HideAfterIronTin).
+- id: SPXSlimIronWhatPlace
+  speaker: PrimmSlim
+  topic: PrimmSlimAboutCasinoMuseum
+  conditions: [IronTin]
+  text: "Primm township, under municipal law since the statutes were reloaded. The casino's closed for business; the jail is open for it."
+- id: SPXSlimIronWho
+  speaker: PrimmSlim
+  topic: PrimmSlimAboutHimself
+  conditions: [IronTin]
+  text: "Sheriff Slim, pardner. Formerly a spokesbot, currently the only law between here and the Mojave Outpost. Yee-haw, within reason."
+- id: SPXSlimIronPrimm
+  speaker: PrimmSlim
+  topic: PrimmSlimAboutPrimm
+  conditions: [IronTin]
+  text: "Quiet. Sober. Orderly. Folks keep their doors barred after dusk and their tonics out of my sight, and Primm stays that way."
+- id: SPXSlimIronSomethingElse
+  speaker: PrimmSlim
+  topic: PrimmSlimSomethingElse
+  conditions: [IronTin]
+  text: "State your business, citizen."
+- id: SPXSlimGreetNight
+  speaker: PrimmSlim
+  topic: GREETING
+  conditions: [IronTin, Night]
+  text: "Evenin', citizen. Curfew's in effect; state your business and get indoors."
+  note: "Night greeting, so the casino greeting (YUP edits that record, so it isn't overridden) never shows after the reboot."
+- id: SPXSlimCombatStart
+  speaker: PrimmSlim
+  topic: ATTACK
+  type: bark
+  bark_kind: Attack
+  conditions: [IronTin]
+  text: "Lawless element detected! Yee-haw—commencin' public execution!"
+- id: SPXSlimHit
+  speaker: PrimmSlim
+  topic: HIT
+  type: bark
+  bark_kind: Hit
+  conditions: [IronTin]
+  text: "Ow! That counts as assaultin' an officer of proper municipal order!"
+- id: SPXSlimKill
+  speaker: PrimmSlim
+  topic: SPXSlimKill
+  type: bark
+  bark_kind: Scripted
+  conditions: [IronTin]
+  text: "Violation resolved. Please sweep the ashes off the boardwalk to keep Primm lookin' tidy."
+  note: "Played by the ash-pile OnDeath handler via SayTo/Say."
+
+# --- Johnson Nash ---
+- id: SPXNashGreet
+  speaker: JohnsonNash
+  topic: GREETING
+  conditions: [IronTin, NotMetNashIronTin]
+  text: "Well, ain't this a sight. Town's so quiet you can hear a radscorpion cough across the overpass. Whatever you plugged into old Slim's dome, it worked—though I ain't entirely sure I like how well it worked. Tried to carry a bottle of scotch home from the Vikki and Vance last night, and that tin can rolled right up and called it 'profligate tonic.' Nearly gave Ruby a heart attack."
+  choices: [SPXNashBetter, SPXNashTroopers, SPXNashHayes, SPXNashRoute]
+- id: SPXNashBetter
+  speaker: JohnsonNash
+  topic: SPXNashBetter
+  type: choice
+  conditions: [IronTin]
+  prompt: "Better than Powder Gangers or NCR taxes, isn't it?"
+  text: "Yeah... I reckon. I'm not fond of the Republic waving clipboards in my face every time a wagon rolls through, and putting a convict like Meyers in charge was just asking for a different kind of robbing. Still, there's a difference between keeping the peace and running a town like a boot camp. Slim don't blink, and he don't take excuses."
+- id: SPXNashTroopers
+  speaker: JohnsonNash
+  topic: SPXNashTroopers
+  type: choice
+  conditions: [IronTin]
+  prompt: "Any trouble from the troopers across the overpass?"
+  text: "None. Zero. Funny thing, actually—ever since Slim started reading curfew orders down the road at sundown, the NCR boys mostly stay on their side of the fence. Almost like they don't know what to make of a Protectron talking like he's got a stick up his chassis."
+- id: SPXNashHayes
+  speaker: JohnsonNash
+  topic: SPXNashHayes
+  type: choice
+  conditions: [IronTin, HayesClean]
+  prompt: "Notice Lieutenant Hayes stopped coming into town?"
+  text: "Heard rumors he just vanished off the road at dusk. No gunfight, no blood on the asphalt—just gone. Folks are spooked, telling themselves it was raiders or the wind. Me? I've lived in the Mojave long enough to stop asking questions when a town gets this quiet all at once."
+- id: SPXNashRoute
+  speaker: JohnsonNash
+  topic: SPXNashRoute
+  type: choice
+  conditions: [IronTin]
+  prompt: "Your Mojave Express route stays clear now. That should be good for business."
+  text: "Oh, it's good for business, all right. Caravans pass through without getting shaken down for Jet or caps. Just... take care of yourself out there, friend. You're the second runner I've watched head out from this porch toward the Strip, and something tells me you handle trouble a whole lot differently than the last one."
+- id: SPXNashDay
+  speaker: JohnsonNash
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Day]
+  text: "Keep your nose clean and your pockets empty of Jet. Sheriff Slim's got sharper eyes than he used to."
+- id: SPXNashNight
+  speaker: JohnsonNash
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Night]
+  text: "If you're staying in Primm, stay inside till dawn. I'm not scraping another drifter off the boardwalk."
+- id: SPXNashExit
+  speaker: JohnsonNash
+  topic: GOODBYE
+  conditions: [IronTin]
+  text: "Safe travels, courier. Whatever you did to that robot... keep it on a short leash."
+
+# --- Ruby Nash ---
+- id: SPXRubyInitial
+  speaker: RubyNash
+  topic: GREETING
+  conditions: [IronTin, NotMetRubyIronTin]
+  text: "I swear, that tin can's lost his mind. He rolled right up to my door last night and lectured me about 'fermented kitchen spirits'—just because I keep a splash of whiskey for the stew pot. Johnson nearly choked on his biscuit."
+- id: SPXRubyDay
+  speaker: RubyNash
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Day]
+  text: "Well, at least nobody's tracking mud or Jet wrappers across my floor anymore. Still gives me the willies hearing a tour-guide robot threaten to shoot folks after sundown."
+- id: SPXRubyNight
+  speaker: RubyNash
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Night]
+  text: "Curtains drawn, bolts thrown. I don't care how polite Sheriff Slim sounds when he says 'curfew'—I ain't stepping off this porch until the sun clears the ridge."
+- id: SPXRubyNod
+  speaker: RubyNash
+  topic: GREETING
+  conditions: [IronTin, MetRubyIronTin]
+  text: "You're welcome to a bowl of casserole whenever you're passing through, dear. Just leave the fancy tonics outside, or I'll be sweeping ash off the welcome mat."
+
+# --- Deputy Beagle ---
+- id: SPXBeagleInitial
+  speaker: DeputyBeagle
+  topic: GREETING
+  conditions: [IronTin, NotMetBeagleIronTin]
+  text: "Replaced by a rusted tour-guide robot? I'm a sworn officer of the law! Wait—I mean, not that I'm complaining, mind you. You tell that tin can I'm cooperating... fully! Just please don't let him point that laser at my hat again."
+- id: SPXBeagleDay
+  speaker: DeputyBeagle
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Day]
+  text: "He confiscated my medicinal whiskey. Medicinal! Said something about 'weakening the civic spine.' I got shot at by convicts and tied up in a kitchen—I earned a little sip."
+- id: SPXBeagleNight
+  speaker: DeputyBeagle
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin, Night]
+  text: "Curfew? Oh, don't worry about me. I'm locked in behind the counter till noon if I can help it. You can have the badge, Slim—just don't scan my pockets."
+- id: SPXBeagleExit
+  speaker: DeputyBeagle
+  topic: GOODBYE
+  conditions: [IronTin]
+  text: "Guess it saves me from getting kidnapped a second time. Still... I looked real good with that star on my vest. Tell the town I retired."
+
+# --- Passing caravan trader (new NPC: SPXPrimmTrader) ---
+- id: SPXTraderRoad
+  speaker: SPXPrimmTrader
+  topic: GREETING
+  conditions: [IronTin]
+  text: "Easiest stretch on the whole Long 15 anymore. Didn't get eyed once by a Powder Ganger or a toll-happy trooper. Still, hearing a tin-can sheriff read curfew orders in that folksy drawl puts a chill right down my spine."
+- id: SPXTraderChems
+  speaker: SPXPrimmTrader
+  topic: IDLE
+  type: bark
+  bark_kind: Idle
+  conditions: [IronTin]
+  text: "Good for the brahmin, lousy for morale. One of my guards tried to sneak a half-bottle of whiskey behind the saddlebags, and that robot rolled up calling it 'civic impurity' before warming up his lasers."
+- id: SPXTraderCurfew
+  speaker: SPXPrimmTrader
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin]
+  text: "No Jet, no drinking, and shutters barred by sundown. Safe enough to drop your pack for an hour—I just don't plan on sticking around past dusk to find out what happens if you sneeze on the boardwalk."
+- id: SPXTraderLegion
+  speaker: SPXPrimmTrader
+  topic: IDLE
+  type: bark
+  bark_kind: Idle
+  conditions: [IronTin]
+  text: "Reminds me of what the old caravan hands say about the roads across the Colorado. Quiet, spotless, and nobody laughing too loud."
+
+# --- Vikki and Vance / Mojave Express merchant bark ---
+- id: SPXPrimmMerchantBark
+  speaker: [PrimmMerchant]   # verify vanilla NPC (e.g. the Vikki and Vance vendor) in xEdit
+  topic: HELLO
+  type: bark
+  bark_kind: Hello
+  conditions: [IronTin]
+  text: "Caravans say the road feels safer than it has in years. Shame none of 'em stay past dark to spend a cap."
+  note: "NEW line written to your brief (no exact wording in the doc). Review/replace."

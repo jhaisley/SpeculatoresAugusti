@@ -1,0 +1,48 @@
+scn SPXFnMask
+; UDF: Gray Man masking for the Speculator's Duster.
+; iOn = 1: store NCR/Legion fame+infamy and zero them (unknown drifter). 0: add the stored values back.
+; Mirrors vanilla faction-disguise reputation handling (CaesarsLegionFactionOutfitWarningScript),
+; but only acts when no vanilla disguise is active, so the two never double-store.
+; Stored values live in SPXDusterQuest variables, so they survive save/load; restore is idempotent.
+short iOn
+float fVal
+
+Begin Function {iOn}
+	if iOn
+		if SPXDusterQuest.bMasked || SPXDusterQuest.bMaskSuspended
+			return
+		endif
+		if GetQuestRunning DisguiseFactionPulseQuest
+			if DisguiseFactionPulseQuest.bFactionArmorEquipped
+				return   ; vanilla disguise already zeroed reputations
+			endif
+		endif
+		set SPXDusterQuest.fNCRNeg to GetReputation RepNVNCR 0
+		set SPXDusterQuest.fNCRPos to GetReputation RepNVNCR 1
+		set SPXDusterQuest.fLegNeg to GetReputation RepNVCaesarsLegion 0
+		set SPXDusterQuest.fLegPos to GetReputation RepNVCaesarsLegion 1
+		SetReputation RepNVNCR 0 0.0
+		SetReputation RepNVNCR 1 0.0
+		SetReputation RepNVCaesarsLegion 0 0.0
+		SetReputation RepNVCaesarsLegion 1 0.0
+		set SPXDusterQuest.bMasked to 1
+	else
+		if SPXDusterQuest.bMasked == 0
+			return
+		endif
+		; add stored values to anything earned while masked (vanilla does the same)
+		set fVal to GetReputation RepNVNCR 0
+		set fVal to fVal + SPXDusterQuest.fNCRNeg
+		SetReputation RepNVNCR 0 fVal
+		set fVal to GetReputation RepNVNCR 1
+		set fVal to fVal + SPXDusterQuest.fNCRPos
+		SetReputation RepNVNCR 1 fVal
+		set fVal to GetReputation RepNVCaesarsLegion 0
+		set fVal to fVal + SPXDusterQuest.fLegNeg
+		SetReputation RepNVCaesarsLegion 0 fVal
+		set fVal to GetReputation RepNVCaesarsLegion 1
+		set fVal to fVal + SPXDusterQuest.fLegPos
+		SetReputation RepNVCaesarsLegion 1 fVal
+		set SPXDusterQuest.bMasked to 0
+	endif
+End

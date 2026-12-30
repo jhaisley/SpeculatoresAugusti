@@ -1,0 +1,1417 @@
+==== ENCH NVDLC04ArmorDusterCourierOE
+NVDLC04ArmorDusterCourierOE "Blackjack" [ENCH:0800D103] = 0800D103
+  Record Header = 
+    Signature = ENCH
+    Data Size = 144
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = NVDLC04ArmorDusterCourierOE "Blackjack" [ENCH:0800D103]
+    Version Control Info 1 = 1E 06 16 00
+    Form Version = 15
+    Version Control Info 2 = 02 00
+  EDID - Editor ID = NVDLC04ArmorDusterCourierOE
+  FULL - Name = Blackjack
+  ENIT - Effect Data = 
+    Type = Apparel
+    Unused = 00 00 00 00
+    Unused = 00 00 00 00
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = FC FC FC
+  Effects = 
+    Effect = 
+      EFID - Base Effect = IncreasePoisonResistance "Increased Poison Resistance" [MGEF:00031D79]
+      EFIT - EFIT = 
+        Magnitude = 30
+        Area = 0
+        Duration = 0
+        Type = Self
+        Actor Value = Poison Resistance
+    Effect = 
+      EFID - Base Effect = IncreaseLuck "Increased Luck" [MGEF:00015162]
+      EFIT - EFIT = 
+        Magnitude = 1
+        Area = 0
+        Duration = 0
+        Type = Self
+        Actor Value = Luck
+==== RCPE Recipe308
+Recipe308 ".308 Round" [RCPE:00140AE3] = 00140AE3
+  Record Header = 
+    Signature = RCPE
+    Data Size = 155
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = Recipe308 ".308 Round" [RCPE:00140AE3]
+    Version Control Info 1 = 11 58 16 00
+    Form Version = 15
+    Version Control Info 2 = 03 00
+  EDID - Editor ID = Recipe308
+  FULL - Name = .308 Round
+  DATA - Data = 
+    Skill = Repair
+    Level = 25
+    Category = ReloadingBenchRecipes "Reloading Bench" [RCCT:00153621]
+    Sub-Category = AmmoSubRecipes "Ammo" [RCCT:0013E44E]
+  Ingredients = 
+    Ingredient = 
+      RCIL - Item = Case308 "Case, .308" [MISC:00140AA5]
+      RCQY - Quantity = 1
+    Ingredient = 
+      RCIL - Item = PrimerLargeRifle "Primer, Large Rifle" [MISC:00140AAB]
+      RCQY - Quantity = 1
+    Ingredient = 
+      RCIL - Item = PowderRifle "Powder, Rifle" [MISC:00140AB3]
+      RCQY - Quantity = 5
+    Ingredient = 
+      RCIL - Item = Lead "Lead" [MISC:00140C2F]
+      RCQY - Quantity = 17
+  Outputs = 
+    Output = 
+      RCOD - Item = Ammo308 ".308 Round" [AMMO:0006B53C]
+      RCQY - Quantity = 1
+==== RCPE RecipeBreakdown308
+RecipeBreakdown308 "Breakdown .308" [RCPE:00140ABC] = 00140ABC
+  Record Header = 
+    Signature = RCPE
+    Data Size = 168
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = RecipeBreakdown308 "Breakdown .308" [RCPE:00140ABC]
+    Version Control Info 1 = 0E 5B 16 00
+    Form Version = 15
+    Version Control Info 2 = 04 00
+  EDID - Editor ID = RecipeBreakdown308
+  FULL - Name = Breakdown .308
+  DATA - Data = 
+    Skill = Repair
+    Level = 25
+    Category = ReloadingBenchRecipes "Reloading Bench" [RCCT:00153621]
+    Sub-Category = BreakdownSubRecipes "Breakdown" [RCCT:00140AB5]
+  Ingredients = 
+    Ingredient = 
+      RCIL - Item = Ammo308 ".308 Round" [AMMO:0006B53C]
+      RCQY - Quantity = 1
+  Outputs = 
+    Output = 
+      RCOD - Item = Case308 "Case, .308" [MISC:00140AA5]
+      RCQY - Quantity = 1
+    Output = 
+      RCOD - Item = PowderRifle "Powder, Rifle" [MISC:00140AB3]
+      RCQY - Quantity = 4
+    Output = 
+      RCOD - Item = PrimerLargeRifle "Primer, Large Rifle" [MISC:00140AAB]
+      RCQY - Quantity = 1
+    Output = 
+      RCOD - Item = Lead "Lead" [MISC:00140C2F]
+      RCQY - Quantity = 15
+==== RCPE Recipe308HandLoad
+Recipe308HandLoad ".308, JSP Hand Load" [RCPE:00140AAE] = 00140AAE
+  Record Header = 
+    Signature = RCPE
+    Data Size = 206
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = Recipe308HandLoad ".308, JSP Hand Load" [RCPE:00140AAE]
+    Version Control Info 1 = 08 5A 16 00
+    Form Version = 15
+    Version Control Info 2 = 05 00
+  EDID - Editor ID = Recipe308HandLoad
+  FULL - Name = .308, JSP Hand Load
+  Conditions = 
+    CTDA - Condition = 
+      Type = 10000000
+      Unused = 00 00 00
+      Comparison Value = 1.000000
+      Function = HasPerk
+      Unused = 00 00
+      Parameter #1 = HandLoader "Hand Loader" [PERK:0016581B]
+      Parameter #2 = 0
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Skill = Repair
+    Level = 50
+    Category = ReloadingBenchRecipes "Reloading Bench" [RCCT:00153621]
+    Sub-Category = AmmoSubRecipes "Ammo" [RCCT:0013E44E]
+  Ingredients = 
+    Ingredient = 
+      RCIL - Item = Case308 "Case, .308" [MISC:00140AA5]
+      RCQY - Quantity = 1
+    Ingredient = 
+      RCIL - Item = PrimerLargeRifle "Primer, Large Rifle" [MISC:00140AAB]
+      RCQY - Quantity = 1
+    Ingredient = 
+      RCIL - Item = PowderRifle "Powder, Rifle" [MISC:00140AB3]
+      RCQY - Quantity = 6
+    Ingredient = 
+      RCIL - Item = Lead "Lead" [MISC:00140C2F]
+      RCQY - Quantity = 19
+  Outputs = 
+    Output = 
+      RCOD - Item = Ammo308JSPHandLoad ".308, JSP Hand Load" [AMMO:00140AA0]
+      RCQY - Quantity = 1
+==== IMOD ModNVHuntingRifleExtMag
+ModNVHuntingRifleExtMag "Hunting Rifle Extended Mag" [IMOD:0010C862] = 0010C862
+  Record Header = 
+    Signature = IMOD
+    Data Size = 331
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = ModNVHuntingRifleExtMag "Hunting Rifle Extended Mag" [IMOD:0010C862]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 04 00
+  EDID - Editor ID = ModNVHuntingRifleExtMag
+  OBND - Object Bounds = 
+    X1 = -13
+    Y1 = -8
+    Z1 = 0
+    X2 = 13
+    Y2 = 9
+    Z2 = 9
+  FULL - Name = Hunting Rifle Extended Mag
+  Model = 
+    MODL - Model FileName = weapons\Modkits\RunnerBoxMed.NIF
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\items\items_huntrifle_ext_mag.dds
+    MICO - Small Icon FileName = interface\icons\pipboyimages_small\items_small\glow_items_huntrifle_ext_mag.dds
+  DESC - Description = Increases ammunition capacity (+5).
+  DATA - Data = 
+    Value = 1600
+    Weight = 0.000000
+==== IMOD ModNVHuntingRifleCustomAction
+ModNVHuntingRifleCustomAction "Hunting Rifle Custom Action" [IMOD:0010C861] = 0010C861
+  Record Header = 
+    Signature = IMOD
+    Data Size = 350
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = ModNVHuntingRifleCustomAction "Hunting Rifle Custom Action" [IMOD:0010C861]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 05 00
+  EDID - Editor ID = ModNVHuntingRifleCustomAction
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = Hunting Rifle Custom Action
+  Model = 
+    MODL - Model FileName = weapons\Modkits\RunnerBoxLrg.NIF
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\items\items_mod_hunting_rifle_cust_action.dds
+    MICO - Small Icon FileName = interface\icons\pipboyimages_small\items_small\glow_items_mod_hunting_rifle_cust_action.dds
+  DESC - Description = Increases rate of fire.
+  DATA - Data = 
+    Value = 1200
+    Weight = 0.000000
+==== IMOD ModNVHuntingRifleScope
+ModNVHuntingRifleScope "Hunting Rifle Scope" [IMOD:0010C860] = 0010C860
+  Record Header = 
+    Signature = IMOD
+    Data Size = 322
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = ModNVHuntingRifleScope "Hunting Rifle Scope" [IMOD:0010C860]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 04 00
+  EDID - Editor ID = ModNVHuntingRifleScope
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = Hunting Rifle Scope
+  Model = 
+    MODL - Model FileName = weapons\Modkits\RunnerBoxMed.NIF
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\items\items_mod_hunting_rifle_scope.dds
+    MICO - Small Icon FileName = interface\icons\pipboyimages_small\items_small\glow_items_mod_hunting_rifle_scope.dds
+  DESC - Description = Adds long-range scope.
+  DATA - Data = 
+    Value = 1300
+    Weight = 0.000000
+==== WEAP WeapHuntingRifle
+WeapHuntingRifle "Hunting Rifle" [WEAP:00004333] = 00004333
+  Record Header = 
+    Signature = WEAP
+    Data Size = 1450
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = WeapHuntingRifle "Hunting Rifle" [WEAP:00004333]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 0A 00
+  EDID - Editor ID = WeapHuntingRifle
+  OBND - Object Bounds = 
+    X1 = -22
+    Y1 = -6
+    Z1 = -2
+    X2 = 61
+    Y2 = 8
+    Z2 = 2
+  FULL - Name = Hunting Rifle
+  Model = 
+    MODL - Model FileName = weapons\2handrifle\huntingrifle.nif
+    MODT - Textures = 
+      Texture #0 = 
+        File Hash (PC) = 6790485464434142437
+        File Hash (Console) = 6790485485908946021
+        Folder Hash = 3747853211069541477
+      Texture #1 = 
+        File Hash (PC) = -6312114258372010002
+        File Hash (Console) = -6312114236897206418
+        Folder Hash = 3747853211069541477
+      Texture #2 = 
+        File Hash (PC) = -6312114258372009997
+        File Hash (Console) = -6312114236897206413
+        Folder Hash = 3747853211069541477
+      Texture #3 = 
+        File Hash (PC) = -8112630206020130320
+        File Hash (Console) = -8112630184545326736
+        Folder Hash = 3747853211069541477
+      Texture #4 = 
+        File Hash (PC) = -4809322037773148178
+        File Hash (Console) = -4809322016298344594
+        Folder Hash = 3747853211069541477
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Weapons\weapons_hunting_rifle.dds
+    MICO - Small Icon FileName = Interface\Icons\PipboyImages_small\Weapons_small\glow_weapons_hunting_rifle.dds
+  Object Effect = 
+    EITM - Effect = DummyNVKnife "Dummy Knife Effect" [ENCH:00162C8F]
+  NAM0 - Ammo = AmmoList308 [FLST:001537E9]
+  REPL - Repair List = RepairHuntingRifle [FLST:0002262C]
+  ETYP - Equipment Type = Small Guns
+  YNAM - Sound - Pick Up = ITMRifleUp [SOUN:00087D63]
+  ZNAM - Sound - Drop = ITMRifleDown [SOUN:00087D62]
+  Shell Casing Model = 
+    MOD2 - Model Filename = Weapons\2HandAutomatic\AssaultRifleShellCasing.NIF
+    MO2T - Textures = 
+      Texture #0 = 
+        File Hash (PC) = -704384234167275801
+        File Hash (Console) = -704384212692472217
+        Folder Hash = -8097004676708341405
+      Texture #1 = 
+        File Hash (PC) = 3206951879964942318
+        File Hash (Console) = 3206951901439745902
+        Folder Hash = -8097004676708341405
+      Texture #2 = 
+        File Hash (PC) = 3206951879964942323
+        File Hash (Console) = 3206951901439745907
+        Folder Hash = -8097004676708341405
+  Scope Model = 
+    MOD3 - Model Filename = interface\HUD\germanscope.NIF
+  MWD1 - Model - Mod 1 = weapons\2handrifle\huntingrifleExtMag.nif
+  MWD2 - Model - Mod 2 = weapons\2handrifle\huntingrifleScope.nif
+  MWD3 - Model - Mod 1 and 2 = weapons\2handrifle\huntingrifleScopeExtMag.NIF
+  MWD4 - Model - Mod 3 = weapons\2handrifle\huntingrifleCustomAction.nif
+  MWD5 - Model - Mod 1 and 3 = weapons\2handrifle\huntingrifleExtMagCustAction.nif
+  MWD6 - Model - Mod 2 and 3 = weapons\2handrifle\huntingrifleScopeCustAction.nif
+  MWD7 - Model - Mod 1, 2 and 3 = weapons\2handrifle\huntingrifleAllMods.NIF
+  INAM - Impact DataSet = BallisticImpactDataSet [IPDS:00019083]
+  WNAM - 1st Person Model = 1stPersonHuntingRifle [STAT:0002604E]
+  WNM1 - 1st Person Model - Mod 1 = 1stPersonHuntingRifleExtMag [STAT:00121FE4]
+  WNM2 - 1st Person Model - Mod 2 = 1stPersonHuntingRifleScope [STAT:0012114A]
+  WNM3 - 1st Person Model - Mod 1 and 2 = 1stPersonHuntingRifleScopeExtMag [STAT:00121FE9]
+  WNM4 - 1st Person Model - Mod 3 = 1stPersonHuntingRifleCustomAction [STAT:00121FE5]
+  WNM5 - 1st Person Model - Mod 1 and 3 = 1stPersonHuntingRifleExtMagCustAction [STAT:00121FEA]
+  WNM6 - 1st Person Model - Mod 2 and 3 = 1stPersonHuntingRifleScopeCustAction [STAT:00121FE8]
+  WNM7 - 1st Person Model - Mod 1, 2 and 3 = 1stPersonHuntingRifleAllMods [STAT:00121FEB]
+  WMI1 - Weapon Mod 1 = ModNVHuntingRifleExtMag "Hunting Rifle Extended Mag" [IMOD:0010C862]
+  WMI2 - Weapon Mod 2 = ModNVHuntingRifleScope "Hunting Rifle Scope" [IMOD:0010C860]
+  WMI3 - Weapon Mod 3 = ModNVHuntingRifleCustomAction "Hunting Rifle Custom Action" [IMOD:0010C861]
+  Sound - Gun = 
+    SNAM - Shoot 3D = WPNRifleHuntingFire3D [SOUN:0002AFA5]
+    SNAM - Shoot Dist = WPNRifleHuntingFire3DDIST [SOUN:00125AA6]
+  XNAM - Sound - Gun - Shoot 2D = WPNRifleHuntingFire2D [SOUN:0002AFA6]
+  TNAM - Sound - Melee - Swing / Gun - No Ammo = WPNPistol10mmFireDry [SOUN:0001F21C]
+  NAM9 - Sound - Equip = WPNRifle0Equip [SOUN:0001CCC7]
+  NAM8 - Sound - Unequip = WPNRifle0EquipUn [SOUN:0001D4BE]
+  DATA - DATA = 
+    Value = 2200
+    Health = 300
+    Weight = 6.000000
+    Base Damage = 52
+    Clip Size = 5
+  DNAM - DNAM = 
+    Animation Type = Rifle - Ballistic (2 Hand)
+    Animation Multiplier = 1.000000
+    Reach = 1.000000
+    Flags 1 = 001
+      Has Scope = 1
+    Grip Animation = DEFAULT
+    Ammo Use = 1
+    Reload Animation = ReloadA
+    Min Spread = 0.010000
+    Spread = 0.000000
+    Unknown = 0.000000
+    Sight FOV = 38.000000
+    Unknown = 0.000000
+    Projectile = 308BulletProjectile ".308 Bullet" [PROJ:0008F20A]
+    Base VATS To-Hit Chance = 42
+    Attack Animation = Attack3
+    Projectile Count = 1
+    Embedded Weapon - Actor Value = Perception
+    Min Range = 512.000000
+    Max Range = 2000.000000
+    On Hit = Explode Only
+    Flags 2 = 00010000000001
+      Override - Action Points = 1
+      Scope from Mod = 1
+    Animation Attack Multiplier = 1.200000
+    Fire Rate = 1.000000
+    Override - Action Points = 40.000000
+    Rumble - Left Motor Strength = 0.700000
+    Rumble - Right Motor Strength = 0.900000
+    Rumble - Duration = 0.200000
+    Override - Damage to Weapon Mult = 0.000000
+    Attack Shots/Sec = 0.947369
+    Reload Time = 1.966700
+    Jam Time = 1.333300
+    Aim Arc = 0.000000
+    Skill = Guns
+    Rumble - Pattern = Square
+    Rumble - Wavelength = 0.200000
+    Limb Dmg Mult = 1.000000
+    Resist Type = None
+    Sight Usage = 1.500000
+    Semi-Automatic Fire Delay Min = 0.000000
+    Semi-Automatic Fire Delay Max = 0.300000
+    Unknown = 0.000000
+    Effect - Mod 1 = Increase Clip Capacity
+    Effect - Mod 2 = Increase Zoom
+    Effect - Mod 3 = Increase Rate of Fire
+    Value A - Mod 1 = 5.000000
+    Value A - Mod 2 = 13.000000
+    Value A - Mod 3 = 0.333000
+    Power Attack Animation Override = DEFAULT
+    Strength Req = 6
+    Unknown = 00
+    Reload Animation - Mod = ReloadA
+    Unknown = 00 00
+    Regen Rate = 0.000000
+    Kill Impulse = 26.000000
+    Value B - Mod 1 = 0.000000
+    Value B - Mod 2 = 0.000000
+    Value B - Mod 3 = 0.000000
+    Impulse Dist = 0.000000
+    Skill Req = 50
+  CRDT - Critical Data = 
+    Critical Damage = 52
+    Unused = 00 00
+    Crit % Mult = 2.000000
+    Flags = 1
+      On Death = 1
+    Unused = 00 00 00
+    Effect = NULL - Null Reference [00000000]
+  VATS - VATS = 
+    Effect = NULL - Null Reference [00000000]
+    Skill = 0.000000
+    Dam. Mult = 0.000000
+    AP = 0.000000
+    Silent = True
+    Mod Required = False
+    Unused = 00 00
+  VNAM - Sound Level = Loud
+==== WEAP WeapKnifeCombat
+WeapKnifeCombat "Combat Knife" [WEAP:00004326] = 00004326
+  Record Header = 
+    Signature = WEAP
+    Data Size = 785
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = WeapKnifeCombat "Combat Knife" [WEAP:00004326]
+    Version Control Info 1 = 0B 5C 16 00
+    Form Version = 15
+    Version Control Info 2 = 0E 00
+  EDID - Editor ID = WeapKnifeCombat
+  OBND - Object Bounds = 
+    X1 = -2
+    Y1 = -6
+    Z1 = 0
+    X2 = 2
+    Y2 = 25
+    Z2 = 0
+  FULL - Name = Combat Knife
+  Model = 
+    MODL - Model FileName = Weapons\1HandMelee\CombatKnife.NIF
+    MODT - Textures = 
+      Texture #0 = 
+        File Hash (PC) = -8545271462488643867
+        File Hash (Console) = -8545271441013840283
+        Folder Hash = -8181056551036164763
+      Texture #1 = 
+        File Hash (PC) = 5319142999204487150
+        File Hash (Console) = 5319143020679290734
+        Folder Hash = -8181056551036164763
+      Texture #2 = 
+        File Hash (PC) = 5319142999204487155
+        File Hash (Console) = 5319143020679290739
+        Folder Hash = -8181056551036164763
+      Texture #3 = 
+        File Hash (PC) = 9167669315138084837
+        File Hash (Console) = 9167669336612888421
+        Folder Hash = 7911102381315617907
+      Texture #4 = 
+        File Hash (PC) = -8544981113271099411
+        File Hash (Console) = -8544981091796295827
+        Folder Hash = -8181056551036164763
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Weapons\weapons_combat_knife.dds
+    MICO - Small Icon FileName = Interface\Icons\PipboyImages_small\Weapons_small\glow_weapons_combat_knife.dds
+  Object Effect = 
+    EITM - Effect = DummyNVKnife "Dummy Knife Effect" [ENCH:00162C8F]
+  REPL - Repair List = RepairKnifeCombat [FLST:000CC83E]
+  ETYP - Equipment Type = Melee Weapons
+  YNAM - Sound - Pick Up = ITMKnifeUp [SOUN:000854E0]
+  ZNAM - Sound - Drop = ITMKnifeDown [SOUN:000854DF]
+  VANM - VATS Attack Name = Back Slash
+  INAM - Impact DataSet = KnifeImpactDataSet [IPDS:00060A0F]
+  WNAM - 1st Person Model = 1stPersonCombatKnife [STAT:00029774]
+  NAM6 - Sound - Block = WPNBlockKnife [SOUN:000BF0EF]
+  NAM9 - Sound - Equip = WPNKnifeEquip [SOUN:0008B5B2]
+  NAM8 - Sound - Unequip = WPNKnifeUnequip [SOUN:0008B5B3]
+  DATA - DATA = 
+    Value = 500
+    Health = 90
+    Weight = 1.000000
+    Base Damage = 15
+    Clip Size = 12
+  DNAM - DNAM = 
+    Animation Type = Melee (1 Hand)
+    Animation Multiplier = 1.000000
+    Reach = 0.500000
+    Flags 1 = 0000000000000000000000000000000000000000000000000000000000000000
+    Grip Animation = DEFAULT
+    Ammo Use = 0
+    Reload Animation = ReloadA
+    Min Spread = 0.000000
+    Spread = 0.000000
+    Unknown = 0.000000
+    Sight FOV = 0.000000
+    Unknown = 0.000000
+    Projectile = NULL - Null Reference [00000000]
+    Base VATS To-Hit Chance = 12
+    Attack Animation = DEFAULT
+    Projectile Count = 1
+    Embedded Weapon - Actor Value = Perception
+    Min Range = 500.000000
+    Max Range = 2000.000000
+    On Hit = Dismember Only
+    Flags 2 = 0001
+      Override - Action Points = 1
+    Animation Attack Multiplier = 1.400000
+    Fire Rate = 1.000000
+    Override - Action Points = 17.000000
+    Rumble - Left Motor Strength = 0.000000
+    Rumble - Right Motor Strength = 0.000000
+    Rumble - Duration = 0.000000
+    Override - Damage to Weapon Mult = 0.000000
+    Attack Shots/Sec = 3.230769
+    Reload Time = 0.000000
+    Jam Time = 0.000000
+    Aim Arc = 0.000000
+    Skill = Melee Weapons
+    Rumble - Pattern = Constant
+    Rumble - Wavelength = 0.000000
+    Limb Dmg Mult = 1.000000
+    Resist Type = None
+    Sight Usage = 0.000000
+    Semi-Automatic Fire Delay Min = 0.000000
+    Semi-Automatic Fire Delay Max = 0.000000
+    Unknown = 0.000000
+    Effect - Mod 1 = None
+    Effect - Mod 2 = None
+    Effect - Mod 3 = None
+    Value A - Mod 1 = 0.000000
+    Value A - Mod 2 = 0.000000
+    Value A - Mod 3 = 0.000000
+    Power Attack Animation Override = AttackCustom3Power
+    Strength Req = 3
+    Unknown = 00
+    Reload Animation - Mod = ReloadA
+    Unknown = 00 00
+    Regen Rate = 0.000000
+    Kill Impulse = 0.000000
+    Value B - Mod 1 = 0.000000
+    Value B - Mod 2 = 0.000000
+    Value B - Mod 3 = 0.000000
+    Impulse Dist = 0.000000
+    Skill Req = 50
+  CRDT - Critical Data = 
+    Critical Damage = 15
+    Unused = 00 00
+    Crit % Mult = 2.000000
+    Flags = 1
+      On Death = 1
+    Unused = 00 00 00
+    Effect = NULL - Null Reference [00000000]
+  VATS - VATS = 
+    Effect = NULL - Null Reference [00000000]
+    Skill = 50.000000
+    Dam. Mult = 0.700000
+    AP = 14.000000
+    Silent = True
+    Mod Required = False
+    Unused = 00 00
+  VNAM - Sound Level = Silent
+==== WEAP WeapNVThrowingKnife
+WeapNVThrowingKnife "Throwing Knife" [WEAP:00161246] = 00161246
+  Record Header = 
+    Signature = WEAP
+    Data Size = 564
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = WeapNVThrowingKnife "Throwing Knife" [WEAP:00161246]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 0B 00
+  EDID - Editor ID = WeapNVThrowingKnife
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = Throwing Knife
+  Model = 
+    MODL - Model FileName = weapons\1handgrenadethrow\Throwingknife.NIF
+  Icon = 
+    ICON - Large Icon FileName = interface\icons\pipboyimages\weapons\weapons_throwing_knife.dds
+  Object Effect = 
+    EITM - Effect = DummyNVStraightRazor "Straight Razor Dummy Effect" [ENCH:00109A09]
+  REPL - Repair List = RepairThrowingKnife [FLST:00176ABE]
+  ETYP - Equipment Type = Thrown Weapons
+  YNAM - Sound - Pick Up = ITMKnifeUp [SOUN:000854E0]
+  ZNAM - Sound - Drop = ITMKnifeDown [SOUN:000854DF]
+  INAM - Impact DataSet = ThrownKnifeImpactDataSet [IPDS:00176A11]
+  NAM6 - Sound - Block = WPNBlockKnife [SOUN:000BF0EF]
+  NAM9 - Sound - Equip = WPNKnifeEquip [SOUN:0008B5B2]
+  NAM8 - Sound - Unequip = WPNKnifeUnequip [SOUN:0008B5B3]
+  DATA - DATA = 
+    Value = 20
+    Health = 1000
+    Weight = 0.500000
+    Base Damage = 15
+    Clip Size = 12
+  DNAM - DNAM = 
+    Animation Type = Thrown (1 Hand)
+    Animation Multiplier = 1.000000
+    Reach = 0.500000
+    Flags 1 = 0000001
+      Don't Use 1st Person IS Animations = 1
+    Grip Animation = HandGrip1
+    Ammo Use = 1
+    Reload Animation = ReloadA
+    Min Spread = 0.000000
+    Spread = 0.000000
+    Unknown = 0.000000
+    Sight FOV = 65.000000
+    Unknown = 0.000000
+    Projectile = NVThrowingKnifeProjectile "Throwing Knife Projectile" [PROJ:001629A6]
+    Base VATS To-Hit Chance = 10
+    Attack Animation = AttackThrow8
+    Projectile Count = 1
+    Embedded Weapon - Actor Value = Perception
+    Min Range = 500.000000
+    Max Range = 2000.000000
+    On Hit = Normal formula behavior
+    Flags 2 = 010100001
+      NPCs Use Ammo = 1
+      Override - Action Points = 1
+      Don't Use 3rd Person IS Animations = 1
+    Animation Attack Multiplier = 1.500000
+    Fire Rate = 0.000000
+    Override - Action Points = 20.000000
+    Rumble - Left Motor Strength = 0.000000
+    Rumble - Right Motor Strength = 0.000000
+    Rumble - Duration = 0.000000
+    Override - Damage to Weapon Mult = 0.000000
+    Attack Shots/Sec = 3.214286
+    Reload Time = 1.300000
+    Jam Time = 1.400000
+    Aim Arc = 0.000000
+    Skill = Melee Weapons
+    Rumble - Pattern = Constant
+    Rumble - Wavelength = 0.000000
+    Limb Dmg Mult = 1.000000
+    Resist Type = None
+    Sight Usage = 0.000000
+    Semi-Automatic Fire Delay Min = 0.000000
+    Semi-Automatic Fire Delay Max = 0.000000
+    Unknown = 0.000000
+    Effect - Mod 1 = None
+    Effect - Mod 2 = None
+    Effect - Mod 3 = None
+    Value A - Mod 1 = 0.000000
+    Value A - Mod 2 = 0.000000
+    Value A - Mod 3 = 0.000000
+    Power Attack Animation Override = DEFAULT
+    Strength Req = 1
+    Unknown = 00
+    Reload Animation - Mod = ReloadA
+    Unknown = 00 00
+    Regen Rate = 0.000000
+    Kill Impulse = 0.000000
+    Value B - Mod 1 = 0.000000
+    Value B - Mod 2 = 0.000000
+    Value B - Mod 3 = 0.000000
+    Impulse Dist = 0.000000
+    Skill Req = 0
+  CRDT - Critical Data = 
+    Critical Damage = 15
+    Unused = 00 00
+    Crit % Mult = 2.000000
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Unused = 00 00 00
+    Effect = NULL - Null Reference [00000000]
+  VATS - VATS = 
+    Effect = NULL - Null Reference [00000000]
+    Skill = 0.000000
+    Dam. Mult = 0.000000
+    AP = 0.000000
+    Silent = True
+    Mod Required = False
+    Unused = 00 00
+  VNAM - Sound Level = Silent
+==== PERK BetterCriticals
+BetterCriticals "Better Criticals" [PERK:00031DBB] = 00031DBB
+  Record Header = 
+    Signature = PERK
+    Data Size = 350
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = BetterCriticals "Better Criticals" [PERK:00031DBB]
+    Version Control Info 1 = 10 42 04 00
+    Form Version = 15
+    Version Control Info 2 = 0C 00
+  EDID - Editor ID = BetterCriticals
+  FULL - Name = Better Criticals
+  DESC - Description = With the Better Criticals perk, you gain a 50% damage bonus every time a critical hit is scored on an opponent.
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Perks\Perk_Better Criticals.dds
+  Conditions = 
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 6.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Perception
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 6.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Luck
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Trait = False
+    Min Level = 16
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Calculate My Critical Hit Damage
+          Function = Multiply Value
+          Perk Condition Tab Count = 3
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.500000
+      PRKF - End Marker = 
+==== NOT FOUND PERK NinjaPerk
+==== NOT FOUND PERK TraitKamikaze
+==== NOTE vYesManBunkerNote
+vYesManBunkerNote "About that Bunker at Fortification Hill..." [NOTE:00177875] = 00177875
+  Record Header = 
+    Signature = NOTE
+    Data Size = 1484
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = vYesManBunkerNote "About that Bunker at Fortification Hill..." [NOTE:00177875]
+    Version Control Info 1 = 1D 5B 0E 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = vYesManBunkerNote
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = About that Bunker at Fortification Hill...
+  DATA - Type = Text
+  TNAM - Text / Topic = 
+    Text = Have I told you lately that you’re my favorite person? You are! |  | The reason I gave you this print-out is I wanted to remind you about that bunker Mr. House built over at Fortification Hill. I was going to say something out loud, but then I felt self-conscious, because I feel really ANNOYING when...
+==== NOTE RecipesCookCooksFiendStewNote
+RecipesCookCooksFiendStewNote "Recipes - Cook-Cook's Fiend Stew" [NOTE:00175AB0] = 00175AB0
+  Record Header = 
+    Signature = NOTE
+    Data Size = 257
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = RecipesCookCooksFiendStewNote "Recipes - Cook-Cook's Fiend Stew" [NOTE:00175AB0]
+    Version Control Info 1 = 16 5B 16 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = RecipesCookCooksFiendStewNote
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  FULL - Name = Recipes - Cook-Cook's Fiend Stew
+  Model = 
+    MODL - Model FileName = Clutter\Junk\BluePrintPaper01.NIF
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Items\items_note.dds
+  DATA - Type = Text
+  TNAM - Text / Topic = 
+    Text = This recipe allows you to make Cook-Cook's Fiend Stew.
+==== MESG VCGTutorialJump
+VCGTutorialJump "Jumping" [MESG:0016768C] = 0016768C
+  Record Header = 
+    Signature = MESG
+    Data Size = 97
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = VCGTutorialJump "Jumping" [MESG:0016768C]
+    Version Control Info 1 = 0E 5A 0C 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = VCGTutorialJump
+  DESC - Description = To jump, &sUActnJump;. | 
+  FULL - Name = Jumping
+  INAM - Icon = NULL - Null Reference [00000000]
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+  TNAM - Display Time = 10
+==== MESG VCGTutorialGrab2
+VCGTutorialGrab2 [MESG:0016740F] = 0016740F
+  Record Header = 
+    Signature = MESG
+    Data Size = 107
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = VCGTutorialGrab2 [MESG:0016740F]
+    Version Control Info 1 = 0E 5A 0C 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = VCGTutorialGrab2
+  DESC - Description = To grab an object, look at it and &sUActnGrab;.
+  INAM - Icon = NULL - Null Reference [00000000]
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+  TNAM - Display Time = 10
+==== QUST VCG04
+VCG04 "Player Character Revision" [QUST:0011649E] = 0011649E
+  Record Header = 
+    Signature = QUST
+    Data Size = 68
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = VCG04 "Player Character Revision" [QUST:0011649E]
+    Version Control Info 1 = 19 53 04 00
+    Form Version = 15
+    Version Control Info 2 = 03 00
+  EDID - Editor ID = VCG04
+  SCRI - Script = VCG04QuestScript [SCPT:0011649F]
+  FULL - Name = Player Character Revision
+  DATA - General = 
+    Flags = 00001
+      Default Script Processing Delay = 1
+    Priority = 55
+    Unused = 27 2B
+    Quest Delay = 0.000000
+==== TXST NVNCRMPhelmet
+NVNCRMPhelmet [TXST:00177DB0] = 00177DB0
+  Record Header = 
+    Signature = TXST
+    Data Size = 124
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = NVNCRMPhelmet [TXST:00177DB0]
+    Version Control Info 1 = 1E 5B 13 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = NVNCRMPhelmet
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  Textures (RGB/A) = 
+    TX00 - Base Image / Transparency = armor\headgear\trooperHelmMP.dds
+    TX01 - Normal Map / Specular = armor\headgear\trooperHelm_n.dds
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+==== MGEF IncreaseSkillSneak
+IncreaseSkillSneak "Increased Sneak" [MGEF:00031D73] = 00031D73
+  Record Header = 
+    Signature = MGEF
+    Data Size = 132
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = IncreaseSkillSneak "Increased Sneak" [MGEF:00031D73]
+    Version Control Info 1 = 1A 3A 3F 00
+    Form Version = 13
+    Version Control Info 2 = 04 00
+  EDID - Editor ID = IncreaseSkillSneak
+  FULL - Name = Increased Sneak
+  DESC - Description = 
+  DATA - Data = 
+    Flags = 01001
+      Recover = 1
+      Self = 1
+    Base cost (Unused) = 0.000000
+    Assoc. Item = NULL - Null Reference [00000000]
+    Magic School (Unused) = None
+    Resistance Type = None
+    Counter effect count = 0
+    Unused = CD CD
+    Light = NULL - Null Reference [00000000]
+    Projectile speed = 1.000000
+    Effect Shader = NULL - Null Reference [00000000]
+    Object Display Shader = NULL - Null Reference [00000000]
+    Effect sound = NULL - Null Reference [00000000]
+    Bolt sound = NULL - Null Reference [00000000]
+    Hit sound = NULL - Null Reference [00000000]
+    Area sound = NULL - Null Reference [00000000]
+    Constant Effect enchantment factor  (Unused) = 0.000000
+    Constant Effect barter factor (Unused) = 0.000000
+    Archtype = Value Modifier
+    Actor Value = Sneak
+==== MGEF RaiseSkillSneak
+RaiseSkillSneak "Raise Sneak Permanent" [MGEF:070133A9] = 070133A9
+  Record Header = 
+    Signature = MGEF
+    Data Size = 135
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = RaiseSkillSneak "Raise Sneak Permanent" [MGEF:070133A9]
+    Version Control Info 1 = 1C 01 40 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = RaiseSkillSneak
+  FULL - Name = Raise Sneak Permanent
+  DESC - Description = 
+  DATA - Data = 
+    Flags = 00001
+      Self = 1
+    Base cost (Unused) = 0.000000
+    Assoc. Item = NULL - Null Reference [00000000]
+    Magic School (Unused) = None
+    Resistance Type = None
+    Counter effect count = 0
+    Unused = 20 41
+    Light = NULL - Null Reference [00000000]
+    Projectile speed = 1.000000
+    Effect Shader = NULL - Null Reference [00000000]
+    Object Display Shader = NULL - Null Reference [00000000]
+    Effect sound = NULL - Null Reference [00000000]
+    Bolt sound = NULL - Null Reference [00000000]
+    Hit sound = NULL - Null Reference [00000000]
+    Area sound = NULL - Null Reference [00000000]
+    Constant Effect enchantment factor  (Unused) = 0.000000
+    Constant Effect barter factor (Unused) = 0.000000
+    Archtype = Value Modifier
+    Actor Value = Sneak
+==== LVLI CondLegionArmorPrimeDecanusAll
+CondLegionArmorPrimeDecanusAll [LVLI:0017B7E5] = 0017B7E5
+  Record Header = 
+    Signature = LVLI
+    Data Size = 105
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = CondLegionArmorPrimeDecanusAll [LVLI:0017B7E5]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 02 00
+  EDID - Editor ID = CondLegionArmorPrimeDecanusAll
+  OBND - Object Bounds = 
+    X1 = 0
+    Y1 = 0
+    Z1 = 0
+    X2 = 0
+    Y2 = 0
+    Z2 = 0
+  LVLD - Chance none = 0
+  LVLF - Flags = 001
+    Use All = 1
+  Leveled List Entries = 
+    Leveled List Entry = 
+      LVLO - Base Data = 
+        Level = 1
+        Unused = 2D 1A
+        Item = CondLegionHelmetPrimeDecanus [LVLI:00127030]
+        Count = 1
+        Unused = 2D 1A
+    Leveled List Entry = 
+      LVLO - Base Data = 
+        Level = 1
+        Unused = 2D 1A
+        Item = CondLegionArmorPrime [LVLI:00174989]
+        Count = 1
+        Unused = 2D 1A
+==== CONT VLootGunsFootlocker01Gen30
+VLootGunsFootlocker01Gen30 "Gun Case" [CONT:001678D3] = 001678D3
+  Record Header = 
+    Signature = CONT
+    Data Size = 147
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = VLootGunsFootlocker01Gen30 "Gun Case" [CONT:001678D3]
+    Version Control Info 1 = 0E 5A 39 00
+    Form Version = 15
+    Version Control Info 2 = 01 00
+  EDID - Editor ID = VLootGunsFootlocker01Gen30
+  OBND - Object Bounds = 
+    X1 = -11
+    Y1 = -33
+    Z1 = 0
+    X2 = 11
+    Y2 = 33
+    Z2 = 23
+  FULL - Name = Gun Case
+  Model = 
+    MODL - Model FileName = Clutter\Footlocker\Footlocker01.NIF
+  Items = 
+    Item = 
+      CNTO - Item = 
+        Item = Hammer01 "Hammer" [MISC:0005B637]
+        Count = 1
+    Item = 
+      CNTO - Item = 
+        Item = NVGeckoSteak "Gecko Steak" [ALCH:000E2F65]
+        Count = 2
+  DATA - DATA = 
+    Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    Weight = 0.000000
+ID	RCPE	00140AE3	Recipe308	.308 Round
+ID	RCPE	00140ABC	RecipeBreakdown308	Breakdown .308
+ID	RCPE	00140AAE	Recipe308HandLoad	.308, JSP Hand Load
+ID	RCPE	0500FB7D	RecipeNVDLC01308JunkRounds	.308 Round (Junk)
+ID	RCPE	05011B3A	RecipeNVDLC01Vending308RifleRounds	.308 Rifle Rounds
+ID	RCPE	00140A66	RecipePowderCharge	Powder Charge
+ID	RCPE	0013B2C2	RecipeHealingPowder	Healing Powder
+ID	RCPE	09000934	NVDLC05RecipePowderChargeEfficient	Powder Charge, Efficient (GRA)
+ID	IMOD	0010C862	ModNVHuntingRifleExtMag	Hunting Rifle Extended Mag
+ID	IMOD	0010C861	ModNVHuntingRifleCustomAction	Hunting Rifle Custom Action
+ID	IMOD	0010C860	ModNVHuntingRifleScope	Hunting Rifle Scope
+ID	MGEF	00167486	DamageSkillUnarmed	Damage Unarmed
+ID	MGEF	00167485	DamageSkillMeleeWeapons	Damage Melee Weapons
+ID	MGEF	00167484	DamageSkillEnergyWeapons	Damage Energy Weapons
+ID	MGEF	00167483	DamageSkillExplosives	Damage Explosives
+ID	MGEF	00167482	DamageSkillGuns	Damage Guns
+ID	MGEF	00137AFF	ReduceSkillExplosives	Reduced Explosives
+ID	MGEF	00134B25	IncreaseSkillSurvival	Increased Survival
+ID	MGEF	00032DE0	ReduceSkillUnarmed	Reduced Unarmed
+ID	MGEF	00032DDF	ReduceSkillMeleeWeapons	Reduced Melee Weapons
+ID	MGEF	00032DDD	ReduceSkillEnergyWeapons	Reduced Energy Weapons
+ID	MGEF	00032DDB	ReduceSkillGuns	Reduced Guns
+ID	MGEF	00032DDA	ReduceSkillBigGuns	Reduced Big Guns
+ID	MGEF	00031D76	IncreaseSkillUnarmed	Increased Unarmed
+ID	MGEF	00031D74	IncreaseSkillSpeech	Increased Speech
+ID	MGEF	00031D73	IncreaseSkillSneak	Increased Sneak
+ID	MGEF	00031D72	IncreaseSkillGuns	Increased Guns
+ID	MGEF	00031D71	IncreaseSkillScience	Increased Science
+ID	MGEF	00031D70	IncreaseSkillMeleeWeapons	Increased Melee Weapons
+ID	MGEF	00031D6F	IncreaseSkillMedicine	Increased Medicine
+ID	MGEF	00031D6E	IncreaseSkillLockpick	Increased Lockpick
+ID	MGEF	00031D6D	IncreaseSkillExplosives	Increased Explosives
+ID	MGEF	00031D6C	IncreaseSkillEnergyWeapons	Increased Energy Weapons
+ID	MGEF	00031D6B	IncreaseSkillBigGuns	Increased Big Guns
+ID	MGEF	00031D6A	IncreaseSkillBarter	Increased Barter
+ID	MGEF	00031D69	IncreaseSkillRepair	Increased Repair
+ID	MGEF	07012EBC	NVDLC03TraitSkilledBE	Trait Skilled BE
+ID	MGEF	070133AC	RaiseSkillUnarmed	Raise Unarmed Permanent
+ID	MGEF	070133AB	RaiseSkillSurvival	Raise Survival Permanent
+ID	MGEF	070133AA	RaiseSkillSpeech	Raise Speech Permanent
+ID	MGEF	070133A9	RaiseSkillSneak	Raise Sneak Permanent
+ID	MGEF	070133A8	RaiseSkillScience	Raise Science Permanent
+ID	MGEF	070133A7	RaiseSkillRepair	Raise Repair Permanent
+ID	MGEF	070133A6	RaiseSkillMelee	Raise Melee Permanent
+ID	MGEF	070133A5	RaiseSkillMedicine	Raise Medicine Permanent
+ID	MGEF	070133A4	RaiseSkillExplosives	Raise Explosives Permanent
+ID	MGEF	070133A3	RaiseSkillEnergyWeap	Raise Energy Permanent
+ID	MGEF	070133A1	RaiseSkillBarter	Raise Barter Permanent
+ID	MGEF	00167486	DamageSkillUnarmed	Damage Unarmed
+ID	MGEF	00167485	DamageSkillMeleeWeapons	Damage Melee Weapons
+ID	MGEF	00167484	DamageSkillEnergyWeapons	Damage Energy Weapons
+ID	MGEF	00167483	DamageSkillExplosives	Damage Explosives
+ID	MGEF	00167482	DamageSkillGuns	Damage Guns
+ID	MGEF	0800A54C	NVDLC04IncreaseSkillSneakItemBE	Increased Sneak
+ID	MGEF	0016198F	PoisonRemovalEffect	Poison Removal
+ID	MGEF	0015BD03	NVPoisonGreaseRadscorpion	Apply Radscorpion Poison
+ID	MGEF	00147D26	NightstalkerPoisonEffect	Nightstalker Poison
+ID	MGEF	0012A22F	CazadorPoisonEffect	Cazador Poison
+ID	MGEF	000EB409	BarkScorpionPoisonEffect	Bark Scorpion Poison
+ID	MGEF	00077787	ReducePoisonResistance	Reduced Poison Resistance
+ID	MGEF	00031D79	IncreasePoisonResistance	Increased Poison Resistance
+ID	MGEF	00031851	Poison	Poison
+ID	MGEF	0600F915	NVDLC02DarkDaturaPoisonEffect	Dark Datura Poison
+ID	MGEF	0600DD72	NVDLC02GreenGeckoPoisonEffect	Green Gecko Poison
+ID	MGEF	06009948	NVDLC02SacredDaturaPoisonEffect	Sacred Datura Poison
+ID	MGEF	0800DC5E	NVDLC04TunnelerPoisonEffect	Tunneler Poison
+ID	MGEF	0013B2C7	NVMissFortuneParalysis	MissFortuneParalysis
+ID	MGEF	0006B20C	Paralysis	Paralysis
+ID	MGEF	0601033F	NVDLC02DummyCriticalParalysisBE	Critical Strike Paralysis (10s)
+ID	MGEF	0600F7A5	ParalyzeSelf	Paralyze Self
+ID	MGEF	0600F7A4	NVDLC02CompRegParalysisBE	ComplianceRegulatorParalysisFX
+ID	MGEF	0600CCEF	NVDLC02CureParalysis	Cure Paralysis
+ID	MGEF	070130A2	NVDLC03DummyCriticalParalysisNoTimeBE	Critical Strike Paralysis
+ID	MGEF	07013EB4	NVDLC03DummyCriticalParalysisBE	Critical Strike Paralysis (10s)
+ID	MGEF	07013EB3	NVDLC03ParalyzeSelfBE	Paralyze Self
+ID	PERK	070133AE	NVDLC03TraitClaustrophobia	Claustrophobia
+ID	PERK	07012B86	NVDLC03TraitSkilled	Skilled
+ID	PERK	0701276E	NVDLC03TraitLogansLoophole	Logan's Loophole
+ID	PERK	0701276D	NVDLC03TraitHoarder	Hoarder
+ID	PERK	0701276B	NVDLC03TraitHotBlooded	Hot Blooded
+ID	PERK	07012767	NVDLC03TraitEarlyBird	Early Bird
+ID	ENCH	0017B78E	DLC03EnchTeslaEffectUnique	Electrocution
+ID	ENCH	0017B78D	EnchFourEyesHat	Head Gear
+ID	ENCH	001770ED	EnchClothingCaesarsArmor	Caesar
+ID	ENCH	001758E2	EnchEuclidEffect	Burning
+ID	ENCH	00173EE0	EuclidExplosionEnchantment	
+ID	ENCH	00173701	EnchClothingBennysSuit	Benny's Suit
+ID	ENCH	001673BF	EnchZapGlove	Zap Glove
+ID	ENCH	0015E57E	VEnchOliverUniform	Oliver's Uniform
+ID	ENCH	00158614	EnchClothingFoADoctorCoat	Lab Coat
+ID	ENCH	001519EF	NVEnchIncineratorEffect	Burning
+ID	ENCH	0014DDDD	EnchStunGrenadeEffect	Stun
+ID	ENCH	0014DDDC	EnchIncendiaryGrenadeEffect	Burning
+ID	ENCH	00135F74	EnchFourEyesGlasses	Four Eyes
+ID	ENCH	0013316C	EnchPowerArmorNCR	NCR Power Armor
+ID	ENCH	0011F677	EnchARCHIMEDESEffect	Laser Fire
+ID	ENCH	000F3796	EnchClothingRareFiendHelmet	Head Gear
+ID	ENCH	000EF408	V22EnchFlamerEffect	Burning
+ID	ENCH	000E29C9	DLC03EnchTeslaEffect	Electrocution
+ID	ENCH	000E29C8	DLC03EnchTeslaBombEffect	Electrocution
+ID	ENCH	000E29C7	DLC03EnchSupersledge	
+ID	ENCH	000E29C6	DLC03EnchShockHammer	Shocked
+ID	ENCH	000E29C5	DLC03EnchLaserShotgun	
+ID	ENCH	000E29C4	DLC03EnchFlamerEffect	Burning
+ID	ENCH	000E29C3	DLC03EnchEnclaveArmorHelmet	Enclave Helm
+ID	ENCH	000E29C2	DLC03EnchEnclaveArmor	Enclave Armor
+ID	ENCH	000CCEBD	EnchClothingNCRSniperBeret	NCR 1st Recon Beret
+ID	ENCH	0007E6D8	EnchTenpennySuit	Tenpenny's Suit
+ID	ENCH	0005AF90	EnchEnvironmentSuit	Environment Suit
+ID	ENCH	00079068	EnchClothingLuckyShades	Lucky Shades
+ID	ENCH	0007401E	MSMiniEnchLedouxHockeyMask	Ledoux's Hockey Mask
+ID	ENCH	00073FEE	MQ02ThreeDogHeadWrapEnch	Three Dog's Head Wrap
+ID	ENCH	00070878	MS10EnchLindenPowerArmor	Linden's Power Armor
+ID	ENCH	00052393	EnchClothingVaultSuit77	Vault Jumpsuit
+ID	ENCH	000CC83D	EnchAntSting	Poison Dart
+ID	ENCH	000C8E0A	MS15EnchClothingButtonsWig	Gentleman's Demeanor
+ID	ENCH	000C8E09	MS04EnchClothingAAttire	Naughty Nightspeech
+ID	ENCH	000C7C55	EnchWanderersArmor	Wand. Leather Arm.
+ID	ENCH	000C7C4F	EnchTorchersMask	Blast-Proof Headgear
+ID	ENCH	000C7C4C	EnchSilencedMetalArmor	Metal Armor
+ID	ENCH	000C72FC	EnchTakomaCap	
+ID	ENCH	000C71E0	EnchRedRacerLabCoat	Lab Coat
+ID	ENCH	000C2522	EnchClothingVault106GasMask	Jumpsuit
+ID	ENCH	000C24FA	MS04EnchClothingLeskosLabCoat	Lab Coat
+ID	ENCH	000C1938	EnchGlowingOneAttack	Radiation Burst
+ID	ENCH	000C051B	EnchRobobrainAttack	Mental Attack
+ID	ENCH	000BFF63	EnchShocker	Shocked
+ID	ENCH	000BE4F3	MS09EnchClothingVancesCoat	Covenleader's Aid
+ID	ENCH	000B179F	EnchCaravanEyebotHelmet	Crow's Eyebot Helmet
+ID	ENCH	00061544	EnchT51bArmor	T-51b Armor
+ID	ENCH	00061542	EnchT51bArmorHelmet	T-51b Armor Helmet
+ID	ENCH	000603A5	MS10EnchClothingOasisHood	Minderlithe
+ID	ENCH	00018E57	MS18EnchRangerArmor	Ranger Battlearmor
+ID	ENCH	00000A7B	EnchDartGun	Poison Dart
+ID	ENCH	000AE69A	ArtilleryStrikeEnchantment	
+ID	ENCH	000A874C	EnchWeapUniqueTenderizer	Armor Damage
+ID	ENCH	0006217A	EnchSuitMechanist	Mechanist Costume
+ID	ENCH	00062179	EnchSuitAntAgonizer	AntAgonizer Costume
+ID	ENCH	00044B30	EnchFlamerEffect	Burning
+ID	ENCH	0008B608	EnchClothingDuster	Duster
+ID	ENCH	0007C17B	MS16EnchVaultSuitUtility	Vault Utility Suit
+ID	ENCH	0007C17A	EnchClothingShadySunGuard	Head gear
+ID	ENCH	00072E32	EnchReconArmor	Initiate Armor
+ID	ENCH	00072E30	EnchClothingVaultSuitNormal	Vault Jumpsuit
+ID	ENCH	00072E2F	EnchClothingAdventurerWear	Merc Outfit
+ID	ENCH	00072E2E	EnchClothingRaider	Tunnel Snake Jacket
+ID	ENCH	00072E2D	EnchClothingWastelandWear	Wasteland Outfit
+ID	ENCH	00072E2C	EnchClothingSimmsOutfit	Duster
+ID	ENCH	00072E2B	EnchClothingLincolnsHat	Lincoln's Hat
+ID	ENCH	00072C26	EnchClothingRepair	Jumpsuit
+ID	ENCH	00071B90	EnchClothingEulogySuit	Eulogy's Suit
+ID	ENCH	00071B8F	EnchClothingEulogyHat	Eulogy's Hat
+ID	ENCH	00071B8E	EnchClothingAutumnOutfit	Col. Autumn's Uniform
+ID	ENCH	00071B8D	EnchClothingClownMask	Slasher Mask
+ID	ENCH	00071B8C	EnchClothingChinOffUniform	Officer's Uniform
+ID	ENCH	00071B8B	EnchClothingChinComSuit	Combat Jumpsuit
+ID	ENCH	00071B8A	EnchClothingBarter	Barter Outfit
+ID	ENCH	00071B89	EnchClothingSpeech	Merchant Clothing
+ID	ENCH	00071B88	EnchClothingHeadSunGuard	Head Gear
+ID	ENCH	00071B87	EnchClothingComfortable	Casual Clothing
+ID	ENCH	0006E772	MS14EnchPowerArmor	Power Armor
+ID	ENCH	000448DF	MS13MesmetronEnch	Mesmetron
+ID	ENCH	0004443D	EnchEnclaveArmorHelmet	Enclave Helm
+ID	ENCH	0004443C	EnchEnclaveArmor	Enclave Armor
+ID	ENCH	0001DCB2	MS13CollarEnchantment	Slave Collar
+ID	ENCH	0003D33A	EnchClothingLingerie	Nightwear
+ID	ENCH	0003D339	EnchClothingDunceCap	Dunce Cap
+ID	ENCH	0003D338	EnchHockeyMask	Hockey Mask
+ID	ENCH	0003D337	EnchFootballHelmet	Football Helmet
+ID	ENCH	0003D334	EnchClothingBaseballCap	Baseball Cap
+ID	ENCH	0003D333	EnchTeslaArmorHelmet	Tesla Armor Helmet
+ID	ENCH	0003D332	EnchTeslaArmor	Tesla Armor
+ID	ENCH	0003D331	EnchPowerArmorHelmet	Power Armor Helmet
+ID	ENCH	0003D330	EnchPowerArmor	Power Armor
+ID	ENCH	0003D32E	EnchMetalArmor	Metal Armor
+ID	ENCH	0003D32C	EnchRadiationAdvSuit	Adv. Rad Suit
+ID	ENCH	0003D32A	EnchRadiationSuit	Radiation Suit
+ID	ENCH	0003D329	EnchClothingWastelandMerchant	Merchant Outfit
+ID	ENCH	0003D328	EnchClothingDoctorsLabCoat	Dr. Barrow's Lab Coat
+ID	ENCH	0003D327	EnchClothingVaultSuitUtility	Vault Utility Suit
+ID	ENCH	0003D326	EnchClothingVaultSuitSecurity	Security Suit
+ID	ENCH	0003D324	MS10EnchClothingOasisGarb	Mindersight
+ID	ENCH	0003D323	EnchClothingOfficersUniform	Enclave Off. Uniform
+ID	ENCH	0003D322	EnchClothingScienceLabCoat	Lab Coat
+ID	ENCH	0003D321	EnchClothingCommandoJumpsuit	Military Outfit
+ID	ENCH	0003D320	EnchClothingBusinessSuit	Business Suit
+ID	ENCH	0003713B	FollowersCharonShotgunENCH	Charon's Shotgun
+ID	ENCH	0002EF52	MS03MoleRatRepellantEnchantment	Rat Repellent
+ID	ENCH	0002705A	EnchBehemothWeapon	Fire Hydrant
+ID	ENCH	05013D99	NVDLC01EnchClothingStarletDress	Nightwear
+ID	ENCH	060117EE	NVDLC02EnchClothingParkRangerHat	Park Ranger Hat
+ID	ENCH	060117EB	NVDLC02EnchClothingSaltUponWoundsHelmet	SUW's Helmet
+ID	ENCH	060117EA	NVDLC02EnchClothingDanielsOutfit	Daniel's Outfit
+ID	ENCH	06011101	NVDLC02EnchArmorMetalGecko	Gecko Armor
+ID	ENCH	060110FF	NVDLC02EnchArmorLeatherGecko	Gecko Armor
+ID	ENCH	06010E60	NVDLC02EnchNPCWeapKnifeDaturaPoison	Poison
+ID	ENCH	06010E5F	NVDLC02EnchNPCWeapRazorDaturaPoison	Poison
+ID	ENCH	06010CDA	NVDLC02EnchClothingDanielsHat	Daniel's Hat
+ID	ENCH	06010CD8	NVDLC02EnchClothingChalkHeadress	Chalk's Headdress
+ID	ENCH	06010BEB	NVDLC02EnchSaltUponWoundsPowerFistEffect	Bleeding
+ID	ENCH	0600F918	NVDLC02EnchNPCWeapFlameDaturaPoison	Poison
+ID	ENCH	0600F917	NVDLC02EnchNPCWeapCleaverDaturaPoison	Poison
+ID	ENCH	0600F916	NVDLC02EnchNPCWeapDarkDaturaPoison	Poison
+ID	ENCH	0600E8EC	NVDLC02EnchClothingSorrowsOutfit	Sorrows Outfit
+ID	ENCH	0600E8EB	NVDLC02EnchClothingWhiteLegsOutfit	White Legs Outfit
+ID	ENCH	0600E8EA	NVDLC02EnchClothingDeadHorseStalker	Dead Horse Outfit
+ID	ENCH	0600E8E8	NVDLC02EnchClothingJoshuaGraham	J. Graham's Armor
+ID	ENCH	07012EB9	NVDLC03EnchCOSReconArmor	COS Recon Armor
+ID	ENCH	0700F9FC	NVDLC03X13MineEnchantment	Mine Detection
+ID	ENCH	0800DFDC	NVDLC04EnchRedGlareRocketIncendiaryEffect	Burning
+ID	ENCH	0800DC03	NVDLC04TunnelerPoisonDeathEnch	Area Poison Effect
+ID	ENCH	0800D4AD	NVDLC04EnchEDEArcEffect	Electrocution
+ID	ENCH	0800B6C1	NVDLC04WearArcWelderEffectEnch	Electrocution
+ID	ENCH	0800A566	NVDLC04UlyssesFlagPoleEnch	Ulysses' Pride
+ID	ENCH	08007481	NVDLC04WeapGrenadeFlashBangEnch	Flash Bang
+ID	ENCH	0800747A	NVDLC04WeapFlareGunAreaEnch	Area Flare Effect
+ID	ENCH	08004D57	NVDLC04WeapFlareGunEnch	Burninate All the Peoples
+ID	ENCH	09000A8E	NVDLC05EnchGehennaEffect	Burning
+ID	ENCH	09000893	NVDLC05EnchCleansingFlameEffect	Cleansing Flame
+ID	SPEL	0015BD06	PoisonGreaseRadscorpionSpell	Apply Radscorpion Poison
+ID	SPEL	00147D25	NightstalkerPoison	Poison
+ID	SPEL	0012A22E	CazadorPoison	Poison
+ID	SPEL	000FCD7C	SporeCarrierPoisonResist	Poison Resist
+ID	SPEL	000EB402	BarkScorpionPoison	Poison
+ID	SPEL	000E29D1	DLC03FeralGhoulPoison	Radiation Poison
+ID	SPEL	000E29CD	DLC03RadScorpion3Poison	Poison
+ID	SPEL	0007D4F3	PoisonImmunity	Poison Immunity
+ID	SPEL	0006B20E	DeathClawPoison	Poison
+ID	SPEL	0004D844	RadScorpion2Poison	Poison
+ID	SPEL	0004D843	RadScorpion1Poison	Poison
+ID	SPEL	06011733	NVDLC02DarkDaturaPoison	Poison
+ID	SPEL	06010CD7	NVDLC02CurePoison	
+ID	SPEL	0600F67A	NVDLC02PerkTribalWisdomPoisonResistance	Poison Resistance
+ID	SPEL	0600DD70	NVDLC02GreenGeckoPoison	Green Gecko Poison
+ID	SPEL	0600994B	NVDLC02SacredDaturaPoison	Poison
+ID	SPEL	07014B24	NVDLC03PoisonResistance	
+ID	SPEL	0800DC5D	NVDLC04TunnelerPoison	Poison
+ID	MISC	00140C2F	Lead	Lead
+ID	MISC	0017509C	SchematicsPowderChargeItem	Schematics - Powder Charge
+ID	MISC	0016665D	JarPistolPowder	Jar, Pistol Powder
+ID	MISC	0016665C	JarRiflePowder	Jar, Rifle Powder
+ID	MISC	00140AB3	PowderRifle	Powder, Rifle
+ID	MISC	00140AB2	PowderPistol	Powder, Pistol
+ID	MISC	00173F7E	BoxPrimersShotshell	Primer Box, Shotshell
+ID	MISC	0016665B	BoxPrimersSmallPistol	Primer Box, Small Pistol
+ID	MISC	00166659	BoxPrimersSmallRifle	Primer Box, Small Rifle
+ID	MISC	00166658	BoxPrimersLargePistol	Primer Box, Large Pistol
+ID	MISC	00166657	BoxPrimersLargeRifle	Primer Box, Large Rifle
+ID	MISC	00166656	BoxPrimers50MG	Primer Box, .50 MG
+ID	MISC	00140AEC	PrimerShotshell	Primer, Shotshell
+ID	MISC	00140AE0	PrimerSmallRifle	Primer, Small Rifle
+ID	MISC	00140AAC	Primer50MG	Primer, .50 MG
+ID	MISC	00140AAB	PrimerLargeRifle	Primer, Large Rifle
+ID	MISC	00140AAA	PrimerLargePistol	Primer, Large Pistol
+ID	MISC	00140AA9	PrimerSmallPistol	Primer, Small Pistol
+ID	MISC	00166D57	BoxCase4570Govt	Case Box, .45-70 Gov't
+ID	MISC	00166D56	BoxCase50MG	Case Box, .50 MG
+ID	MISC	00166D55	BoxCase308	Case Box, .308
+ID	MISC	00166D54	BoxCase44Magnum	Case Box, .44 Magnum
+ID	MISC	00166D53	BoxCase357Magnum	Case Box, .357 Magnum
+ID	MISC	00166D52	BoxCase556mm	Case Box, 5.56mm
+ID	MISC	00166D51	BoxCase5mm	Case Box, 5mm
+ID	MISC	00166D50	BoxCase9mm	Case Box, 9mm
+ID	MISC	00166D4F	BoxCase127mm	Case Box, 12.7mm
+ID	MISC	00166D4E	BoxCase10mm	Case Box, 10mm
+ID	MISC	0015F01D	L38UpgradeDisplayCase2	Display Case 2
+ID	MISC	0015F01A	L38UpgradeDisplayCase1	Display Case 1
+ID	MISC	0015F018	L38UpgradeSuitcase2	Suitcase 2
+ID	MISC	0015F013	L38UpgradeSuitcase1	Suitcase 1
+ID	MISC	001429D3	Case127mm	Case, 12.7mm
+ID	MISC	00140ADF	Case556mm	Case, 5.56mm
+ID	MISC	00140ADE	Case5mm	Case, 5mm
+ID	MISC	00140ADD	Case9mm	Case, 9mm
+ID	MISC	00140AA7	Case10mm	Case, 10mm
+ID	MISC	00140AA6	Case50MG	Case, .50 MG
+ID	MISC	00140AA5	Case308	Case, .308
+ID	MISC	00140AA4	Case4570Govt	Case, .45-70 Gov't
+ID	MISC	00140AA3	Case44Magnum	Case, .44 Magnum
+ID	MISC	00140AA2	Case357Magnum	Case, .357 Magnum
+ID	MISC	0600D696	NVDLC02GrandStaircaseMap	Grand Staircase Map Holotape
+ID	MISC	06009E72	NVDLC02BoxCase45Auto	Case Box, 10mm
+ID	MISC	06009E71	NVDLC02Case45Auto	Case, .45 Auto
+ID	ALCH	0014C11C	NVHealingPowderLegate	Leg. Healing Powder
+ID	ALCH	00136A1D	NVHealingPowder	Healing Powder
+ID	ALCH	0601103C	NVDLC02HealingPoultice	Healing Poultice
+ID	ALCH	001613BD	NVBitterDrink	Bitter Drink
+ID	ALCH	0015E5CD	CazadorEgg	Cazador Egg
+ID	ALCH	000CCEF2	NVSuperStimpak	Super Stimpak
+ID	ALCH	00015169	Stimpak	Stimpak
+ID	ALCH	0800917D	NVDLC04AutoInjectSuperStimpak	Auto-Inject Super Stimpak
+ID	ALCH	0800917C	NVDLC04AutoInjectStimpak	Auto-Inject Stimpak
+ID	ALCH	00015167	RadAway	RadAway
+ID	FLST	00129876	NVImprovedHoldoutWeapons	
+ID	FLST	000F0F05	NVHoldoutWeapons	
+ID	FLST	00129876	NVImprovedHoldoutWeapons	
+ID	FLST	000F0F05	NVHoldoutWeapons	
+ID	FLST	001537E9	AmmoList308	
+ID	NOTE	0014C102	NVCGLog8Note	Log Page 8
+ID	NOTE	0014C101	NVCGLog15Note	Log Page 15
+ID	NOTE	0014C100	NVCGLog19Note	Log Page 19
+ID	NOTE	0014C0FF	NVCGLog14Note	Log Page 14
+ID	NOTE	0014C0FE	NVCGLog5Note	Log Page 5
+ID	NOTE	0014B29E	NVCGLog3Note	Log Page 3
+ID	NOTE	0014B29D	NVCGLog7Note	Log Page 7
+ID	NOTE	0014B29C	NVCGLog20Note	Log Page 20
+ID	NOTE	0014B29B	NVCGLog13Note	Log Page 13
+ID	NOTE	0014B29A	NVCGLog18Note	Log Page 18
+ID	NOTE	0014B299	NVCGLog12Note	Log Page 12
+ID	IMAD	001735EB	NVLegateBattleNightIS	
+ID	IMAD	001735E6	NVLegateCampNightIS	
+ID	IMAD	0017356B	FriendOfTheNightInteriorFadeInISFX	
+ID	IMAD	0017356A	FriendOfTheNightInteriorFadeOutISFX	
+ID	IMAD	00173569	NVSearchlightNightIS	
+ID	IMAD	00173563	NVUrbanNightIS	
+ID	IMAD	00173562	FriendOfTheNightInteriorISFX	
+ID	IMAD	001657CE	FriendOfTheNightFadeInISFX	
+ID	IMAD	0016511B	FriendOfTheNightFadeOutISFX	
+ID	IMAD	0016511A	FriendOfTheNightISFX	
+ID	IMAD	00161244	NVTheStripNightIS	
+ID	IMAD	0015E5DB	NVSewerNightLightISFX	
+ID	IMAD	0014847C	NVCaveExitNightEndISFX	
+ID	IMAD	0013F298	NVCaveExitNightStartISFX	
+ID	IMAD	00101CBE	NVWastelandNightISUPDATE	
+ID	IMAD	00101CBD	NVWastelandNightHazyIS	
+ID	IMAD	000E2C61	DLC03CitPitNightISFX	
+ID	IMAD	000CEE1B	NVWastelandNightIS	
+ID	IMAD	00092BCB	DLC01Pitt01NightISFX	
+ID	IMAD	0008CD8C	NightScopeISFX	
+ID	IMAD	0006A084	MegatonFalloutDecayNightISFX	
+ID	IMAD	0006CA4B	UrbanDeepInnerNightISFX	
+ID	IMAD	0006594E	UrbanNightISFX	
+ID	IMAD	0006594A	UrbanDeepNightISFX	
+ID	IMAD	0005A72C	WastelandDecayNightISFX	
+ID	IMAD	00054E20	WastelandEastOasisNightISFX	
+ID	IMAD	00054E13	WastelandMegatonNightISFX	
+ID	IMAD	0003DE83	SuburbanNightISFX	
+ID	IMAD	0003D436	WastelandEastNightISFX	
+ID	IMAD	0003920C	WastelandNorthNightISFX	
+ID	IMAD	000BC725	MegatonNukeNightISFX	
+ID	IMAD	00091890	WastelandNightISFX	
+ID	IMAD	0500C844	NVDLC01DefaultNightIS	
+ID	IMAD	0600F32A	NVDLC02TheNarrowsNightIS	
+ID	IMAD	06010BE4	NVDLC02ThreeMarysNightIS	
+ID	IMAD	06010E5C	NVDLC02ZionValleyNightIS	
+ID	IMAD	06010F55	NVDLC02EasternVirginNightIS	
+ID	IMAD	07015AD9	NVDLC03GhostNightvisionFadeOutISFX	
+ID	IMAD	07015AD7	NVDLC03GhostNightvisionISFX	
+ID	IMAD	0700E588	NVDLC03ForbiddenNightISFX	
+ID	IMAD	0700E582	NVDLC03BigMTNightISFX	
+ID	IMAD	0800D2AB	NVDLC04RedNightvisionFadeOutISFX	
+ID	IMAD	0800D2AA	NVDLC04RedNightvisionISFX	
+ID	IMAD	0800CF3B	NVDLC04HRNightISFX	
+ID	IMAD	0800CB8F	NVDLC04NukeTransNightISFX	
+ID	IMAD	0800CB89	NVDLC04NukedNightISFX	
+ID	IMAD	08008FF4	NVDLC04DivideNightIS	
+ID	IMAD	0800837D	NVDLC04LRNightISFX	
+ID	FACT	00168971	VRRCLegionAmbushFaction	
+ID	FACT	0015B6CD	vCaesarsLegionMilitaryCombatDialogueFaction	
+ID	FACT	00154418	vCaesarsLegionTheFortFaction	Caesar's Legion - The Fort
+ID	FACT	0014DA53	VHooverDamCaesarsLegionFaction	Hoover Dam Caesar's Legion Faction
+ID	FACT	001438BB	VCaesarsLegionHELIOSFaction	Caesar's Legion HELIOS Dialogue Faction
+ID	FACT	001425A8	vCaesarsLegionMilitaryOfficerDialogueFaction	Caesars Legion Military Dialogue Faction
+ID	FACT	001425A7	vCaesarsLegionExplorerDialogueFaction	
+ID	FACT	00140D4E	vCaesarsLegionVeteranDialogueFaction	Caesar's Legion Veteran Dialogue Faction
+ID	FACT	001400F9	CaesarsLegionTechMineFaction	Caesars Legion Techatticup Faction
+ID	FACT	0013FB67	vCaesarsLegionSlaveDialogueFaction	
+ID	FACT	0013ACAB	VCaesarsLegionCCoveExplorerFaction	Cottonwood Cove Explorers
+ID	FACT	00137BB7	vCaesarsLegionMilitaryDialogueFaction	Caesars Legion Military Dialogue Faction
+ID	FACT	00137324	VCaesarsLegionCCoveFaction	Caesar's Legion Faction
+ID	FACT	00134B6E	ArmorVCaesarsLegionFaction	Caesars Legion Armor Faction
+ID	FACT	00134B49	ArmorVCaesarsLegionFactionEnemy	Caesars Legion Armor Faction
+ID	FACT	00127037	VanGraffWarehouseLegionFaction	Van Graff Legion Warehouse Faction
+ID	FACT	0012677F	CaesarsLegionNelsonFaction	Caesars Legion Nelson Faction
+ID	FACT	001252C7	VCaesarsLegionSnifferFaction	Caesar's Legion Sniffer Faction
+ID	FACT	000EE68A	VCaesarsLegionFaction	Caesar's Legion Faction
+ID	FACT	0800DF0B	NVDLC04NukeLegionEnemyFaction	
+ID	FACT	001715C2	VNCRMessengerFaction	
+ID	FACT	0016A8A0	NCRFactionTechMineNV	New California Republic Techatticup Mine
+ID	FACT	00163BEC	VES08NCRDuadz	
+ID	FACT	0015FE9E	VEFR02NCRHitSquadFactionNV	NCR Hit Squad
+ID	FACT	0015F178	VThornCreatures	
+ID	FACT	0015B9FF	vNCRMilitaryCombatDialogueFaction	
+ID	FACT	0015A551	vNCREldoradoSubstationFaction	
+ID	FACT	00156FA1	NCRCFChavezGangerFaction	NCRCF Chavez Faction
+ID	FACT	001560E0	vHDNCREngineerDialogueFaction	
+ID	FACT	0014F2BF	VNCRBoobyTrapFaction	
+ID	FACT	0014F1A8	vNCRNelsonFaction	
+ID	FACT	0014EA1E	CrucifiedNCRFaction	Crucified NCR Faction
+ID	FACT	0014D1FC	vNCRMPDialogueFaction	
+ID	FACT	0013F8B8	vNCRMilitaryOfficerDialogueFaction	
+ID	FACT	0013F8B7	vNCRMilitaryRangerDialogueFaction	
+ID	FACT	0013F8B6	vNCRCivilianDialogueFaction	
+ID	FACT	0013F8B5	vNCRCivilianGamblerDialogueFaction	
+ID	FACT	0013F8B4	vNCRCivilianProspectorDialogueFaction	
+ID	FACT	0013F8B3	vNCRCivilianTouristDialogueFaction	
+ID	FACT	0013F8B2	vNCRCivilianBrokeDialogueFaction	
+ID	FACT	0013F8B1	vNCRCivilianSettlerDialogueFaction	
+ID	FACT	0013F8B0	vNCRCivilianSharecropperDialogueFaction	
+ID	FACT	0013F895	vNCRCFPowderGangerFaction	
+ID	FACT	0013B14E	VNCRWestDamTurretFaction	NCR West Dam Turret Faction
+ID	FACT	0013B14D	VNCREastDamTurretFaction	NCR East Dam Turret Faction
+ID	FACT	0013ABDA	vNCRMilitaryDialogueFaction	
+ID	FACT	0013ABD9	vNCRCivilianRefugeeDialogueFaction	
+ID	FACT	0013ABD8	vNCRMilitaryTrooperDialogueFaction	
+ID	FACT	00134B6C	ArmorNCRFactionNV	NCR Armor Faction
+ID	FACT	00134B47	ArmorNCRFactionNVEnemy	NCR Armor Faction
+ID	FACT	001295A4	VNCRForlornHopeFaction	
+ID	FACT	00129442	VNCRStreetMPFaction	Street MPs
+ID	FACT	00129373	FreesideNCRFaction	Freeside NCR Faction
+ID	FACT	001270A2	VanGraffWarehouseNCRFaction	Van Graff Warehouse NCR Faction
+ID	FACT	0012676F	VNCRSnifferFaction	NCR Sniffer Faction
+ID	FACT	0011C2C8	BoulderCityNCRFaction	Boulder City NCR Faction
+ID	FACT	0011A9F2	VNCRStreetFaction	General Street Faction
+ID	FACT	000FEA06	VNCRMcCarranPatrollerFaction	
+ID	FACT	000F2D7A	NCRAgent	New California Republic
+ID	FACT	000EB676	NCRCFScramblerGangerFaction	
+ID	FACT	000EB675	NCRCFEddieGangerFaction	
+ID	FACT	000E8D16	VickyVanceExNCRfaction	VickyVanceExNCRfactionref
+ID	FACT	000E5065	VNCRHeliosFaction	
+ID	FACT	000A46E7	NCRFactionNV	New California Republic
+ID	FACT	000A23C0	NCRObsolete	New California Republic
+ID	FACT	000D8039	VMS02NCRFaction	VMS02 NCR Faction
+ID	FACT	0008D395	NCRCFPowderGangerFaction	NCRCFPowderGangerFaction
+ID	FACT	0004BB91	MegatonCrimeFaction	Crime tracking faction for Megaton
+ID	FACT	0001FEFD	MegatonCratersideSupplyFaction	
+ID	FACT	0800DFEA	NVDLC04NukeNCREnemyFaction	

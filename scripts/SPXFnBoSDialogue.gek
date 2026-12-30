@@ -1,0 +1,47 @@
+scn SPXFnBoSDialogue
+; JIP dialogue handler (SetOnDialogTopicEventHandler, registered by SPXBoSTurnScript). Runs when one
+; of the quest's topics is spoken; the speaker is the calling reference. Skill-check topics carry a
+; success and a failure line, so the check is repeated here before acting.
+ref rTopic
+ref rDoor
+
+Begin Function {rTopic}
+	if rTopic == SPXBoSTopicEvidence || rTopic == SPXBoSTopicGaze
+		call SPXFnBoSRelocate
+	elseif rTopic == SPXBoSTopicSpeech
+		if player.GetAV Speech >= 65
+			call SPXFnBoSRelocate
+		endif
+	elseif rTopic == SPXBoSTopicPhrase
+		Bunker4Door.Unlock
+		let rDoor := GetFormFromMod "FalloutNV.esm" "0AD6BB"
+		rDoor.Unlock
+	elseif rTopic == SPXBoSTopicConfineRamos
+		call SPXFnBoSOfficer 2 2
+	elseif rTopic == SPXBoSTopicConfineSchuler
+		call SPXFnBoSOfficer 3 2
+	elseif rTopic == SPXBoSTopicConfineLorenzo
+		call SPXFnBoSOfficer 4 2
+	elseif rTopic == SPXBoSTopicConfineIbsen
+		call SPXFnBoSOfficer 5 2
+	elseif rTopic == SPXBoSTopicRamosOrders
+		if player.GetAV Speech >= 65
+			call SPXFnBoSOfficer 2 3
+		endif
+	elseif rTopic == SPXBoSTopicRamosInsignia
+		call SPXFnBoSOfficer 2 3
+	elseif rTopic == SPXBoSTopicSchulerSilence
+		call SPXFnBoSOfficer 3 3
+	elseif rTopic == SPXBoSTopicLorenzoRepair
+		if player.GetAV Repair >= 60
+			call SPXFnBoSOfficer 4 3
+		endif
+	elseif rTopic == SPXBoSTopicLorenzoParts
+		player.RemoveItem SPXPrewarParts 1
+		call SPXFnBoSOfficer 4 3
+	elseif rTopic == SPXBoSTopicIbsenLock
+		if player.GetAV Science >= 65
+			call SPXFnBoSOfficer 5 3
+		endif
+	endif
+End

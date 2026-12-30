@@ -1,0 +1,22 @@
+scn SPXDropsScript
+; Quest SPXDrops (start game enabled, runs every 5 s). Once the Speculator has emptied all four
+; dead-drops, Vox's Recall Dispatch is slipped into the player's pack (once).
+
+short bRecallSent
+short iLeft
+float fTimer
+
+Begin GameMode
+	if SPXMain.bSpeculator == 0 || bRecallSent
+		return
+	endif
+	set iLeft to SPXCache1REF.GetNumItems
+	set iLeft to iLeft + SPXCache2REF.GetNumItems
+	set iLeft to iLeft + SPXCache3REF.GetNumItems
+	set iLeft to iLeft + SPXCache4REF.GetNumItems
+	if iLeft == 0
+		AddNote SPXNoteRecall
+		MessageEx "A sealed dispatch has been slipped into your pack."
+		set bRecallSent to 1
+	endif
+End

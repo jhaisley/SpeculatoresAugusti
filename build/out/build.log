@@ -1,0 +1,765 @@
+build start, file SpeculatoresAugusti.esp
+new TXST SPXTexpugio [0B000800]
+new TXST SPXTexsilentium [0B000801]
+new TXST SPXTexsilentiummods [0B000802]
+new TXST SPXTexsilentiumscope [0B000803]
+new TXST SPXTexsilentiumclip [0B000804]
+new TXST SPXTexvenenum [0B000805]
+new TXST SPXTexcestus1st [0B000806]
+new TXST SPXTexcestus [0B000807]
+new TXST SPXTexcuirassbase [0B000808]
+new TXST SPXTexcuirassacc [0B000809]
+new TXST SPXTexcuirasscloak [0B00080A]
+new TXST SPXTexdusterjacket [0B00080B]
+new TXST SPXTexdusteroutfit [0B00080C]
+new TXST SPXTexdusterreconjacket [0B000E0A]
+new TXST SPXTexdusterreconoutfit [0B000E0B]
+new TXST SPXTextent [0B00080E]
+new TXST SPXTexvespercoat [0B00080F]
+new TXST SPXTexvesperhelmet [0B000810]
+new TXST SPXTexncrlocker [0B000E19]
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchDuster [0B000811]
+copy MGEF MS14SuitEffect -> SPXEffGrayMan [0B000D08]
+copy MGEF MS14SuitEffect -> SPXEffConcealedCarry [0B000D09]
+copy ARMO NVDLC04ArmorDusterCourier -> SPXArmorDuster [0B000812]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\NVDLC04\Armor\Ulysses\Ulysses_21.NIF
+  alt textures 2 on SPXArmorDuster Male\Biped Model\MODS (NVDLC04\Armor\Ulysses\Ulysses_21.NIF)
+  alt textures 1 on SPXArmorDuster Male\World Model\MO2S (NVDLC04\Armor\Ulysses\Ulysses_21_GO.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\NVDLC04\Armor\Ulysses\Ulysses_21_F.NIF
+  alt textures 2 on SPXArmorDuster Female\Biped Model\MO3S (NVDLC04\Armor\Ulysses\Ulysses_21_F.NIF)
+  alt textures 1 on SPXArmorDuster Female\World Model\MO4S (NVDLC04\Armor\Ulysses\Ulysses_21_GO.NIF)
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchCowl [0B000813]
+copy ARMO OutfitWastelandHat02 -> SPXArmorCowl [0B000814]
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchGoggles [0B000E06]
+copy MGEF MS14SuitEffect -> SPXEffHuntersSight [0B000E07]
+copy ARMO OutfitWastelandHat03 -> SPXArmorGoggles [0B000E08]
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchDusterRecon [0B000E0C]
+new FLST SPXBladeList [0B000E15]
+SPXEnchDusterRecon stealth field: IsSneaking, IsMoving, IsWeaponOut [10010000] GetEquipped SPXBladeList [FLST:0B000E15]
+copy ARMO NVDLC04ArmorDusterCourier -> SPXArmorDusterRecon [0B000E0D]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\NVDLC04\Armor\Ulysses\Ulysses_21.NIF
+  alt textures 2 on SPXArmorDusterRecon Male\Biped Model\MODS (NVDLC04\Armor\Ulysses\Ulysses_21.NIF)
+  alt textures 1 on SPXArmorDusterRecon Male\World Model\MO2S (NVDLC04\Armor\Ulysses\Ulysses_21_GO.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\NVDLC04\Armor\Ulysses\Ulysses_21_F.NIF
+  alt textures 2 on SPXArmorDusterRecon Female\Biped Model\MO3S (NVDLC04\Armor\Ulysses\Ulysses_21_F.NIF)
+  alt textures 1 on SPXArmorDusterRecon Female\World Model\MO4S (NVDLC04\Armor\Ulysses\Ulysses_21_GO.NIF)
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchGogglesRecon [0B000E0E]
+copy ARMO OutfitWastelandHat03 -> SPXArmorGogglesRecon [0B000E0F]
+new FLST SPXDusterList [0B000E10]
+new FLST SPXGogglesList [0B000E11]
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchCuirass [0B000815]
+copy ARMO ArmorNVCLPraetorian -> SPXArmorCuirass [0B000816]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\armor\legion\legionPretorian.NIF
+  alt textures 5 on SPXArmorCuirass Male\Biped Model\MODS (armor\legion\legionPretorian.NIF)
+  alt textures 1 on SPXArmorCuirass Male\World Model\MO2S (armor\legion\legionGO.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\armor\legion\legionPretorian_f.NIF
+  alt textures 5 on SPXArmorCuirass Female\Biped Model\MO3S (armor\legion\legionPretorian_f.NIF)
+copy ENCH NVDLC04ArmorDusterCourierOE -> SPXEnchRing [0B000817]
+copy ARMO HeadWrap01 -> SPXSignetRing [0B000818]
+copy AMMO Ammo308 -> SPXAmmo308Subsonic [0B000819]
+new AMEF SPXAmmoEffectSubsonicDamage [0B000DF7]
+AMEF SPXAmmoEffectSubsonicDamage: Damage Mod Multiply 0.900000
+ammo effects on SPXAmmo308Subsonic: 1 (was 1)
+new AMEF SPXAmmoEffectSubsonicCondition [0B000DF8]
+AMEF SPXAmmoEffectSubsonicCondition: Weapon Condition Mod Multiply 0.850000
+ammo effects on SPXAmmo308Subsonic: 2 (was 1)
+copy FLST AmmoList308 -> SPXAmmoList308 [0B00081A]
+copy WEAP WeapHuntingRifle -> SPXWeapSilentium [0B00081B]
+copy PROJ 308BulletProjectile -> SPXProj308Subsonic [0B000D0A]
+SPXProj308Subsonic flags 1010000001
+copy IMOD ModNVHuntingRifleExtMag -> SPXModSilentiumMag [0B00081C]
+copy IMOD ModNVHuntingRifleScope -> SPXModSilentiumScope [0B00081D]
+copy IMOD ModNVHuntingRifleCustomAction -> SPXModSilentiumCarbon [0B00081E]
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScope.nif
+  alt textures 5 on SPXWeapSilentium Model\MODS (weapons\2handrifle\huntingrifleScope.nif)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScope.nif
+  alt textures 5 on SPX1stWeapSilentium0 Model\MODS (weapons\2handrifle\huntingrifleScope.nif)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScopeExtMag.NIF
+  alt textures 5 on SPX1stWeapSilentium1 Model\MODS (weapons\2handrifle\huntingrifleScopeExtMag.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScope.nif
+  alt textures 5 on SPX1stWeapSilentium2 Model\MODS (weapons\2handrifle\huntingrifleScope.nif)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScopeExtMag.NIF
+  alt textures 5 on SPX1stWeapSilentium3 Model\MODS (weapons\2handrifle\huntingrifleScopeExtMag.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScopeCustAction.nif
+  alt textures 6 on SPX1stWeapSilentium4 Model\MODS (weapons\2handrifle\huntingrifleScopeCustAction.nif)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleAllMods.NIF
+  alt textures 6 on SPX1stWeapSilentium5 Model\MODS (weapons\2handrifle\huntingrifleAllMods.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleScopeCustAction.nif
+  alt textures 6 on SPX1stWeapSilentium6 Model\MODS (weapons\2handrifle\huntingrifleScopeCustAction.nif)
+  mesh from MO2: C:\Modlists\VNV\mods\YUP - Base Game and All DLC (hidden LOD)\meshes\weapons\2handrifle\huntingrifleAllMods.NIF
+  alt textures 6 on SPX1stWeapSilentium7 Model\MODS (weapons\2handrifle\huntingrifleAllMods.NIF)
+copy WEAP WeapKnifeCombat -> SPXWeapPugio [0B000827]
+  alt textures 1 on SPXWeapPugio Model\MODS (Weapons\1HandMelee\CombatKnife.NIF)
+  alt textures 1 on SPX1stWeapPugio0 Model\MODS (Weapons\1HandMelee\CombatKnife.NIF)
+copy WEAP WeapNVThrowingKnife -> SPXWeapVenenum [0B000829]
+  alt textures 1 on SPXWeapVenenum Model\MODS (weapons\1handgrenadethrow\Throwingknife.NIF)
+copy WEAP WeapSpikedKnuckles -> SPXWeapCestus [0B00082A]
+  alt textures 1 on SPXWeapCestus World Model\MO4S (Weapons\Hand2Hand\SpikedKnucklesWorldObject.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Weapons\Hand2Hand\SpikedKnuckles.NIF
+  alt textures 1 on SPXBiplWeapCestus0 Male\Biped Model\MODS (Weapons\Hand2Hand\SpikedKnuckles.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Weapons\Hand2Hand\SpikedKnucklesf.NIF
+  alt textures 1 on SPXBiplWeapCestus0 Female\Biped Model\MO3S (Weapons\Hand2Hand\SpikedKnucklesf.NIF)
+SPXBladeList: 74 entries, 19 explosives/detonators
+copy RCPE Recipe308 -> SPXRecipe308Subsonic [0B00082D]
+copy RCPE Recipe308HandLoad -> SPXRecipe308SubsonicBatch [0B00082E]
+copy RCPE Recipe308 -> SPXRecipe308SubsonicConvert [0B000E18]
+copy RCPE RecipeBreakdown308 -> SPXRecipe308SubsonicBreakdown [0B00082F]
+new FLST SPXGrayManReps [0B000D0B]
+SPXGrayManReps: 13 reputations
+carried compiled SCPT SPXMainScript [0B000830]
+carried compiled SCPT SPXDusterQuestScript [0B000831]
+carried compiled SCPT SPXDusterScript [0B000832]
+carried compiled SCPT SPXFnNonFactionGear [0B000833]
+carried compiled SCPT SPXFnMask [0B000834]
+carried compiled SCPT SPXFnDriftOne [0B000D0C]
+carried compiled SCPT SPXFnRepValue [0B000D0D]
+carried compiled SCPT SPXFnGrayDrift [0B000D0E]
+carried compiled SCPT SPXFnOnHit [0B000835]
+carried compiled SCPT SPXFnDogSynergy [0B000836]
+carried compiled SCPT SPXFnSignetTruce [0B000E16]
+copy MGEF IncreaseSkillSneak -> SPXMgefMarked [0B000837]
+copy SPEL CazadorPoison -> SPXSpellMarked [0B000838]
+copy SPEL CazadorPoison -> SPXSpellVenenum [0B000839]
+copy SPEL CazadorPoison -> SPXSpellNeurotoxin [0B00083A]
+copy MGEF IncreaseSpeedMult -> SPXMgefSlow [0B00083B]
+  Perception effect -> DamagePerception
+copy MESG VCGTutorialJump -> SPXMsgGuardDog [0B00083C]
+copy PERK Kamikaze -> SPXTraitSpeculator [0B00083D]
+copy PERK Ninja -> SPXPerkWeaponBonuses [0B00083E]
+subsonic crit entry: Calculate My Critical Hit Chance / Multiply Value 1.150000 if GetIsID SPXWeapSilentium "Silentium" [WEAP:0B00081B]
+copy PERK BetterCriticals -> SPXPerkShadowOfRome [0B00083F]
+copy PERK BetterCriticals -> SPXPerkInquisitorsGaze [0B000840]
+copy PERK BetterCriticals -> SPXPerkVenomousBlade [0B000841]
+copy PERK Ninja -> SPXPerkPrimus [0B000842]
+copy QUST VCG04 -> SPXMain [0B000843]
+copy QUST VCG04 -> SPXDusterQuest [0B000844]
+copy NOTE VCFHMandateNote -> SPXDossier1 [0B000C4E]
+copy NOTE VCFHMandateNote -> SPXDossier2 [0B000C4F]
+copy NOTE VCFHMandateNote -> SPXDossier2b [0B000C50]
+copy NOTE VCFHMandateNote -> SPXDossierAndy [0B000DEA]
+copy NOTE VCFHMandateNote -> SPXDossier3 [0B000C51]
+copy NOTE VCFHMandateNote -> SPXDossier4 [0B000C52]
+copy NOTE VCFHMandateNote -> SPXDossierBoyd [0B000DEB]
+copy NOTE VCFHMandateNote -> SPXDossierHsu [0B000DEC]
+copy NOTE VCFHMandateNote -> SPXDossierHanlon [0B000DED]
+copy NOTE VCFHMandateNote -> SPXDossierMoore [0B000DF3]
+copy NOTE VCFHMandateNote -> SPXDossier5 [0B000C53]
+copy NOTE VCFHMandateNote -> SPXNoteVesperJournal [0B000C54]
+copy NOTE VCFHMandateNote -> SPXNoteVesperJournal3 [0B000D13]
+copy NOTE VCFHMandateNote -> SPXNoteVesperJournal5 [0B000DFA]
+copy NOTE VCFHMandateNote -> SPXNoteVesperJournal4 [0B000D14]
+copy NOTE VCFHMandateNote -> SPXNoteVesperJournal6 [0B000DFB]
+copy NOTE VCFHMandateNote -> SPXDossier6 [0B000DE8]
+copy NOTE VCFHMandateNote -> SPXDossierOliver [0B000DF1]
+copy NOTE VCFHMandateNote -> SPXDossierGraham [0B000DF4]
+copy NOTE VCFHMandateNote -> SPXNoteReconCache [0B000E12]
+copy NOTE VCFHMandateNote -> SPXNoteDrop1 [0B000C55]
+copy NOTE VCFHMandateNote -> SPXNoteDrop2 [0B000C56]
+copy NOTE VCFHMandateNote -> SPXNoteDrop3 [0B000C57]
+copy NOTE VCFHMandateNote -> SPXNoteDrop4 [0B000C58]
+copy NOTE VCFHMandateNote -> SPXNoteReproach1 [0B000C59]
+copy NOTE VCFHMandateNote -> SPXNoteReproach2 [0B000C5A]
+copy NOTE VCFHMandateNote -> SPXNoteReproach3 [0B000C5B]
+copy NOTE VCFHMandateNote -> SPXNoteRecall [0B000C5C]
+copy NOTE VCFHMandateNote -> SPXNoteSealedOrders [0B000C5D]
+copy NOTE VCFHMandateNote -> SPXNoteDeliveryOrder [0B000C5E]
+copy MESG NVPoisonFailure -> SPXMsgIntro [0B000C5F]
+copy NOTE VCFHMandateNote -> SPXNoteVoxBoSBrief [0B000C8E]
+copy NOTE VCFHMandateNote -> SPXNoteSchulerFrame [0B000C8F]
+copy MESG NVPoisonFailure -> SPXMsgPoisonVial [0B000C90]
+copy NOTE VCFHMandateNote -> SPXNoteRamosLetters [0B000C91]
+copy NOTE VCFHMandateNote -> SPXNoteLorenzoRequisition [0B000C92]
+copy NOTE VCFHMandateNote -> SPXNoteIbsenLeak [0B000C93]
+copy MESG NVPoisonFailure -> SPXMsgConfinedRamos [0B000C94]
+copy MESG NVPoisonFailure -> SPXMsgConfinedSchuler [0B000C95]
+copy MESG NVPoisonFailure -> SPXMsgConfinedLorenzo [0B000C96]
+copy MESG NVPoisonFailure -> SPXMsgConfinedIbsen [0B000C97]
+copy RCCT CampfireRecipes -> SPXSatchelRecipes [0B000C60]
+copy RCPE RecipeHealingPowder -> SPXSatchelHealingPowder [0B000C61]
+copy RCPE RecipeAntivenom -> SPXSatchelAntivenom [0B000C62]
+copy RCPE RecipeBleakVenom -> SPXSatchelBleakVenom [0B000C63]
+copy RCPE RecipeSilverSting -> SPXSatchelSilverSting [0B000C64]
+copy RCPE RecipeMotherDarkness -> SPXSatchelMotherDarkness [0B000C65]
+copy RCPE RecipeTremble -> SPXSatchelTremble [0B000C66]
+copy RCPE RecipeWeaponRepairKit -> SPXSatchelRepairKit [0B000C67]
+copy ALCH NVRepairKit -> SPXFieldSatchel [0B000C68]
+carried compiled SCPT SPXSatchelScript [0B000C69]
+copy MGEF RepairKitEffect -> SPXMgefSatchel [0B000C6A]
+copy STAT CLSoldiersTent01 -> SPXTent [0B000C6B]
+  mesh from MO2: C:\Modlists\VNV\mods\Speculatores Augusti\meshes\spx\architecture\tent\spxtent.nif
+  alt textures 1 on SPXTent Model\MODS (spx\architecture\tent\spxtent.nif)
+copy CONT VLootFootlocker01Gen25 -> SPXCache1 [0B000C6C]
+  mesh from MO2: C:\Modlists\VNV\mods\MAC-10\meshes\Clutter\Footlocker\Footlocker01.NIF
+  alt textures 2 on SPXCache1 Model\MODS (Clutter\Footlocker\Footlocker01.NIF)
+copy CONT VLootFootlocker01Gen25 -> SPXCourierGrave [0B000C6D]
+placed SPXTentRef [0B000C71]
+placed SPXTentBedrollRef [0B000C72]
+placed SPXGraveBrush1 [0B000D0F]
+placed SPXGraveBrush2 [0B000D10]
+placed SPXGraveBrush3 [0B000D11]
+placed SPXGraveBrush4 [0B000D12]
+placed SPXCache1REF [0B000C74]
+placed SPXCourierGraveREF [0B000C75]
+placed SPXTentMarkerREF [0B000C76]
+carried compiled SCPT SPXStartScript [0B000C6F]
+copy QUST VCG04 -> SPXStart [0B000C70]
+copy CONT VLootFootlocker01Gen25 -> SPXCache2 [0B000C77]
+  mesh from MO2: C:\Modlists\VNV\mods\MAC-10\meshes\Clutter\Footlocker\Footlocker01.NIF
+  alt textures 2 on SPXCache2 Model\MODS (Clutter\Footlocker\Footlocker01.NIF)
+placed SPXCache2REF [0B000C78]
+copy CONT VLootFootlocker01Gen25 -> SPXCache3 [0B000C79]
+  mesh from MO2: C:\Modlists\VNV\mods\MAC-10\meshes\Clutter\Footlocker\Footlocker01.NIF
+  alt textures 2 on SPXCache3 Model\MODS (Clutter\Footlocker\Footlocker01.NIF)
+placed SPXCache3REF [0B000C7A]
+copy CONT VLootFootlocker01Gen25 -> SPXCache4 [0B000C7B]
+  mesh from MO2: C:\Modlists\VNV\mods\MAC-10\meshes\Clutter\Footlocker\Footlocker01.NIF
+  alt textures 2 on SPXCache4 Model\MODS (Clutter\Footlocker\Footlocker01.NIF)
+placed SPXCache4REF [0B000C7C]
+copy CONT VLootFootlocker01Gen25 -> SPXCacheRecon [0B000E13]
+  mesh from MO2: C:\Modlists\VNV\mods\MAC-10\meshes\Clutter\Footlocker\Footlocker01.NIF
+  alt textures 2 on SPXCacheRecon Model\MODS (Clutter\Footlocker\Footlocker01.NIF)
+placed SPXCacheReconREF [0B000E14]
+carried compiled SCPT SPXDropsScript [0B000C7D]
+copy QUST VCG04 -> SPXDrops [0B000C7E]
+copy MISC NCRDogtag -> SPXTrophyGhost [0B000C7F]
+copy MISC NCRDogtag -> SPXTrophyHayes [0B000C80]
+copy MISC Clipboard02 -> SPXTrophyHaggerty [0B000C81]
+copy MISC SSHQDeputyBadge -> SPXTrophyAndy [0B000C82]
+copy MISC NCRDogtag -> SPXTrophyGorobets [0B000C83]
+copy MISC Clipboard02 -> SPXTrophyPolatli [0B000C84]
+copy MISC SSHQDeputyBadge -> SPXTrophyKimball [0B000DE9]
+copy MISC Clipboard02 -> SPXTrophyBoyd [0B000DEE]
+copy MISC NCRDogtag -> SPXTrophyHsu [0B000DEF]
+copy MISC Clipboard02 -> SPXTrophyHanlon [0B000DF0]
+copy MISC NCRDogtag -> SPXTrophyOliver [0B000DF2]
+copy MISC Clipboard02 -> SPXTrophyMoore [0B000DF5]
+copy MISC Clipboard02 -> SPXTrophyGraham [0B000DF6]
+carried compiled SCPT SPXContractsDataScript [0B000C85]
+copy QUST VCG04 -> SPXContractsData [0B000C86]
+carried compiled SCPT SPXFnContractObjective [0B000C88]
+carried compiled SCPT SPXFnContractOffer [0B000C89]
+carried compiled SCPT SPXFnContractResolved [0B000C8A]
+carried compiled SCPT SPXFnContractPay [0B000C8B]
+carried compiled SCPT SPXFnContractTick [0B000C8C]
+carried compiled SCPT SPXContractsScript [0B000C8D]
+copy QUST VCG04 -> SPXContracts [0B000C87]
+new GLOB SPXBoSBuildCompleteDay [0B000C98]
+new GLOB SPXBoSLeadersTurned [0B000C99]
+new GLOB SPXBoSGuardSwapped [0B000C9A]
+new GLOB SPXBoSRamosState [0B000C9B]
+new GLOB SPXBoSSchulerState [0B000C9C]
+new GLOB SPXBoSLorenzoState [0B000C9D]
+new GLOB SPXBoSIbsenState [0B000C9E]
+new GLOB SPXBoSRamosPlanted [0B000CC9]
+new GLOB SPXBoSLorenzoPlanted [0B000CCA]
+new GLOB SPXBoSIbsenPlanted [0B000CCB]
+copy MISC SodaBottleEmpty01 -> SPXPropPoisonVial [0B000C9F]
+copy MISC DogTagNoteMisc -> SPXEvidenceSchuler [0B000CA0]
+copy MISC DogTagNoteMisc -> SPXEvidenceRamos [0B000CA1]
+copy MISC Clipboard02 -> SPXEvidenceLorenzo [0B000CA2]
+copy MISC MS03LibraryArchivesHolotape -> SPXEvidenceIbsen [0B000CA3]
+copy MISC SensorModule -> SPXPrewarParts [0B000CA4]
+new TXST SPXTexbosguardbody [0B000CA5]
+new TXST SPXTexbosguardhelmet [0B000CA6]
+copy ARMO ArmorPowerBrotherhoodOfSteelT45D -> SPXHonorGuardArmor [0B000CA7]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Armor\PowerArmor\PowerArmorComplete.NIF
+  alt textures 4 on SPXHonorGuardArmor Male\Biped Model\MODS (Armor\PowerArmor\PowerArmorComplete.NIF)
+  alt textures 1 on SPXHonorGuardArmor Male\World Model\MO2S (Armor\PowerArmor\PowerArmorGO.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Armor\PowerArmor\PowerArmorComplete.NIF
+  alt textures 4 on SPXHonorGuardArmor Female\Biped Model\MO3S (Armor\PowerArmor\PowerArmorComplete.NIF)
+  alt textures 1 on SPXHonorGuardArmor Female\World Model\MO4S (Armor\PowerArmor\PowerArmorGO.NIF)
+copy ARMO ArmorPowerT45dHelmet -> SPXHonorGuardHelmet [0B000CA8]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Armor\PowerArmor\Helmet.NIF
+  alt textures 1 on SPXHonorGuardHelmet Male\Biped Model\MODS (Armor\PowerArmor\Helmet.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\New Vegas Mesh Improvement Mod\meshes\Armor\PowerArmor\PowerArmorHelmetGO.NIF
+  alt textures 2 on SPXHonorGuardHelmet Male\World Model\MO2S (Armor\PowerArmor\PowerArmorHelmetGO.NIF)
+new TXST SPXTexboselderbody [0B000CA9]
+new TXST SPXTexboselderhelmet [0B000CAA]
+copy ARMO ArmorPowerBrotherhoodOfSteelT45D -> SPXElderHardinArmor [0B000CAB]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Armor\PowerArmor\PowerArmorComplete.NIF
+  alt textures 4 on SPXElderHardinArmor Male\Biped Model\MODS (Armor\PowerArmor\PowerArmorComplete.NIF)
+  alt textures 1 on SPXElderHardinArmor Male\World Model\MO2S (Armor\PowerArmor\PowerArmorGO.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Armor\PowerArmor\PowerArmorComplete.NIF
+  alt textures 4 on SPXElderHardinArmor Female\Biped Model\MO3S (Armor\PowerArmor\PowerArmorComplete.NIF)
+  alt textures 1 on SPXElderHardinArmor Female\World Model\MO4S (Armor\PowerArmor\PowerArmorGO.NIF)
+copy ARMO ArmorPowerT45dHelmet -> SPXElderHardinHelmet [0B000CAC]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\Armor\PowerArmor\Helmet.NIF
+  alt textures 1 on SPXElderHardinHelmet Male\Biped Model\MODS (Armor\PowerArmor\Helmet.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\New Vegas Mesh Improvement Mod\meshes\Armor\PowerArmor\PowerArmorHelmetGO.NIF
+  alt textures 2 on SPXElderHardinHelmet Male\World Model\MO2S (Armor\PowerArmor\PowerArmorHelmetGO.NIF)
+copy NPC_ HVBrotherhoodOfSteelPaladinTemplate -> SPXHonorGuard [0B000CAD]
+new LVLI SPXLvlHonorGuardWeapon [0B000DF9]
+LVLI SPXLvlHonorGuardWeapon entry:  (1 entries)
+LVLI SPXLvlHonorGuardWeapon entry:  (2 entries)
+copy NPC_ HVBrotherhoodOfSteelPaladinTemplate -> SPXBoSBuilder [0B000CAE]
+copy NPC_ EdgarHardin -> SPXHardinImpostor [0B000CAF]
+copy PACK DefaultSandboxLinkedMarker512NoSleepNoWanderNoChat -> SPXBoSHardinBunkerPackage [0B000CB0]
+placed SPXBoSDeskRef [0B000CB1]
+placed SPXBoSChairRef [0B000CB2]
+placed SPXBoSDeskMarkerREF [0B000CB3]
+copy CONT VLootFootlocker01Gen25 -> SPXBoSFootlocker [0B000CB4]
+placed SPXBoSFootlockerREF [0B000CB5]
+placed SPXHardinImpostorREF [0B000CB6]
+copy CONT VLootFootlocker01Gen25 -> SPXIbsenFootlocker [0B000CB7]
+placed SPXIbsenFootlockerREF [0B000CB8]
+placed SPXBoSBuildPhase1 [0B000CB9]
+placed SPXBoSBuildPhase2 [0B000CBA]
+placed SPXBoSBarricade01 [0B000CBB]
+placed SPXBoSBarricade02 [0B000CBC]
+placed SPXBoSSandbags01 [0B000CBD]
+placed SPXBoSGeneratorSound [0B000CBE]
+placed SPXBoSWorkLight [0B000CBF]
+placed SPXBoSBuilderRef01 [0B000CC0]
+placed SPXBoSBuilderRef02 [0B000CC1]
+copy TERM DefaultDeskTerminalUnlocked -> SPXBoSProcTerm [0B000CC2]
+copy QUST VCG04 -> SPXBoSTurn [0B000CC3]
+placed SPXBoSTermDeskRef [0B000CC4]
+placed SPXBoSProcTermRef [0B000CC5]
+placed SPXHonorGuard01 [0B000CC6]
+placed SPXHonorGuard02 [0B000CC7]
+placed SPXHonorGuard03 [0B000CC8]
+copy ARMO ArmorNVNCRRangerCombat -> SPXArmorVesperCoat [0B000D15]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\armor\combatranger\combatranger.NIF
+  alt textures 4 on SPXArmorVesperCoat Male\Biped Model\MODS (armor\combatranger\combatranger.NIF)
+  alt textures 1 on SPXArmorVesperCoat Male\World Model\MO2S (armor\combatranger\combatranger_go.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\armor\combatranger\combatranger_f.NIF
+  alt textures 4 on SPXArmorVesperCoat Female\Biped Model\MO3S (armor\combatranger\combatranger_f.NIF)
+  alt textures 1 on SPXArmorVesperCoat Female\World Model\MO4S (armor\combatranger\combatranger_go.NIF)
+copy ARMO HelmetNVNCRRangerCombat -> SPXArmorVesperHelmet [0B000D16]
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\armor\headgear\combatrangerhelmet\combatrangerhelmet.NIF
+  alt textures 1 on SPXArmorVesperHelmet Male\Biped Model\MODS (armor\headgear\combatrangerhelmet\combatrangerhelmet.NIF)
+  alt textures 1 on SPXArmorVesperHelmet Male\World Model\MO2S (armor\headgear\combatrangerhelmet\combatrangerhelmet_go.NIF)
+  mesh from MO2: C:\Modlists\VNV\mods\skinned mesh improvement mod\meshes\armor\headgear\combatrangerhelmet\combatrangerhelmet.NIF
+  alt textures 1 on SPXArmorVesperHelmet Female\Biped Model\MO3S (armor\headgear\combatrangerhelmet\combatrangerhelmet.NIF)
+  alt textures 1 on SPXArmorVesperHelmet Female\World Model\MO4S (armor\headgear\combatrangerhelmet\combatrangerhelmet_go.NIF)
+copy MISC NCRDogtag -> SPXTrophyVesper [0B000D17]
+carried compiled SCPT SPXVesperJournalScript [0B000D18]
+copy MISC Clipboard02 -> SPXVesperJournalItem [0B000D19]
+copy FACT PrimmResidentsFaction -> SPXVesperFaction [0B000ECC]
+new GLOB SPXVesperHostile [0B000ECD]
+new GLOB SPXNCRVesperChance [0B000ECE]
+copy NPC_ NCRRangerVeteranCF -> SPXVesper [0B000D1A]
+SPXVesper: template flags 03BE -> 003A
+SPXVesper factions: 6
+copy PACK DefaultSandboxCurrentLocation768NoSleepNoWander -> SPXVesperSandbox [0B000D1B]
+new GLOB SPXVesperActive [0B000D1C]
+new GLOB SPXVesperFightPending [0B000D1D]
+new GLOB SPXVesperFightDelay [0B000D1E]
+placed SPXVesperBravoREF [0B000D1F]
+placed SPXVesperDeltaREF [0B000D20]
+placed SPXVesperEchoREF [0B000D21]
+placed SPXVesperREF [0B000D22]
+placed SPXVesperMinesREF [0B000D23]
+placed SPXVesperMine01 [0B000D24]
+placed SPXVesperMine02 [0B000D25]
+placed SPXVesperBedrollRef [0B000DFC]
+SPXVesperBedrollRef owner: SPXVesper "Vesper" [NPC_:0B000D1A]
+copy PACK 188AlexanderSleepPackage -> SPXVesperSleep [0B000DFD]
+SPXVesperSleep: Sleep at SPXVesperBedrollRef [REFR:0B000DFC] (Places NVBedrollR "Bedroll" [FURN:001347CA] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 13,-18), 2:00 for 3 h
+carried compiled SCPT SPXFnVesperDialogue [0B000D26]
+carried compiled SCPT SPXVesperScript [0B000D27]
+copy QUST VCG04 -> SPXVesperQuest [0B000D28]
+new GLOB SPXSpeculator [0B000D33]
+new GLOB SPXNonFactionGear [0B000D34]
+new GLOB SPXIsNight [0B000D35]
+new GLOB SPXCleanCount [0B000D36]
+new GLOB SPXSloppyCount [0B000D37]
+new GLOB SPXHayesClean [0B000D38]
+new GLOB SPXGorobetsActive [0B000D39]
+new GLOB SPXVesperDead [0B000D3A]
+new GLOB SPXCarriesChems [0B000D3B]
+new GLOB SPXIronTin [0B000D3C]
+new GLOB SPXMonorailLegion [0B000D3D]
+new GLOB SPXCurtisInTower [0B000D3E]
+new GLOB SPXCurtisCovered [0B000D3F]
+new GLOB SPXCurtisCrowd [0B000D40]
+new GLOB SPXBennyStage [0B000D41]
+new GLOB SPXBennyAtFort [0B000D42]
+new GLOB SPXCaesarIntroDone [0B000D43]
+new GLOB SPXCaesarVaultPending [0B000D44]
+new GLOB SPXKimballDead [0B000D45]
+new GLOB SPXDocState [0B000D46]
+new GLOB SPXSunnyState [0B000D47]
+new GLOB SPXMetAurelius [0B000D48]
+new GLOB SPXMetLucius [0B000D49]
+new GLOB SPXMetCaesar [0B000D4A]
+new GLOB SPXMetCato [0B000D4B]
+new GLOB SPXMetNash [0B000D4C]
+new GLOB SPXMetRuby [0B000D4D]
+new GLOB SPXMetBeagle [0B000D4E]
+new GLOB SPXCatoArmorGiven [0B000D4F]
+new GLOB SPXCurtisRevealed [0B000D50]
+new GLOB SPXBennyRattled [0B000D51]
+new GLOB SPXBennyIntel [0B000D52]
+new GLOB SPXPrimmSpawnChance [0B000D53]
+new GLOB SPXPrimmSpawnCooldown [0B000D54]
+copy FACT PrimmResidentsFaction -> SPXPrimmLawlessFaction [0B000D55]
+copy NPC_ PowderGangerGunCM2 -> SPXPrimmThug [0B000D56]
+SPXPrimmThug: template flags 03BE -> 013A
+copy NPC_ NVMerchantMaleA -> SPXPrimmTrader [0B000D57]
+SPXPrimmTrader: template flags 031E -> 011E
+placed SPXPrimmCenterREF [0B000D58]
+placed SPXPrimmSpawnREF [0B000D59]
+placed SPXIronTinREF [0B000D5A]
+placed SPXPrimmTraderREF [0B000D5B]
+placed SPXPrimmSweptAshREF [0B000D5C]
+carried compiled SCPT SPXFnReactDialogue [0B000D5D]
+carried compiled SCPT SPXFnReactRegister [0B000D5E]
+carried compiled SCPT SPXFnReactVanilla [0B000D5F]
+carried compiled SCPT SPXReactScript [0B000D60]
+copy QUST VCG04 -> SPXReact [0B000D61]
+carried compiled SCPT SPXPrimmJusticeScript [0B000D62]
+copy QUST VCG04 -> SPXPrimmJustice [0B000D63]
+new GLOB SPXNCRHeat [0B000E1F]
+new GLOB SPXNCRHeatExtra [0B000E20]
+new GLOB SPXNCRPatrolChance [0B000E21]
+new GLOB SPXNCRPatrolCooldown [0B000E22]
+new GLOB SPXNCRPatrolForce [0B000ECF]
+new GLOB SPXNCRSquads [0B000ED0]
+new FLST SPXNCRPatrolPosts [0B000E23]
+new FLST SPXNCRPatrolPkgs [0B000E24]
+new FLST SPXNCRPatrolSpawns [0B000E25]
+placed SPXNCRPostMojaveOutpostREF [0B000E26]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToMojaveOutpost [0B000E27]
+SPXNCRPatrolToMojaveOutpost: Travel to SPXNCRPostMojaveOutpostREF [REFR:0B000E26] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at -21,-25) r 1024
+placed SPXNCRPostPrimmREF [0B000E28]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToPrimm [0B000E29]
+SPXNCRPatrolToPrimm: Travel to SPXNCRPostPrimmREF [REFR:0B000E28] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at -14,-13) r 1024
+placed SPXNCRPostRangerCharlieREF [0B000E2A]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToRangerCharlie [0B000E2B]
+SPXNCRPatrolToRangerCharlie: Travel to SPXNCRPostRangerCharlieREF [REFR:0B000E2A] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 1,-13) r 1024
+placed SPXNCRPostTradingPost188REF [0B000E2C]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToTradingPost188 [0B000E2D]
+SPXNCRPatrolToTradingPost188: Travel to SPXNCRPostTradingPost188REF [REFR:0B000E2C] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 7,7) r 1024
+placed SPXNCRPostBoulderCityREF [0B000E2E]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToBoulderCity [0B000E2F]
+SPXNCRPatrolToBoulderCity: Travel to SPXNCRPostBoulderCityREF [REFR:0B000E2E] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 12,5) r 1024
+placed SPXNCRPostHooverDamREF [0B000E30]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToHooverDam [0B000E31]
+SPXNCRPatrolToHooverDam: Travel to SPXNCRPostHooverDamREF [REFR:0B000E30] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 15,4) r 1024
+placed SPXNCRPostCampGolfREF [0B000E32]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToCampGolf [0B000E33]
+SPXNCRPatrolToCampGolf: Travel to SPXNCRPostCampGolfREF [REFR:0B000E32] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 7,15) r 1024
+placed SPXNCRPostCampMcCarranREF [0B000E34]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToCampMcCarran [0B000E35]
+SPXNCRPatrolToCampMcCarran: Travel to SPXNCRPostCampMcCarranREF [REFR:0B000E34] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at -5,18) r 1024
+placed SPXNCRPostSharecroppersREF [0B000E36]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToSharecroppers [0B000E37]
+SPXNCRPatrolToSharecroppers: Travel to SPXNCRPostSharecroppersREF [REFR:0B000E36] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at -3,20) r 1024
+placed SPXNCRPostForlornHopeREF [0B000E38]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToForlornHope [0B000E39]
+SPXNCRPatrolToForlornHope: Travel to SPXNCRPostForlornHopeREF [REFR:0B000E38] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 14,-3) r 1024
+placed SPXNCRPostRangerAlphaREF [0B000E3A]
+copy PACK VFactionSquadPackageNCRTravelLeaderToSpawnBox -> SPXNCRPatrolToRangerAlpha [0B000E3B]
+SPXNCRPatrolToRangerAlpha: Travel to SPXNCRPostRangerAlphaREF [REFR:0B000E3A] (Places XMarker [STAT:0000003B] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 11,10) r 1024
+placed SPXNCRPatrolSpawn001REF [0B000E3C]
+placed SPXNCRPatrolSpawn002REF [0B000E3D]
+placed SPXNCRPatrolSpawn003REF [0B000E3E]
+placed SPXNCRPatrolSpawn004REF [0B000E3F]
+placed SPXNCRPatrolSpawn005REF [0B000E40]
+placed SPXNCRPatrolSpawn006REF [0B000E41]
+placed SPXNCRPatrolSpawn007REF [0B000E42]
+placed SPXNCRPatrolSpawn008REF [0B000E43]
+placed SPXNCRPatrolSpawn009REF [0B000E44]
+placed SPXNCRPatrolSpawn010REF [0B000E45]
+placed SPXNCRPatrolSpawn011REF [0B000E46]
+placed SPXNCRPatrolSpawn012REF [0B000E47]
+placed SPXNCRPatrolSpawn013REF [0B000E48]
+placed SPXNCRPatrolSpawn014REF [0B000E49]
+placed SPXNCRPatrolSpawn015REF [0B000E4A]
+placed SPXNCRPatrolSpawn016REF [0B000E4B]
+placed SPXNCRPatrolSpawn017REF [0B000E4C]
+placed SPXNCRPatrolSpawn018REF [0B000E4D]
+placed SPXNCRPatrolSpawn019REF [0B000E4E]
+placed SPXNCRPatrolSpawn020REF [0B000E4F]
+placed SPXNCRPatrolSpawn021REF [0B000E50]
+placed SPXNCRPatrolSpawn022REF [0B000E51]
+placed SPXNCRPatrolSpawn023REF [0B000E52]
+placed SPXNCRPatrolSpawn024REF [0B000E53]
+placed SPXNCRPatrolSpawn025REF [0B000E54]
+placed SPXNCRPatrolSpawn026REF [0B000E55]
+placed SPXNCRPatrolSpawn027REF [0B000E56]
+placed SPXNCRPatrolSpawn028REF [0B000E57]
+placed SPXNCRPatrolSpawn029REF [0B000E58]
+placed SPXNCRPatrolSpawn030REF [0B000E59]
+placed SPXNCRPatrolSpawn031REF [0B000E5A]
+placed SPXNCRPatrolSpawn032REF [0B000E5B]
+placed SPXNCRPatrolSpawn033REF [0B000E5C]
+placed SPXNCRPatrolSpawn034REF [0B000E5D]
+placed SPXNCRPatrolSpawn035REF [0B000E5E]
+placed SPXNCRPatrolSpawn036REF [0B000E5F]
+placed SPXNCRPatrolSpawn037REF [0B000E60]
+placed SPXNCRPatrolSpawn038REF [0B000E61]
+placed SPXNCRPatrolSpawn039REF [0B000E62]
+placed SPXNCRPatrolSpawn040REF [0B000E63]
+placed SPXNCRPatrolSpawn041REF [0B000E64]
+placed SPXNCRPatrolSpawn042REF [0B000E65]
+placed SPXNCRPatrolSpawn043REF [0B000E66]
+placed SPXNCRPatrolSpawn044REF [0B000E67]
+placed SPXNCRPatrolSpawn045REF [0B000E68]
+placed SPXNCRPatrolSpawn046REF [0B000E69]
+placed SPXNCRPatrolSpawn047REF [0B000E6A]
+placed SPXNCRPatrolSpawn048REF [0B000E6B]
+placed SPXNCRPatrolSpawn049REF [0B000E6C]
+placed SPXNCRPatrolSpawn050REF [0B000E6D]
+placed SPXNCRPatrolSpawn051REF [0B000E6E]
+placed SPXNCRPatrolSpawn052REF [0B000E6F]
+placed SPXNCRPatrolSpawn053REF [0B000E70]
+placed SPXNCRPatrolSpawn054REF [0B000E71]
+placed SPXNCRPatrolSpawn055REF [0B000E72]
+placed SPXNCRPatrolSpawn056REF [0B000E73]
+placed SPXNCRPatrolSpawn057REF [0B000E74]
+placed SPXNCRPatrolSpawn058REF [0B000E75]
+placed SPXNCRPatrolSpawn059REF [0B000E76]
+placed SPXNCRPatrolSpawn060REF [0B000E77]
+placed SPXNCRPatrolSpawn061REF [0B000E78]
+placed SPXNCRPatrolSpawn062REF [0B000E79]
+placed SPXNCRPatrolSpawn063REF [0B000E7A]
+placed SPXNCRPatrolSpawn064REF [0B000E7B]
+placed SPXNCRPatrolSpawn065REF [0B000E7C]
+placed SPXNCRPatrolSpawn066REF [0B000E7D]
+placed SPXNCRPatrolSpawn067REF [0B000E7E]
+placed SPXNCRPatrolSpawn068REF [0B000E7F]
+placed SPXNCRPatrolSpawn069REF [0B000E80]
+placed SPXNCRPatrolSpawn070REF [0B000E81]
+placed SPXNCRPatrolSpawn071REF [0B000E82]
+placed SPXNCRPatrolSpawn072REF [0B000E83]
+placed SPXNCRPatrolSpawn073REF [0B000E84]
+placed SPXNCRPatrolSpawn074REF [0B000E85]
+placed SPXNCRPatrolSpawn075REF [0B000E86]
+placed SPXNCRPatrolSpawn076REF [0B000E87]
+placed SPXNCRPatrolSpawn077REF [0B000E88]
+placed SPXNCRPatrolSpawn078REF [0B000E89]
+placed SPXNCRPatrolSpawn079REF [0B000E8A]
+placed SPXNCRPatrolSpawn080REF [0B000E8B]
+placed SPXNCRPatrolSpawn081REF [0B000E8C]
+placed SPXNCRPatrolSpawn082REF [0B000E8D]
+placed SPXNCRPatrolSpawn083REF [0B000E8E]
+placed SPXNCRPatrolSpawn084REF [0B000E8F]
+placed SPXNCRPatrolSpawn085REF [0B000E90]
+placed SPXNCRPatrolSpawn086REF [0B000E91]
+placed SPXNCRPatrolSpawn087REF [0B000E92]
+placed SPXNCRPatrolSpawn088REF [0B000E93]
+placed SPXNCRPatrolSpawn089REF [0B000E94]
+placed SPXNCRPatrolSpawn090REF [0B000E95]
+placed SPXNCRPatrolSpawn091REF [0B000E96]
+placed SPXNCRPatrolSpawn092REF [0B000E97]
+placed SPXNCRPatrolSpawn093REF [0B000E98]
+placed SPXNCRPatrolSpawn094REF [0B000E99]
+placed SPXNCRPatrolSpawn095REF [0B000E9A]
+placed SPXNCRPatrolSpawn096REF [0B000E9B]
+placed SPXNCRPatrolSpawn097REF [0B000E9C]
+placed SPXNCRPatrolSpawn098REF [0B000E9D]
+placed SPXNCRPatrolSpawn099REF [0B000E9E]
+placed SPXNCRPatrolSpawn100REF [0B000E9F]
+placed SPXNCRPatrolSpawn101REF [0B000EA0]
+placed SPXNCRPatrolSpawn102REF [0B000EA1]
+placed SPXNCRPatrolSpawn103REF [0B000EA2]
+placed SPXNCRPatrolSpawn104REF [0B000EA3]
+placed SPXNCRPatrolSpawn105REF [0B000EA4]
+placed SPXNCRPatrolSpawn106REF [0B000EA5]
+placed SPXNCRPatrolSpawn107REF [0B000EA6]
+placed SPXNCRPatrolSpawn108REF [0B000EA7]
+placed SPXNCRPatrolSpawn109REF [0B000EA8]
+placed SPXNCRPatrolSpawn110REF [0B000EA9]
+placed SPXNCRPatrolSpawn111REF [0B000EAA]
+placed SPXNCRPatrolSpawn112REF [0B000EAB]
+placed SPXNCRPatrolSpawn113REF [0B000EAC]
+placed SPXNCRPatrolSpawn114REF [0B000EAD]
+placed SPXNCRPatrolSpawn115REF [0B000EAE]
+placed SPXNCRPatrolSpawn116REF [0B000EAF]
+placed SPXNCRPatrolSpawn117REF [0B000EB0]
+placed SPXNCRPatrolSpawn118REF [0B000EB1]
+placed SPXNCRPatrolSpawn119REF [0B000EB2]
+placed SPXNCRPatrolSpawn120REF [0B000EB3]
+placed SPXNCRPatrolSpawn121REF [0B000EB4]
+placed SPXNCRPatrolSpawn122REF [0B000EB5]
+placed SPXNCRPatrolSpawn123REF [0B000EB6]
+placed SPXNCRPatrolSpawn124REF [0B000EB7]
+placed SPXNCRPatrolSpawn125REF [0B000EB8]
+placed SPXNCRPatrolSpawn126REF [0B000EB9]
+placed SPXNCRPatrolSpawn127REF [0B000EBA]
+placed SPXNCRPatrolSpawn128REF [0B000EBB]
+placed SPXNCRPatrolSpawn129REF [0B000EBC]
+placed SPXNCRPatrolSpawn130REF [0B000EBD]
+placed SPXNCRPatrolSpawn131REF [0B000EBE]
+placed SPXNCRPatrolSpawn132REF [0B000EBF]
+placed SPXNCRPatrolSpawn133REF [0B000EC0]
+placed SPXNCRPatrolSpawn134REF [0B000EC1]
+placed SPXNCRPatrolSpawn135REF [0B000EC2]
+placed SPXNCRPatrolSpawn136REF [0B000EC3]
+placed SPXNCRPatrolSpawn137REF [0B000EC4]
+placed SPXNCRPatrolSpawn138REF [0B000EC5]
+placed SPXNCRPatrolSpawn139REF [0B000EC6]
+placed SPXNCRPatrolSpawn140REF [0B000EC7]
+placed SPXNCRPatrolSpawn141REF [0B000EC8]
+NCR patrols: 11 posts, 141 spawn spots
+copy PACK DefaultSandboxCurrentLocation768NoSleepNoWander -> SPXNCRPatrolRest [0B000EC9]
+carried compiled SCPT SPXNCRPatrolScript [0B000ECA]
+copy QUST VCG04 -> SPXNCRPatrol [0B000ECB]
+new DIAL SPXBoSTopicThreat [0B000CCC]
+first INFO layout (SPXBoSHardinThreat):
+    Topic = SPXBoSTopicThreat "About Taggart's death. You should see what I found." [DIAL:0B000CCC]
+    Record Header = 
+      Signature = INFO
+      Data Size = 78
+      Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      FormID = [INFO:0B000CCD] (''Taggart's death has the whole bunker whispering. If you know something, out with it.'' in SPXBoSTopicThreat "About Taggart's death. You should see what I found." [DIAL:0B000CCC] in SPXBoSTurn "Vox in Ferro" [QUST:0B000CC3])
+      Version Control Info 1 = 00 00 00 00
+      Form Version = 15
+      Version Control Info 2 = 00 00
+    DATA - Data = 
+      Type = Topic
+      Next Speaker = Target
+      Flags 1 = 0000000000000000000000000000000000000000000000000000000000000000
+      Flags 2 = 0000000000000000000000000000000000000000000000000000000000000000
+    QSTI - Quest = SPXBoSTurn "Vox in Ferro" [QUST:0B000CC3]
+    Responses = 
+      Response = 
+        TRDT - Response Data = 
+          Voice Filename = 
+          Emotion Type = Neutral
+          Emotion Value = 0
+          Unused = 00 00 00 00
+          Response Number = 1
+          Unused = 00 00 00
+          Sound = NULL - Null Reference [00000000]
+          Use Emotion Animation = False
+          Unused = 00 00 00
+        NAM1 - Response Text = Taggart's death has the whole bunker whispering. If you know something, out with it.
+        NAM2 - Script Notes = 
+    Conditions = 
+      CTDA - Condition = 
+        Type = 10000000
+        Unused = 00 00 00
+        Comparison Value = 1.000000
+        Function = GetIsID
+        Unused = 00 00
+        Parameter #1 = EdgarHardin "Head Paladin Hardin" [NPC_:000E2F85]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+      CTDA - Condition = 
+        Type = 10000000
+        Unused = 00 00 00
+        Comparison Value = 30.000000
+        Function = GetStage
+        Unused = 00 00
+        Parameter #1 = SPXBoSTurn "Vox in Ferro" [QUST:0B000CC3]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+    Script (Begin) = 
+      Embedded Script = 
+        SCHR - Basic Script Data = 
+          Unused = 00 00 00 00
+          RefCount = 0
+          CompiledSize = 0
+          VariableCount = 0
+          Type = Object
+          Flags = 1
+    Script (End) = 
+      NEXT - Marker = 
+      Embedded Script = 
+        SCHR - Basic Script Data = 
+          Unused = 00 00 00 00
+          RefCount = 0
+          CompiledSize = 0
+          VariableCount = 0
+          Type = Object
+          Flags = 1
+    RNAM - Prompt = About Taggart's death. You should see what I found.
+new DIAL SPXBoSTopicEvidence [0B000CCE]
+new DIAL SPXBoSTopicSpeech [0B000CD0]
+new DIAL SPXBoSTopicGaze [0B000CD3]
+new DIAL SPXBoSTopicPhrase [0B000CDB]
+new DIAL SPXBoSTopicOfficers [0B000CDE]
+new DIAL SPXBoSTopicConfineRamos [0B000CE0]
+new DIAL SPXBoSTopicConfineSchuler [0B000CE2]
+new DIAL SPXBoSTopicConfineLorenzo [0B000CE4]
+new DIAL SPXBoSTopicConfineIbsen [0B000CE6]
+new DIAL SPXBoSTopicValley [0B000CE8]
+new DIAL SPXBoSTopicRamosOrders [0B000CEA]
+new DIAL SPXBoSTopicRamosInsignia [0B000CED]
+new DIAL SPXBoSTopicSchulerOffer [0B000CEF]
+new DIAL SPXBoSTopicSchulerSilence [0B000CF1]
+new DIAL SPXBoSTopicLorenzoRepair [0B000CF3]
+new DIAL SPXBoSTopicLorenzoParts [0B000CF6]
+new DIAL SPXBoSTopicIbsenLock [0B000CF8]
+new DIAL SPXVesperCalm [0B000D2A]
+new DIAL SPXVesperGaze [0B000D2B]
+new DIAL SPXVesperRing [0B000D2C]
+new DIAL SPXVesperBluff [0B000D2D]
+new DIAL SPXDocChoiceMedicine [0B000D65]
+new DIAL SPXDocChoiceSpeech [0B000D66]
+new DIAL SPXDocChoiceGaze [0B000D67]
+new DIAL SPXDocChoiceDismiss [0B000D68]
+new DIAL SPXSunnyChoiceSurvival [0B000D6B]
+new DIAL SPXSunnyChoiceSneak [0B000D6C]
+new DIAL SPXSunnyChoiceLie [0B000D6D]
+new DIAL SPXCaesarChip [0B000D7B]
+new DIAL SPXCaesarSwap [0B000D7C]
+new DIAL SPXCaesarBennyIntel [0B000D7D]
+new DIAL SPXCaesarDeeds [0B000D7E]
+new DIAL SPXCaesarNextOrders [0B000D83]
+new DIAL SPXCatoSchedule [0B000D85]
+new DIAL SPXCatoVesper [0B000D86]
+new DIAL SPXCatoSabotage [0B000D87]
+new DIAL SPXCurtisRing [0B000D8B]
+new DIAL SPXCurtisSchedule [0B000D8C]
+new DIAL SPXCurtisGorobets [0B000D8D]
+new DIAL SPXCurtisDismiss [0B000D8E]
+new DIAL SPXCurtisTowerRing [0B000D8F]
+new DIAL SPXCurtisHold [0B000D91]
+new DIAL SPXCurtisFrame [0B000D92]
+new DIAL SPXBennyFloorSpeech [0B000D96]
+new DIAL SPXBennyFloorTruth [0B000D97]
+new DIAL SPXBennyFloorRing [0B000D98]
+new DIAL SPXBennySuiteGaze [0B000D9A]
+new DIAL SPXBennySuiteLeverage [0B000D9B]
+new DIAL SPXBennySuiteBluff [0B000D9C]
+new DIAL SPXBennyEndExecute [0B000D9D]
+new DIAL SPXBennyEndRun [0B000D9E]
+new DIAL SPXBennyEndInterrogate [0B000D9F]
+new DIAL SPXSlimBoot [0B000DA0]
+new DIAL SPXSlimTopicHow [0B000DA7]
+new DIAL SPXSlimTopicWhy [0B000DA8]
+new DIAL SPXSlimTopicSuspicious [0B000DA9]
+new DIAL SPXSlimKill [0B000DAC]
+new DIAL SPXNashBetter [0B000DAE]
+new DIAL SPXNashTroopers [0B000DAF]
+new DIAL SPXNashHayes [0B000DB0]
+new DIAL SPXNashRoute [0B000DB1]
+HideAfterIronTin: 10 vanilla Primm Slim lines conditioned
+carried compiled SCPT SPXBoSDataScript [0B000D00]
+copy QUST VCG04 -> SPXBoSData [0B000D01]
+carried compiled SCPT SPXFnBoSOfficer [0B000D02]
+carried compiled SCPT SPXFnBoSJudge [0B000D03]
+carried compiled SCPT SPXFnBoSRelocate [0B000D04]
+carried compiled SCPT SPXFnBoSDialogue [0B000D05]
+carried compiled SCPT SPXFnBoSSwapGuard [0B000D06]
+carried compiled SCPT SPXBoSTurnScript [0B000D07]
+new GLOB SPXTestKitOpen [0B000E05]
+new SCPT SPXFnTestKitText [0B000ED1]
+NEEDS COMPILE SPXFnTestKitText
+new SCPT SPXFnTestKitOffer [0B000ED2]
+NEEDS COMPILE SPXFnTestKitOffer
+new SCPT SPXTestKitMenuScript [0B000E03]
+NEEDS COMPILE SPXTestKitMenuScript
+copy QUST VCG04 -> SPXTestMenu [0B000DFF]
+new SCPT SPXTestKitScript [0B000E04]
+NEEDS COMPILE SPXTestKitScript
+copy SPEL CazadorPoison -> SPXSpellTestTurbo [0B000E09]
+copy MGEF RepairKitEffect -> SPXMgefTestKit [0B000E01]
+copy ALCH NVRepairKit -> SPXTestKit [0B000E02]
+copy TERM P04CompanionFireTerminal -> SPXTKMain [0B000ED3]
+copy TERM P04CompanionFireTerminal -> SPXTKKills [0B000ED4]
+copy TERM P04CompanionFireTerminal -> SPXTKScenarios [0B000ED5]
+copy TERM P04CompanionFireTerminal -> SPXTKVesper [0B000ED6]
+copy TERM P04CompanionFireTerminal -> SPXTKContracts [0B000ED7]
+copy TERM P04CompanionFireTerminal -> SPXTKGear [0B000ED8]
+copy TERM P04CompanionFireTerminal -> SPXTKWorld [0B000ED9]
+copy TERM P04CompanionFireTerminal -> SPXTKPlayer [0B000EDA]
+copy TERM P04CompanionFireTerminal -> SPXTKPatrols [0B000EDB]
+placed SPXTKTermREF [0B000EDC]
+build end, errors=0

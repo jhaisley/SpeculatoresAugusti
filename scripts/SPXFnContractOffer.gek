@@ -1,0 +1,59 @@
+scn SPXFnContractOffer
+; UDF: offer contract iKey. Hands over its dossier, plants the trophy on the target and shows the
+; objective. A target that is already dead is judged at once on the current record.
+short iKey
+ref rTarget
+
+Begin Function {iKey}
+	let rTarget := SPXContractsData.aRef[iKey]
+	let SPXContractsData.aState[iKey] := 1
+	if iKey == 0
+		AddNote SPXDossier1
+		rTarget.AddItem SPXTrophyGhost 1 1
+	elseif iKey == 1
+		AddNote SPXDossier2
+		rTarget.AddItem SPXTrophyHayes 1 1
+	elseif iKey == 2
+		AddNote SPXDossier2b
+		rTarget.AddItem SPXTrophyHaggerty 1 1
+	elseif iKey == 3
+		AddNote SPXDossierAndy
+		rTarget.AddItem SPXTrophyAndy 1 1
+	elseif iKey == 4
+		AddNote SPXDossier3
+		rTarget.AddItem SPXTrophyGorobets 1 1
+	elseif iKey == 5
+		AddNote SPXDossier4
+		rTarget.AddItem SPXTrophyPolatli 1 1
+	elseif iKey == 6
+		AddNote SPXDossier5
+		set SPXVesperActive to 1   ; SPXVesperScript puts her on the station circuit (she carries her tag)
+	elseif iKey == 7
+		AddNote SPXDossier6
+		rTarget.AddItem SPXTrophyKimball 1 1
+	elseif iKey == 8
+		AddNote SPXDossierBoyd
+		rTarget.AddItem SPXTrophyBoyd 1 1
+	elseif iKey == 9
+		AddNote SPXDossierHsu
+		rTarget.AddItem SPXTrophyHsu 1 1
+	elseif iKey == 10
+		AddNote SPXDossierHanlon
+		rTarget.AddItem SPXTrophyHanlon 1 1
+	elseif iKey == 11
+		AddNote SPXDossierOliver
+		rTarget.AddItem SPXTrophyOliver 1 1
+	elseif iKey == 12
+		AddNote SPXDossierMoore
+		rTarget.AddItem SPXTrophyMoore 1 1
+	elseif iKey == 13
+		AddNote SPXDossierGraham
+		rTarget.AddItem SPXTrophyGraham 1 1
+	endif
+	call SPXFnContractObjective iKey 0
+	if rTarget.GetDead
+		let SPXContractsData.aKillTime[iKey] := SPXContractsData.fNow
+		let SPXContractsData.aInfamyBefore[iKey] := SPXContractsData.fInfamyPrev
+		let SPXContractsData.aState[iKey] := 2
+	endif
+End

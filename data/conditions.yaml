@@ -1,0 +1,20 @@
+# Symbolic dialogue/script conditions -> GECK condition functions.
+# Build maps these to CTDA entries. Quest/variable names are this mod's; vanilla refs verified in xEdit.
+RingWorn:      {func: GetEquipped, param: SPXSignetRing, run_on: Player, value: 1}
+RingCarried:   {func: GetItemCount, param: SPXSignetRing, run_on: Player, op: ">=", value: 1}
+CuirassWorn:   {func: GetEquipped, param: SPXArmorCuirass, run_on: Player, value: 1}
+DusterWorn:    {func: GetEquipped, param: SPXArmorDuster, run_on: Player, value: 1}
+NonLegionGear: {func: GetQuestVariable, param: "SPXMain.bNonFactionGear", value: 1}
+SpeculatorStart: {func: GetQuestVariable, param: "SPXMain.bSpeculator", value: 1}
+IronTin:       {func: GetQuestVariable, param: "SPXPrimm.bIronTin", value: 1}
+HayesClean:    {func: GetQuestVariable, param: "SPXContracts.iHayes", value: 2}   # 0 open, 1 sloppy, 2 clean
+GorobetsDone:  {func: GetQuestVariable, param: "SPXContracts.iGorobets", op: ">=", value: 1}
+VesperDead:    {func: GetQuestVariable, param: "SPXContracts.iVesper", op: ">=", value: 1}
+CleanCount3:   {func: GetQuestVariable, param: "SPXContracts.iCleanCount", op: ">=", value: 3}
+SloppyCount3:  {func: GetQuestVariable, param: "SPXContracts.iSloppyCount", op: ">=", value: 3}
+MonorailLegion: {func: GetQuestVariable, param: "SPXContracts.bMonorailClean", value: 1}
+BennyInterrogated: {func: GetQuestVariable, param: "SPXMain.bBennyIntel", value: 1}
+BennyAtFort:   {func: GetQuestVariable, param: "SPXMain.bBennyFort", value: 1}
+HasInquisitor: {func: HasPerk, param: SPXPerkInquisitorsGaze, run_on: Player, value: 1}
+Day:           {func: GetCurrentTime, op: ">=", value: 6, and: {func: GetCurrentTime, op: "<", value: 20}}
+Night:         {func: GetCurrentTime, op: ">=", value: 20, or: {func: GetCurrentTime, op: "<", value: 6}}

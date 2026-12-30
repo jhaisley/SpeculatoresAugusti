@@ -1,0 +1,136 @@
+scn SPXFnContractPay
+; UDF: close contract iKey. Clean: full pay in Denarii/Aurei, the bonus (in a dead-drop or the
+; player's pack) and a little Legion fame. Sloppy: half pay, no bonus, and Vox's next reproach note.
+; Kimball (7) closed clean grants Primus Speculator when at least 6 earlier contracts were clean and
+; fewer than 3 were botched (Vox's third reproach forfeits it); otherwise a cash bonus instead.
+; Oliver (11) is a battle contract: killed at all is clean, allowed to retreat is loud.
+short iKey
+short bClean
+short iDenarii
+short iAurei
+short iPrior
+
+Begin Function {iKey, bClean}
+	set iDenarii to 0
+	set iAurei to 0
+	if iKey == 0
+		set iDenarii to 50
+	elseif iKey == 1
+		set iDenarii to 75
+	elseif iKey == 2
+		set iDenarii to 100
+	elseif iKey == 3
+		set iDenarii to 125
+	elseif iKey == 4
+		set iDenarii to 100
+		set iAurei to 2
+	elseif iKey == 5
+		set iDenarii to 100
+		set iAurei to 3
+	elseif iKey == 6
+		set iDenarii to 150
+		set iAurei to 4
+	elseif iKey == 7
+		set iAurei to 10
+	elseif iKey == 8
+		set iDenarii to 125
+		set iAurei to 2
+	elseif iKey == 9
+		set iDenarii to 100
+		set iAurei to 4
+	elseif iKey == 10
+		set iDenarii to 125
+		set iAurei to 3
+	elseif iKey == 11
+		set iDenarii to 150
+		set iAurei to 5
+	elseif iKey == 12
+		set iDenarii to 150
+		set iAurei to 5
+	elseif iKey == 13
+		set iDenarii to 100
+		set iAurei to 3
+	endif
+
+	if bClean
+		let SPXContractsData.aState[iKey] := 3
+		set SPXContractsData.iClean to SPXContractsData.iClean + 1
+		; the third clean contract earns the recon gear: Vox points the way to the Quarry Junction cache
+		if SPXContractsData.iClean >= 3 && SPXCacheReconREF.GetDisabled
+			SPXCacheReconREF.Enable
+			AddNote SPXNoteReconCache
+			ShowMap QuarryJunctionMapMarker
+			MessageEx "A sealed note has been slipped into your pack: Vox has left something for you at Quarry Junction."
+		endif
+		AddReputation RepNVCaesarsLegion 1 1
+		if iKey == 0
+			SPXCache3REF.AddItem SPXAmmo308Subsonic 15 1
+			SPXCache3REF.AddItem NVHealingPowder 2 1
+		elseif iKey == 1
+			player.AddItem SPXWeapVenenum 2 1
+		elseif iKey == 2
+			SPXCache2REF.AddItem Lead 20 1
+			SPXCache2REF.AddItem PowderRifle 10 1
+			SPXCache2REF.AddItem PrimerLargeRifle 10 1
+		elseif iKey == 3
+			player.AddItem StealthBoy 1 1
+			player.AddItem SPXAmmo308Subsonic 10 1
+		elseif iKey == 4
+			SPXCache4REF.AddItem SPXAmmo308Subsonic 25 1
+			SPXCache4REF.AddItem CazadorPoisonGland 1 1
+		elseif iKey == 5
+			player.AddItem SPXWeapVenenum 3 1
+			player.AddItem NVBitterDrink 2 1
+			player.AddItem ArmorNVNCRTrooper 1 1
+		elseif iKey == 6
+			; First Strike: she never saw you coming
+			player.AddItem SPXAmmo308Subsonic 20 1
+			player.AddItem StealthBoy 2 1
+		elseif iKey == 7
+			set iPrior to SPXContractsData.iClean - 1
+			if iPrior >= 6 && SPXContractsData.iBotched < 3
+				player.AddPerk SPXPerkPrimus
+				set SPXContractsData.fPrimusDay to GameDaysPassed + 3
+				MessageBoxEx "PRIMUS SPECULATOR%r%rThe Republic's president is dead and no one saw the hand. Vox writes a single line: the Legion will know your ring on sight, and your tent will never go empty again."
+			else
+				set iDenarii to 200
+			endif
+		elseif iKey == 8
+			; The Hound Hunted
+			player.AddItem StealthBoy 2 1
+		elseif iKey == 9
+			; Changing of the Guard
+			player.AddItem SPXWeapVenenum 3 1
+			player.AddItem SPXAmmo308Subsonic 15 1
+		elseif iKey == 10
+			; The Last Report
+			SPXCache1REF.AddItem SPXAmmo308Subsonic 25 1
+			SPXCache1REF.AddItem NVHealingPowder 3 1
+		elseif iKey == 12
+			; The Last Briefing
+			player.AddItem StealthBoy 2 1
+			player.AddItem SPXWeapVenenum 2 1
+		endif
+		MessageEx "Contract closed clean. Vox's courier has paid in full."
+	else
+		let SPXContractsData.aState[iKey] := 4
+		set iDenarii to iDenarii / 2
+		set iAurei to iAurei / 2
+		set SPXContractsData.iBotched to SPXContractsData.iBotched + 1
+		if SPXContractsData.iBotched == 1
+			AddNote SPXNoteReproach1
+		elseif SPXContractsData.iBotched == 2
+			AddNote SPXNoteReproach2
+		elseif SPXContractsData.iBotched == 3
+			AddNote SPXNoteReproach3
+		endif
+		MessageEx "Contract closed loud. The courier paid half and left a note from Vox."
+	endif
+	if iDenarii > 0
+		player.AddItem LegionMoney1 iDenarii 1
+	endif
+	if iAurei > 0
+		player.AddItem LegionMoney25 iAurei 1
+	endif
+	call SPXFnContractObjective iKey 1
+End

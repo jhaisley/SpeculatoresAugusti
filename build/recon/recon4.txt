@@ -1,0 +1,484 @@
+EP	Modify Attack Speed | Multiply Value	CauselessRebel	2
+EP	Modify Damage Threshold (defender) | Add Value	BondsOfSteel	3
+EP	[Ability] | 	CalmHeartPerk	
+EP	Adjust Explosion Radius | Multiply Value	SplashDamage	2
+EP	Action Point Cost | Multiply Value	PlasmaSpaz	2
+EP	Calculate My Critical Hit Damage | Multiply Value	TheProfessional	3
+EP	Modify Chance for Ammo Item | Multiply Value	HandLoader	2
+EP	Has Jury Rigging | Set Value	JuryRigging	1
+EP	Modify Damage Threshold (attacker) | Subtract Value	ShotgunSurgeon	3
+EP	Calculate Weapon Damage | Multiply Value	LaserCommander	3
+EP	Calculate My Critical Hit Chance | Add Value	LaserCommander	3
+EP	[Quest + Stage] | 	FerociousLoyalty	
+TRAIT	00164ED1	LooseCannon	Loose Cannon
+EP	Modify Throwing Velocity | Multiply Value	LooseCannon	2
+EP	VATS HelperChance | Multiply Value	VATSHelperChallengePerk	1
+EP	Activate | Add Activate Choice	CannibalChallengePerk	2
+EP	Modify Positive Chem Duration | Multiply Value	ChemChallengePerk	1
+EP	Adjust Limb Damage | Multiply Value	SelfLimbDamageChallengePerk	3
+EP	Modify Item Damage | Multiply Value	FullMaintenance	1
+EP	Has Improved Item Detection | Set Value	SearchAndMark	1
+EP	Has Improved Detection | Set Value	EnhancedSensors	1
+EP	Has Improved Spotting | Set Value	Spotting	1
+EP	Modify Recovered Health | Multiply Value	BetterHealing	1
+EP	Has Unarmed Counter Attack | Set Value	ScribeCounter	1
+EP	Has Unarmed Forward Power Attack | Set Value	LegionAssault	1
+EP	Has Unarmed Back Power Attack | Set Value	RangerTakedown	1
+EP	Has Unarmed Left Power Attack | Set Value	KhanTrick	1
+EP	Has Unarmed Right Power Attack | Set Value	KhanTrick	1
+EP	Knockdown Chance | Set Value	SuperSlam	2
+EP	Modify Aiming Move Speed | Multiply Value	RunNGun	2
+EP	Modify Light Items | Set Value	PackRat	1
+EP	Has Meltdown | Set Value	Meltdown	1
+EP	See Enemy Health | Set Value	LivingAnatomy	1
+EP	Has Fast Travel Always | Set Value	LongHaul	1
+EP	Modify Weapon Strength Req | Subtract Value	WeaponHandling	2
+EP	Modify Run Speed | Multiply Value	TravelLight	1
+TRAIT	00137B02	BuiltToDestroy	Built to Destroy
+TRAIT	00137AFE	GoodNatured	Good Natured
+EP	Miss Fortune | Set Value	MissFortunePerk	1
+EP	Equip Speed | Multiply Value	QuickDraw	2
+EP	Reload Speed | Multiply Value	RapidReload	2
+TRAIT	00135F05	Kamikaze	Kamikaze
+TRAIT	00135EC8	TriggerDiscipline	Trigger Discipline
+EP	Calculate To Hit Chance | Multiply Value	TriggerDiscipline	3
+EP	Calculate Gun Spread | Multiply Value	TriggerDiscipline	2
+TRAIT	00135EC7	FastShot	Fast Shot
+TRAIT	00135EC6	SmallFrame	Small Frame
+TRAIT	00135EC5	HeavyHanded	Heavy Handed
+TRAIT	00135EC4	FourEyes	Four Eyes
+TRAIT	000ED568	WildWasteland	Wild Wasteland
+EP	Calculate Gun Spread | Add Value	NVWeaponSpreadPenalty1	2
+EP	Action Point Regen | Multiply Value	DLC03NervesOfSteel	2
+EP	Calculate Gun Spread | Set Value	NVSteadyChemPerk	2
+EP	Adjust Experience Points | Multiply Value	WellRestedPerk	1
+EP	Player Kill AP Reward | Add Value	GrimReaperSprint	3
+EP	Modify Addiction Chance | Multiply Value	ChemResistant	1
+EP	Ignore Broken Lock | Set Value	Infiltrator	1
+EP	Has Concentrated Fire | Set Value	ConcentratedFire	1
+EP	Has Paralyzing Palm | Set Value	ParalyzingPalm	1
+EP	Modify Radiation Consumed | Multiply Value	LeadBelly	1
+EP	Adjust Book Skill Points | Add Value	Comprehension	1
+EP	Adjust Gained Skill Points | Add Value	Educated	1
+EP	Calculate My Critical Hit Chance | Multiply Value	Ninja	3
+EP	Ignore Locked Terminal | Set Value	ComputerWhiz	1
+EP	Mysterious Stranger | Set Value	MysteriousStranger	1
+EP	Calculate Mine Explode Chance | Set Value	LightStep	2
+EP	Ignore Running During Detection | Set Value	SilentRunning	1
+EP	Modify Enemy Critical Hit Chance | Multiply Value	MS03DreamCrusherPerk	3
+EP	Modify Enemy Critical Hit Chance | Add Value	NVDLC01LightTouch	3
+EP	Reserved | Multiply Value	NVDLC01HeavyWeight	1
+EP	Modify Damage Threshold (defender) | Multiply Value	NVDLC03BigBrainedPerk	3
+TRAIT	070133AE	NVDLC03TraitClaustrophobia	Claustrophobia
+TRAIT	07012B86	NVDLC03TraitSkilled	Skilled
+TRAIT	0701276E	NVDLC03TraitLogansLoophole	Logan's Loophole
+EP	Adjust Gained Skill Points | Set Value	NVDLC03TraitLogansLoophole	1
+TRAIT	0701276D	NVDLC03TraitHoarder	Hoarder
+EP	Get Max Carry Weight | Add Value	NVDLC03TraitHoarder	1
+TRAIT	0701276B	NVDLC03TraitHotBlooded	Hot Blooded
+TRAIT	07012767	NVDLC03TraitEarlyBird	Early Bird
+EP	Add Leveled List On Death | Add Leveled List	NVDLC03ThemsGoodEatingPerk	2
+EP	Adjust Drinking Radiation | Multiply Value	NVDLC03ImplantY3Perk	1
+EP	Calculate Weapon Damage | Add Value	NVDLC04CamaraderECompanionPerk	3
+EP	Modify Enemy Critical Hit Chance | Set Value	NVDLC04JustLuckyImAlivePerk	3
+EP	Calculate Weapon Attack AP Cost | Multiply Value	NVDLC04AintLikeThatNowPerk	2
+==== PERK Ninja
+Ninja "Ninja" [PERK:00031DCC] = 00031DCC
+  Record Header = 
+    Signature = PERK
+    Data Size = 654
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = Ninja "Ninja" [PERK:00031DCC]
+    Version Control Info 1 = 17 5B 27 00
+    Form Version = 15
+    Version Control Info 2 = 02 00
+  EDID - Editor ID = Ninja
+  FULL - Name = Ninja
+  DESC - Description = The Ninja perk grants you the power of the fabled shadow warriors. When attacking with either Melee or Unarmed, you gain a +15% critical chance on every strike. Sneak attack criticals do 25% more dama...
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Perks\Perk_Ninja.dds
+  Conditions = 
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 80.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Melee Weapons
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 80.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Sneak
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Trait = False
+    Min Level = 20
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Calculate My Critical Hit Chance
+          Function = Multiply Value
+          Perk Condition Tab Count = 3
+      Perk Conditions = 
+        Perk Condition = 
+          PRKC - Run On = Weapon
+          Conditions = 
+            CTDA - Condition = 
+              Type = 10010000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = IsWeaponSkillType
+              Unused = 00 00
+              Parameter #1 = Unarmed
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10010000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = IsWeaponSkillType
+              Unused = 00 00
+              Parameter #1 = Melee Weapons
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.150000
+      PRKF - End Marker = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Calculate My Critical Hit Damage
+          Function = Multiply Value
+          Perk Condition Tab Count = 3
+      Perk Conditions = 
+        Perk Condition = 
+          PRKC - Run On = Perk Owner
+          Conditions = 
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = GetDetected
+              Unused = 00 00
+              Parameter #1 = PlayerRef [PLYR:00000014]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+        Perk Condition = 
+          PRKC - Run On = Weapon
+          Conditions = 
+            CTDA - Condition = 
+              Type = 10010000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = IsWeaponSkillType
+              Unused = 00 00
+              Parameter #1 = Melee Weapons
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10010000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = IsWeaponSkillType
+              Unused = 00 00
+              Parameter #1 = Unarmed
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.250000
+      PRKF - End Marker = 
+==== PERK SilentRunning
+SilentRunning "Silent Running" [PERK:00031DB3] = 00031DB3
+  Record Header = 
+    Signature = PERK
+    Data Size = 321
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SilentRunning "Silent Running" [PERK:00031DB3]
+    Version Control Info 1 = 16 5B 16 00
+    Form Version = 15
+    Version Control Info 2 = 00 00
+  EDID - Editor ID = SilentRunning
+  FULL - Name = Silent Running
+  DESC - Description = With the Silent Running perk, running no longer factors into a successful sneak attempt.
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Perks\Perk_Silent Running.dds
+  Conditions = 
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 6.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Agility
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 50.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Sneak
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Trait = False
+    Min Level = 12
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Ignore Running During Detection
+          Function = Set Value
+          Perk Condition Tab Count = 1
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.000000
+      PRKF - End Marker = 
+==== NOT FOUND PERK NVTraitKamikaze
+==== PERK NVDLC03TraitHotBlooded
+NVDLC03TraitHotBlooded "Hot Blooded" [PERK:0701276B] = 0701276B
+  Record Header = 
+    Signature = PERK
+    Data Size = 355
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = NVDLC03TraitHotBlooded "Hot Blooded" [PERK:0701276B]
+    Version Control Info 1 = 1C 03 04 00
+    Form Version = 15
+    Version Control Info 2 = 04 00
+  EDID - Editor ID = NVDLC03TraitHotBlooded
+  FULL - Name = Hot Blooded
+  DESC - Description = When your health drops below 50% you gain +10% more damage, but you also suffer -2 to your Agility and Perception attributes.
+  Icon = 
+    ICON - Large Icon FileName = NVDLC03\interface\icons\NVDLC03perk_hot_blooded.dds
+  DATA - Data = 
+    Trait = True
+    Min Level = 1
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Ability
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Ability = NVDLC03TraitHotBloodedAE "Hot Blooded Penalty" [SPEL:0701276A]
+      PRKF - End Marker = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Calculate Weapon Damage
+          Function = Multiply Value
+          Perk Condition Tab Count = 3
+      Perk Conditions = 
+        Perk Condition = 
+          PRKC - Run On = Perk Owner
+          Conditions = 
+            CTDA - Condition = 
+              Type = 00100000
+              Unused = 00 00 00
+              Comparison Value = 0.500000
+              Function = GetHealthPercentage
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+      Entry Point Function Parameters = 
+        EPFT - Type = Float
+        EPFD - Data = 
+          Float = 1.150000
+      PRKF - End Marker = 
+==== PERK MisterSandman
+MisterSandman "Mister Sandman" [PERK:00031DAD] = 00031DAD
+  Record Header = 
+    Signature = PERK
+    Data Size = 829
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = MisterSandman "Mister Sandman" [PERK:00031DAD]
+    Version Control Info 1 = 0B 06 06 00
+    Form Version = 15
+    Version Control Info 2 = 0B 00
+  EDID - Editor ID = MisterSandman
+  FULL - Name = Mister Sandman
+  DESC - Description = With the Mister Sandman perk, when you're in Sneak mode, you gain the option to silently kill any human or Ghoul while they're sleeping. And, all Mister Sandman kills earn bonus XP.
+  Icon = 
+    ICON - Large Icon FileName = Interface\Icons\PipboyImages\Perks\Perk_Mister Sandman.dds
+  Conditions = 
+    CTDA - Condition = 
+      Type = 11000000
+      Unused = 00 00 00
+      Comparison Value = 60.000000
+      Function = GetPermanentActorValue
+      Unused = 00 00
+      Parameter #1 = Sneak
+      Parameter #2 = 00 00 00 00
+      Run On = Subject
+      Reference = 0
+  DATA - Data = 
+    Trait = False
+    Min Level = 10
+    Ranks = 1
+    Playable = True
+    Hidden = False
+  Effects = 
+    Effect = 
+      PRKE - Header = 
+        Type = Entry Point
+        Rank = 0
+        Priority = 0
+      DATA - Effect Data = 
+        Entry Point = 
+          Entry Point = Activate
+          Function = Add Activate Choice
+          Perk Condition Tab Count = 2
+      Perk Conditions = 
+        Perk Condition = 
+          PRKC - Run On = Perk Owner
+          Conditions = 
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = IsSneaking
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+        Perk Condition = 
+          PRKC - Run On = Target
+          Conditions = 
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = IsChild
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = IsEssential
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = GetDead
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = GetUnconscious
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = GetInFaction
+              Unused = 00 00
+              Parameter #1 = MisterSandmanFaction "Mister Sandman Faction" [FACT:0007F506]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = GetIsCreature
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+            CTDA - Condition = 
+              Type = 00000000
+              Unused = 00 00 00
+              Comparison Value = 0.000000
+              Function = GetSleeping
+              Unused = 00 00
+              Parameter #1 = 00 00 00 00
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+      Entry Point Function Parameters = 
+        EPFT - Type = Script
+        EPF2 - Button Label = Murder
+        EPF3 - Script Flags = 0000000000000000000000000000000000000000000000000000000000000000
+        Embedded Script = 
+          SCHR - Basic Script Data = 
+            Unused = 00 00 00 00
+            RefCount = 1
+            CompiledSize = 33
+            VariableCount = 0
+            Type = Object
+            Flags = 1
+              Enabled = 1
+          SCDA - Compiled Embedded Script = 7C 10 05 00 01 00 72 01 00 77 11 07 00 01 00 6E 32 00 00 00 37 11 09 00 02 00 14 00 6E 01 00 00 00
+          SCTX - Embedded Script Source = StartMisterSandman Player | RewardXp 50 | ModPCMiscStat "Sandman Kills" 1
+          References = 
+            SCRO - Global Reference = PlayerRef [PLYR:00000014]
+      PRKF - End Marker = 

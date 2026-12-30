@@ -1,0 +1,250 @@
+scn SPXNCRPatrolScript
+; Quest SPXNCRPatrol (start game enabled, runs every 2 seconds): NCR road patrols that grow with the
+; Speculator's contract heat (2 per botched contract, 1 per clean one, plus SPXNCRHeatExtra).
+; Each in-game hour, with the player outdoors in the Mojave, a roll of heat x SPXNCRPatrolChance %
+; (capped at 60) may start a squad on a roadside spot 5000-9000 units away (SPXNCRPatrolSpawns). The
+; squad walks to the NCR post nearest the player that lies beyond the player (SPXNCRPatrolPosts, with
+; the matching travel package in SPXNCRPatrolPkgs), so it comes down the road past them, then idles at
+; the post. Squads go once the player is far away: after resting a while at the post, or after a day.
+; Size and makeup grow with heat (a heavy trooper from 6, a Ranger from 10); 1 to 3 squads at once.
+; They are ordinary NCR: hostile only if the player's NCR standing or gear already makes them enemies.
+; Once Vesper has turned on the player (SPXVesperHostile), her faction (SPXVesperFaction) is made the
+; player's enemy and each new squad has a SPXNCRVesperChance % (default 50) chance to be hers: they
+; join her faction as well and open fire on sight.
+; Built by BuildPatrols (build/SPXBuild.pas) from data/ncr_patrols.tsv (build/gen_patrols.py).
+; Tune live: set SPXNCRHeatExtra to 10 / set SPXNCRPatrolChance to 100 / set SPXNCRPatrolCooldown to 0.
+; Test kit (NCR patrols menu): SPXNCRPatrolForce 1 starts a squad at once, skipping the roll, the heat,
+; the cooldown and the squad limit; SPXNCRSquads mirrors how many squads are out.
+
+short bInit
+short bVesperEnemy
+short bHers
+short bForce
+short iHeat
+short iChance
+short iMaxSquads
+short iSize
+short iSquad
+short iN
+short iI
+short iPost
+short iBest
+float fDist
+float fBest
+float fNextRoll
+float fCooldownUntil
+float fAge
+ref rA
+ref rSpawn
+ref rPost
+ref rPkg
+array_var aRef        ; squad members
+array_var aPost       ; index of each member's post
+array_var aSquad      ; squad number of each member
+array_var aBorn       ; GameDaysPassed when spawned
+array_var aRest       ; GameDaysPassed when they reached the post (0: still on the road)
+array_var aCand
+array_var aLive
+
+Begin GameMode
+	if bInit == 0
+		let aRef := ar_Construct "array"
+		let aPost := ar_Construct "array"
+		let aSquad := ar_Construct "array"
+		let aBorn := ar_Construct "array"
+		let aRest := ar_Construct "array"
+		set bInit to 1
+	endif
+
+	; ---- Vesper's people turn hostile with her (faction relations are saved; set again after a load)
+	if SPXVesperHostile
+		if bVesperEnemy == 0 || GetGameLoaded
+			SetEnemy SPXVesperFaction PlayerFaction
+			set bVesperEnemy to 1
+		endif
+	elseif bVesperEnemy
+		; switched off (test kit): back to neutral
+		SetEnemy SPXVesperFaction PlayerFaction 1 1
+		set bVesperEnemy to 0
+	endif
+
+	; ---- the squads already out: arrival, and clearing away the ones the player has left behind
+	let aLive := ar_Construct "map"
+	set iN to ar_Size aRef
+	while iN > 0
+		set iN to iN - 1
+		let rA := aRef[iN]
+		let fAge := GameDaysPassed - aBorn[iN]
+		; "far": out of sight and earshot, or the player is somewhere else entirely
+		set iI to 0
+		if player.IsInInterior || player.GetInWorldspace WastelandNV == 0
+			set iI to 1
+		elseif player.GetDistance rA > 8000
+			set iI to 1
+		endif
+		if rA.GetDisabled
+			ar_Erase aRef iN
+			ar_Erase aPost iN
+			ar_Erase aSquad iN
+			ar_Erase aBorn iN
+			ar_Erase aRest iN
+			continue
+		endif
+		if rA.GetDead
+			; leave the bodies to be looted; tidy them away once the player has gone
+			if iI && fAge > 0.25
+				rA.Disable
+				rA.MarkForDelete
+			endif
+			continue
+		endif
+		let aLive[aSquad[iN]] := 1
+		if rA.IsInCombat
+			continue
+		endif
+		let iPost := aPost[iN]
+		let rPost := ListGetNthForm SPXNCRPatrolPosts iPost
+		let fDist := aRest[iN]
+		if fDist == 0
+			if rA.GetDistance rPost < 1500
+				rA.AddScriptPackage SPXNCRPatrolRest
+				let aRest[iN] := GameDaysPassed
+			endif
+		endif
+		if iI
+			if (fDist > 0 && GameDaysPassed - fDist > 0.125) || fAge > 1
+				rA.Disable
+				rA.MarkForDelete
+			endif
+		endif
+	loop
+
+	; ---- heat, mirrored for the test kit and anything else that wants it
+	let iHeat := SPXContractsData.iBotched * 2 + SPXContractsData.iClean + SPXNCRHeatExtra
+	if iHeat < 0
+		set iHeat to 0
+	endif
+	set SPXNCRHeat to iHeat
+	set SPXNCRSquads to ar_Size aLive
+
+	; ---- a squad forced from the test kit, or the hourly roll
+	set bForce to 0
+	if SPXNCRPatrolForce
+		set SPXNCRPatrolForce to 0
+		set bForce to 1
+		if player.IsInInterior || player.GetInWorldspace WastelandNV == 0
+			MessageEx "NCR patrol: go outdoors in the Mojave first."
+			return
+		endif
+	else
+		if GameDaysPassed < fNextRoll
+			return
+		endif
+		set fNextRoll to GameDaysPassed + (1.0 / 24)
+		if SPXSpeculator == 0 || iHeat == 0 || GameDaysPassed < fCooldownUntil
+			return
+		endif
+		if player.IsInInterior || player.GetInWorldspace WastelandNV == 0 || player.IsInCombat
+			return
+		endif
+		set iMaxSquads to 1 + iHeat / 5
+		if iMaxSquads > 3
+			set iMaxSquads to 3
+		endif
+		if ar_Size aLive >= iMaxSquads
+			return
+		endif
+		set iChance to iHeat * SPXNCRPatrolChance
+		if iChance > 60 && SPXNCRPatrolChance < 100
+			set iChance to 60
+		endif
+		if GetRandomPercent >= iChance
+			return
+		endif
+	endif
+
+	; a roadside spot out of sight but close enough that the squad comes the player's way
+	let aCand := ar_Construct "array"
+	set iN to ListGetCount SPXNCRPatrolSpawns
+	set iI to 0
+	while iI < iN
+		let rSpawn := ListGetNthForm SPXNCRPatrolSpawns iI
+		set fDist to player.GetDistance rSpawn
+		if fDist >= 5000 && fDist <= 9000
+			ar_Append aCand rSpawn
+		endif
+		set iI to iI + 1
+	loop
+	if ar_Size aCand == 0
+		if bForce
+			MessageEx "NCR patrol: no road spot 5000-9000 units away. Move closer to a highway."
+		endif
+		return
+	endif
+	set iI to GetRandomPercent * (ar_Size aCand) / 100
+	let rSpawn := aCand[iI]
+
+	; the post nearest the player among those farther from the spot than the player is
+	set iBest to -1
+	set fBest to 999999
+	set iN to ListGetCount SPXNCRPatrolPosts
+	set iI to 0
+	while iI < iN
+		let rPost := ListGetNthForm SPXNCRPatrolPosts iI
+		set fDist to player.GetDistance rPost
+		if fDist < fBest && rSpawn.GetDistance rPost > fDist + 2000
+			set fBest to fDist
+			set iBest to iI
+		endif
+		set iI to iI + 1
+	loop
+	if iBest < 0
+		if bForce
+			MessageEx "NCR patrol: no NCR post lies beyond you from that spot. Try again."
+		endif
+		return
+	endif
+	let rPkg := ListGetNthForm SPXNCRPatrolPkgs iBest
+
+	; the squad: a leader and troopers; a heavy trooper from heat 6, a Ranger from heat 10
+	set iSize to 2 + iHeat / 3
+	if iSize > 5
+		set iSize to 5
+	endif
+	set iSquad to iSquad + 1
+	set bHers to 0
+	if SPXVesperHostile && GetRandomPercent < SPXNCRVesperChance
+		set bHers to 1
+	endif
+	set iI to 0
+	while iI < iSize
+		if iI == 0
+			let rA := rSpawn.PlaceAtMe VarNCRTrooperLeader 1
+		elseif iI == 1 && iHeat >= 10
+			let rA := rSpawn.PlaceAtMe VarNCRRangerPatrol 1
+		elseif iI == 2 && iHeat >= 6
+			let rA := rSpawn.PlaceAtMe VarNCRHeavyTrooper 1
+		else
+			let rA := rSpawn.PlaceAtMe VarNCRTrooper 1
+		endif
+		rA.AddScriptPackage rPkg
+		if bHers
+			rA.AddToFaction SPXVesperFaction 0
+		endif
+		ar_Append aRef rA
+		ar_Append aPost iBest
+		ar_Append aSquad iSquad
+		ar_Append aBorn GameDaysPassed
+		ar_Append aRest 0
+		set iI to iI + 1
+	loop
+	set fCooldownUntil to GameDaysPassed + (SPXNCRPatrolCooldown / 24)
+	if bForce
+		set fDist to player.GetDistance rSpawn
+		if bHers
+			MessageEx "NCR patrol of %g (Vesper's) started %.0f units away." iSize fDist
+		else
+			MessageEx "NCR patrol of %g started %.0f units away." iSize fDist
+		endif
+	endif
+End

@@ -1,0 +1,85 @@
+<!-- Speculatores Augusti: clean-kill dot beside the stealth meter, shown while Scout's Tinted Goggles
+     are worn. SPXMainScript sets _SPXOn and the colour (_SPXG picks the dot) with SetUIFloat:
+     green = a clean kill is possible, red = not (combat, recent combat, or the target saw you).
+     Injected by UIO (uio\public\SpeculatoresAugusti.txt). -->
+<rect name="SPXCleanDot">
+	<_SPXOn> 0 </_SPXOn>
+	<_SPXAim> 0 </_SPXAim>   <!-- 1 while aiming (the stealth meter hides behind a scope) -->
+	<_SPXR> 255 </_SPXR>
+	<_SPXG> 60 </_SPXG>
+	<_SPXB> 60 </_SPXB>
+	<_SPXSize> 14 </_SPXSize>
+	<_SPXGap> 100 </_SPXGap>   <!-- from the meter's centre (its x) to the dot, past the [HIDDEN] text -->
+	<visible>
+		<copy src="SneakMeter" trait="visible"/>
+		<or src="me()" trait="_SPXAim"/>
+		<and src="me()" trait="_SPXOn"/>
+	</visible>
+	<!-- beside [HIDDEN] normally; while aiming, just below the crosshair (inside a scope's clear centre):
+	     pos = beside + _SPXAim * (below - beside) -->
+	<_SPXBesideX>
+		<copy src="SneakMeter" trait="x"/>
+		<add src="me()" trait="_SPXGap"/>
+	</_SPXBesideX>
+	<_SPXBesideY>
+		<copy src="SneakMeter" trait="height"/>
+		<sub src="me()" trait="_SPXSize"/>
+		<div> 2 </div>
+		<add src="SneakMeter" trait="y"/>
+	</_SPXBesideY>
+	<_SPXBelowX>
+		<copy src="screen()" trait="width"/>
+		<sub src="me()" trait="_SPXSize"/>
+		<div> 2 </div>
+	</_SPXBelowX>
+	<_SPXBelowY>
+		<copy src="screen()" trait="height"/>
+		<div> 2 </div>
+		<add> 40 </add>
+	</_SPXBelowY>
+	<x>
+		<copy src="me()" trait="_SPXBelowX"/>
+		<sub src="me()" trait="_SPXBesideX"/>
+		<mul src="me()" trait="_SPXAim"/>
+		<add src="me()" trait="_SPXBesideX"/>
+	</x>
+	<y>
+		<copy src="me()" trait="_SPXBelowY"/>
+		<sub src="me()" trait="_SPXBesideY"/>
+		<mul src="me()" trait="_SPXAim"/>
+		<add src="me()" trait="_SPXBesideY"/>
+	</y>
+	<!-- children are placed relative to this rect (without it the image drew at the HUD's 0,0) -->
+	<locus> &true; </locus>
+	<width> <copy src="me()" trait="_SPXSize"/> </width>
+	<height> <copy src="me()" trait="_SPXSize"/> </height>
+
+	<!-- two pre-coloured dots (the HUD tints images with its own colour): green while _SPXG is high
+	     (SPXMainScript sets 255 for a possible clean kill, 60 otherwise), red otherwise -->
+	<image name="SPXCleanDotGreen">
+		<filename> Interface\SPX\cleandot_green.dds </filename>
+		<visible> <copy src="parent()" trait="_SPXG"/> <gt> 128 </gt> </visible>
+		<width> <copy src="parent()" trait="width"/> </width>
+		<height> <copy src="parent()" trait="height"/> </height>
+		<zoom> -1 </zoom>
+		<alpha> 255 </alpha>
+		<!-- white tint, no system colour: keep the texture's own colour -->
+		<systemcolor> 0 </systemcolor>
+		<red> 255 </red>
+		<green> 255 </green>
+		<blue> 255 </blue>
+	</image>
+	<image name="SPXCleanDotRed">
+		<filename> Interface\SPX\cleandot_red.dds </filename>
+		<visible> <copy src="parent()" trait="_SPXG"/> <lt> 128 </lt> </visible>
+		<width> <copy src="parent()" trait="width"/> </width>
+		<height> <copy src="parent()" trait="height"/> </height>
+		<zoom> -1 </zoom>
+		<alpha> 255 </alpha>
+		<!-- white tint, no system colour: keep the texture's own colour -->
+		<systemcolor> 0 </systemcolor>
+		<red> 255 </red>
+		<green> 255 </green>
+		<blue> 255 </blue>
+	</image>
+</rect>

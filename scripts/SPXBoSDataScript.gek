@@ -1,0 +1,18 @@
+scn SPXBoSDataScript
+; Quest SPXBoSData: shared state for Vox in Ferro, read and written by the SPXFnBoS* functions and
+; SPXBoSTurnScript. Kept on its own quest so it compiles before everything that uses it.
+; Tracked targets: 0 Taggart, 1 Hardin, 2 Ramos, 3 Schuler, 4 Lorenzo, 5 Ibsen.
+; State per target: 0 not tracked, 1 tracked, 2 dead and being judged, 3 clean kill, 4 loud kill.
+
+array_var aRef
+array_var aState
+array_var aKillTime
+array_var aBoSBefore
+array_var aNCRBefore
+array_var aDetectTime
+short bInit
+float fNow
+float fLastCombat
+float fBoSPrev
+float fNCRPrev
+float fSwapDay
