@@ -151,7 +151,7 @@ Begin GameMode
 		if iMaxSquads > 3
 			set iMaxSquads to 3
 		endif
-		if ar_Size aLive >= iMaxSquads
+		if (ar_Size aLive) >= iMaxSquads
 			return
 		endif
 		set iChance to iHeat * SPXNCRPatrolChance
@@ -175,7 +175,7 @@ Begin GameMode
 		endif
 		set iI to iI + 1
 	loop
-	if ar_Size aCand == 0
+	if (ar_Size aCand) == 0
 		if bForce
 			MessageEx "NCR patrol: no road spot 5000-9000 units away. Move closer to a highway."
 		endif
