@@ -1,0 +1,85 @@
+scn SPXFnVesperPickSpot
+; Vesper's next position (SPXVesperScript): the row of the perch pool (aPool: columns x, y, z, score,
+; from config/SpeculatoresAugusti/vesper_perches.txt) to send her to. The best spot fMin to fMax units
+; from the player, outside every excluded area (aExcl: columns x, y, radius); best is height over the
+; player plus 5 x the spot's score (its view, from build/vesper_pool.py). With nothing in that band it
+; widens it by a quarter each way, up to three times. Returns -1 if there's still nothing.
+array_var aPool
+array_var aExcl
+float fMin
+float fMax
+float fPX
+float fPY
+float fPZ
+float fX
+float fY
+float fDX
+float fDY
+float fD2
+float fLo
+float fHi
+float fBest
+float fScore
+float fR
+int iN
+int iE
+int i
+int j
+int iBest
+int iTry
+short bOut
+
+Begin Function {aPool aExcl fMin fMax}
+	let iBest := -1
+	if (ar_Size aPool) < 4
+		SetFunctionValue iBest
+		return
+	endif
+	let iN := ar_Size aPool[0]
+	let iE := 0
+	if (ar_Size aExcl) >= 3
+		let iE := ar_Size aExcl[0]
+	endif
+	let fPX := player.GetPos X
+	let fPY := player.GetPos Y
+	let fPZ := player.GetPos Z
+	let iTry := 0
+	while iTry < 4 && iBest < 0
+		let fLo := fMin * (1 - 0.25 * iTry)
+		let fHi := fMax * (1 + 0.25 * iTry)
+		let fLo := fLo * fLo
+		let fHi := fHi * fHi
+		let i := 0
+		while i < iN
+			let fX := aPool[0][i]
+			let fY := aPool[1][i]
+			let fDX := fX - fPX
+			let fDY := fY - fPY
+			let fD2 := fDX * fDX + fDY * fDY
+			if fD2 >= fLo && fD2 <= fHi
+				let fScore := aPool[2][i] - fPZ + 5 * aPool[3][i]
+				if iBest < 0 || fScore > fBest
+					let bOut := 0
+					let j := 0
+					while j < iE
+						let fDX := fX - aExcl[0][j]
+						let fDY := fY - aExcl[1][j]
+						let fR := aExcl[2][j]
+						if fDX * fDX + fDY * fDY < fR * fR
+							let bOut := 1
+							break
+						endif
+						let j += 1
+					loop
+					if bOut == 0
+						let iBest := i
+						let fBest := fScore
+					endif
+				endif
+			endif
+			let i += 1
+		loop
+		let iTry += 1
+	loop
+	SetFunctionValue iBest
+End

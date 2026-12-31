@@ -1,0 +1,31 @@
+scn SPXFnVesperInExcluded
+; 1 if the point (fX, fY) is inside one of the areas Vesper won't enter (aExcl: columns x, y, radius,
+; from config/SpeculatoresAugusti/vesper_exclude.txt), else 0. SPXVesperScript drops her hunt when the
+; player stays in one.
+array_var aExcl
+float fX
+float fY
+float fDX
+float fDY
+float fR
+int iE
+int j
+
+Begin Function {aExcl fX fY}
+	SetFunctionValue 0
+	if (ar_Size aExcl) < 3
+		return
+	endif
+	let iE := ar_Size aExcl[0]
+	let j := 0
+	while j < iE
+		let fDX := fX - aExcl[0][j]
+		let fDY := fY - aExcl[1][j]
+		let fR := aExcl[2][j]
+		if fDX * fDX + fDY * fDY < fR * fR
+			SetFunctionValue 1
+			return
+		endif
+		let j += 1
+	loop
+End

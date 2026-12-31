@@ -2433,10 +2433,7 @@ begin
   TKItem('Move her to Bravo', '', nil, 'if SPXVesperActive|set SPXTestMenu.iPend to 1|else|MessageEx "Vesper isn''t active yet."|endif');
   TKItem('Move her to Delta', '', nil, 'if SPXVesperActive|set SPXTestMenu.iPend to 2|else|MessageEx "Vesper isn''t active yet."|endif');
   TKItem('Move her to Echo', '', nil, 'if SPXVesperActive|set SPXTestMenu.iPend to 3|else|MessageEx "Vesper isn''t active yet."|endif');
-  TKItem('Go to her perch 1 (her station''s)', '', nil, 'if SPXVesperQuest.iStation == 0|player.MoveTo SPXVesperPerchBravo1|' +
-    'elseif SPXVesperQuest.iStation == 1|player.MoveTo SPXVesperPerchDelta1|else|player.MoveTo SPXVesperPerchEcho1|endif' + TKCL);
-  TKItem('Go to her perch 2 (her station''s)', '', nil, 'if SPXVesperQuest.iStation == 0|player.MoveTo SPXVesperPerchBravo2|' +
-    'elseif SPXVesperQuest.iStation == 1|player.MoveTo SPXVesperPerchDelta2|else|player.MoveTo SPXVesperPerchEcho2|endif' + TKCL);
+  TKItem('Go to her last sniping spot', '', nil, 'player.MoveTo SPXVesperSpotREF' + TKCL);
   TKItem('Set the time to 1:54 am', 'It''s 1:54 am.', nil, 'set GameHour to 1.9' + TKR);
   TKItem('Back', '', nil, TKBACK);
 
@@ -2508,6 +2505,48 @@ begin
   if Abs(GetElementNativeValues(r, path) - v) > 0.001 then Err('CSTY value not set: ' + path);
 end;
 
+// Vesper's own stats (template flag Use Stats cleared): level 1.3x the player's (25 to 50), base
+// health 750, SPECIAL S6 P10 E9 C5 I7 A10 L8, Guns, Sneak and Unarmed 100 (kept from the copy),
+// Medicine and Survival 75. Compare Ulysses: 1.2x (20-50), 740, all 10s. build.log lists the result.
+procedure VesperStats(npc: IInterface);
+var
+  data, attrs, skills: IInterface;
+  i: integer;
+  s: string;
+begin
+  // PC Level Mult on, Auto-calc stats (0x10) off: with it on, the game works her SPECIAL out from
+  // her class and ignores these (suite run 2, 2026-12-31: PER 6)
+  SetElementNativeValues(npc, 'ACBS - Configuration\Flags', (GetElementNativeValues(npc, 'ACBS - Configuration\Flags') or $80) and not $10);
+  SetElementNativeValues(npc, 'ACBS - Configuration\Level', 1300);   // PC Level Mult: thousandths
+  SetElementNativeValues(npc, 'ACBS - Configuration\Calc min', 25);
+  SetElementNativeValues(npc, 'ACBS - Configuration\Calc max', 50);
+  data := ElementBySignature(npc, 'DATA');
+  if not Assigned(data) then Err('SPXVesper has no DATA');
+  SetElementNativeValues(data, 'Base Health', 750);
+  attrs := ElementByName(data, 'Attributes');
+  SetNativeValue(ElementByIndex(attrs, 0), 6);    // S
+  SetNativeValue(ElementByIndex(attrs, 1), 10);   // P
+  SetNativeValue(ElementByIndex(attrs, 2), 9);    // E
+  SetNativeValue(ElementByIndex(attrs, 3), 5);    // C
+  SetNativeValue(ElementByIndex(attrs, 4), 7);    // I
+  SetNativeValue(ElementByIndex(attrs, 5), 10);   // A
+  SetNativeValue(ElementByIndex(attrs, 6), 8);    // L
+  skills := ElementByName(ElementBySignature(npc, 'DNAM'), 'Skill Values');
+  if not Assigned(skills) then Err('SPXVesper has no skill values');
+  SetNativeValue(ElementByIndex(skills, 5), 75);    // Medicine: her stimpaks heal more
+  SetNativeValue(ElementByIndex(skills, 12), 75);   // Survival
+  s := 'SPXVesper stats: flags ' + IntToHex(GetElementNativeValues(npc, 'ACBS - Configuration\Flags'), 8) +
+    ', level ' + GetElementEditValues(npc, 'ACBS - Configuration\Level') +
+    ' (' + GetElementEditValues(npc, 'ACBS - Configuration\Calc min') + '-' +
+    GetElementEditValues(npc, 'ACBS - Configuration\Calc max') + '), health ' +
+    GetElementEditValues(data, 'Base Health') + ', SPECIAL';
+  for i := 0 to 6 do s := s + ' ' + IntToStr(GetNativeValue(ElementByIndex(attrs, i)));
+  s := s + ', skills';
+  for i := 0 to 13 do s := s + ' ' + IntToStr(GetNativeValue(ElementByIndex(skills, i)));
+  Log(s);
+  if GetElementNativeValues(data, 'Base Health') <> 750 then Err('SPXVesper health not set');
+end;
+
 procedure BuildVesper;
 var
   it, npc, pkg, persist, delta, mines, r, bed, fact, lst: IInterface;
@@ -2534,10 +2573,14 @@ begin
   Glob('SPXVesperHostile', 'Short', 0);
   Glob('SPXNCRVesperChance', 'Short', 50);   // % of patrols that are hers once she's hostile
 
-  // Veteran Ranger Vesper (Clara Hale); PER 9 is set by script when she takes the field
+  // Veteran Ranger Vesper (Clara Hale): the hardest kill in the game, at Ulysses' tier
   npc := NewCopy('NPC_', 'NCRRangerVeteranCF', 'SPXVesper');
   SetV(npc, 'FULL - Name', 'Vesper');
-  ClearTemplateFlags(npc, $384);   // her own name, gear, (no) script and factions
+  // her own name, gear, (no) script, factions, AI packages and stats. With the template's packages
+  // left on, her scripted sleep package never ran (SPXVesperSuite test 8, 2026-12-31); her own list
+  // is just her sandbox, set below. Her stats were an ordinary Veteran Ranger's (100 health).
+  ClearTemplateFlags(npc, $3A6);
+  VesperStats(npc);
   // the NCR factions she had from the template (the copy carries the same list), plus hers
   lst := ElementByPath(npc, 'Factions');
   if not Assigned(lst) then Err('SPXVesper has no faction list to add to');
@@ -2549,15 +2592,27 @@ begin
   RemovePath(npc, 'SCRI - Script');
   RemovePath(npc, 'Packages');
   ContItems(npc, 'ARMO:SPXArmorVesperCoat=1;ARMO:SPXArmorVesperHelmet=1;WEAP:WeapNVAntiMaterielRifle=1;' +
-    'AMMO:Ammo50MGHandLoad=24;WEAP:WeapNVRangerSequoia=1;AMMO:Ammo4570=24;ALCH:Stimpak=3;' +
-    'MISC:SPXTrophyVesper=1;MISC:SPXVesperJournalItem=1');
+    'AMMO:Ammo50MGHandLoad=24;WEAP:WeapNVRangerSequoia=1;AMMO:Ammo4570=24;ALCH:Stimpak=5;' +
+    'WEAP:NVDLC04WeapGrenadeFlashBang=4;MISC:SPXTrophyVesper=1;MISC:SPXVesperJournalItem=1');
   // sandbox around wherever the circuit script has just moved her
   pkg := NewCopy('PACK', 'DefaultSandboxCurrentLocation768NoSleepNoWander', 'SPXVesperSandbox');
+  lst := Add(npc, 'Packages', True);
+  SetEditValue(ElementByIndex(lst, 0), Hex(pkg));
+  if Pos('SPXVesperSandbox', GetEditValue(ElementByIndex(lst, 0))) = 0 then Err('SPXVesperSandbox not set on Vesper');
 
   Glob('SPXVesperActive', 'Short', 0);
   Glob('SPXVesperFightPending', 'Short', 0);
   Glob('SPXVesperFightDelay', 'Float', 0);
   Glob('SPXVesperFlash', 'Short', 0);        // the standoff answer earned a flashbang with the smoke
+  // her duel, tuned in one place (SPXVesperScript, SPXFnVesperPickSpot, SPXFnVesperBlastGuard)
+  Glob('SPXVesperWoundPct', 'Float', 35);     // health % that makes her break contact and heal
+  Glob('SPXVesperFarMin', 'Float', 5000);     // fall back at least this far (5,000: detection's limit)
+  Glob('SPXVesperFarMax', 'Float', 9000);
+  Glob('SPXVesperNearMin', 'Float', 3000);    // then snipe from this band
+  Glob('SPXVesperNearMax', 'Float', 4500);
+  Glob('SPXVesperSilentSecs', 'Float', 25);   // out of contact this long: find a new sniping spot
+  Glob('SPXVesperBlastResist', 'Float', 95);  // % of explosive damage she ignores
+  Glob('SPXVesperBlastPending', 'Float', 0);  // the ignored share waiting to be settled (a frame)
 
   // station spots (heights from vanilla refs beside each one) and her reference, off until offered
   persist := CellOverride(WORLDPERSIST);
@@ -2567,14 +2622,19 @@ begin
   r := PlaceActor(persist, npc, 'SPXVesperREF', 84150, 92350, 5064, 3.98, True);
   SetIsInitiallyDisabled(r, True);
 
-  // sniper perches she vanishes to (SPXVesperScript): two per station, 2,500-4,000 units out on high
-  // ground, each on a vanilla navmesh vertex so she can stand and move there; facing the station
-  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchBravo1', 81408, 93184, 5566, 1.87, True);
-  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchBravo2', 84480, 96000, 5544, 3.23, True);
-  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchDelta1', 60544, 896, 5872, 1.02, True);
-  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchDelta2', 61696, 5632, 5448, 2.45, True);
-  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchEcho1', 51168, -69376, 6512, 2.13, True);
-  PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperPerchEcho2', 56334, -73123, 6014, 5.41, True);
+  // her sniping spots come from a pool of high ground across the Mojave (build/vesper_pool.py ->
+  // config/SpeculatoresAugusti/vesper_perches.txt, read by SPXVesperScript); this one marker is moved
+  // to whichever spot she picks, and she's sent there (MoveTo, or walking with SPXVesperTravel)
+  r := PlaceRef(persist, FindRec('STAT', 'XMarkerHeading'), 'SPXVesperSpotREF', 84150, 92350, 5064, 0, True);
+  pkg := NewCopy('PACK', 'VFactionSquadPackageNCRTravelLeaderToSpawnBox', 'SPXVesperTravel');
+  RemovePath(pkg, 'Conditions');
+  SetV(pkg, 'Locations\PLDT - Location 1\Type', 'Near reference');
+  SetRef(pkg, 'Locations\PLDT - Location 1\Location', r);
+  SetElementNativeValues(pkg, 'Locations\PLDT - Location 1\Radius', 128);
+  if Pos('SPXVesperSpotREF', GetElementEditValues(pkg, 'Locations\PLDT - Location 1\Location')) = 0 then
+    Err('SPXVesperTravel target not set');
+  Log('SPXVesperTravel: ' + GetElementEditValues(pkg, 'PKDT - General\Type') + ' to ' +
+    GetElementEditValues(pkg, 'Locations\PLDT - Location 1\Location'));
 
   // her combat style once she fights the player (SetCombatStyle, JIP): the vanilla sniper's, ranged
   // only, tuned to hold her distance (stay beyond half her weapon's range), favor cover, back off
@@ -2613,8 +2673,13 @@ begin
     GetElementEditValues(pkg, 'Locations\PLDT - Location 1\Location') + ', ' +
     GetElementEditValues(pkg, 'PSDT - Schedule\Time') + ':00 for ' + GetElementEditValues(pkg, 'PSDT - Schedule\Duration (Hours)') + ' h');
 
-  // the dialogue handler first (it only uses globals), then the quest that registers it
+  // the dialogue handler and the duel's UDFs first (they only use globals and arguments), then the
+  // quest that registers and calls them
   Script('SPXFnVesperDialogue', 'Object');
+  Script('SPXFnVesperPickSpot', 'Object');
+  Script('SPXFnVesperInExcluded', 'Object');
+  Script('SPXFnVesperBlastSettle', 'Object');
+  Script('SPXFnVesperBlastGuard', 'Object');
   Script('SPXVesperScript', 'Quest');
   Quest('SPXVesperQuest', '', 'SPXVesperScript', True, 1);
 end;

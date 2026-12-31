@@ -72,6 +72,11 @@ case "${1:-}" in
     cp -r "$ROOT/ui/menus/prefabs/spx" "$MODDIR/menus/prefabs/"
     cp -r "$ROOT/ui/textures/interface/spx" "$MODDIR/textures/interface/"
     cp "$ROOT/ui/uio/public/SpeculatoresAugusti.txt" "$MODDIR/uio/public/"
+    # Vesper's perch pool and the areas she stays out of (read in game with ReadArrayFromFile)
+    (cd "$ROOT" && uv run --no-project --with numpy python -I build/vesper_pool.py) || { echo "ERROR: vesper_pool failed"; exit 1; }
+    rm -rf "$MODDIR/config/SpeculatoresAugusti"
+    mkdir -p "$MODDIR/config"
+    cp -r "$ROOT/build/out/config/SpeculatoresAugusti" "$MODDIR/config/"
     # silent voice files for every new dialogue line (FormIDs come from this build)
     (cd "$ROOT" && uv run build/gen_voice.py && rm -rf voice/_out/Sound && uv run voice/gen_silence.py)
     rm -rf "$MODDIR/Sound/Voice/SpeculatoresAugusti.esp"

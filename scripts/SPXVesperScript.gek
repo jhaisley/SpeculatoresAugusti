@@ -1,6 +1,7 @@
 scn SPXVesperScript
-; Quest SPXVesperQuest (start game enabled, runs every second): Veteran Ranger Vesper, contract 7.
-; Inactive until her contract is offered (SPXFnContractOffer sets SPXVesperActive). Then:
+; Quest SPXVesperQuest (start game enabled, runs every second): Veteran Ranger Vesper, contract 7, the
+; hardest kill in the game. Inactive until her contract is offered (SPXFnContractOffer sets
+; SPXVesperActive). Then:
 ; - Circuit: she works Ranger Stations Bravo, Delta and Echo, a day at each, moving on at dusk.
 ;   The move is a MoveTo, made only while the player is far away, and a sandbox package around
 ;   the new spot (walking her across the whole Mojave would be fragile).
@@ -8,12 +9,22 @@ scn SPXVesperScript
 ;   Arizona Killer (VMQ03b) has begun.
 ; - Echo: from 2 to 5 am she sleeps on her bedroll (SPXVesperSleep), unless she's fighting.
 ; - Standoff: when she spots the player close up, she calls them out once (GREETING). She can't be
-;   killed from then until she's gone: whatever the answer, she drops smoke and vanishes to a sniper
-;   perch near her station. A poor answer (SPXFnVesperDialogue) adds a flashbang: damage capped so it
-;   never kills, AP to 0, controls locked for 2 seconds. Walking away from her mid-talk counts as poor.
-; - Sniper: in any fight with the player she uses SPXCombatStyleVesper and her anti-materiel rifle.
-;   If the player gets within 1,000 units she smokes out to her station's other perch, up to 3 times;
-;   after that she stands and draws the Sequoia. She hunts until one of them dies.
+;   killed from then until she's gone: whatever the answer, she drops smoke and breaks contact. A poor
+;   answer (SPXFnVesperDialogue) adds a flashbang: damage capped so it never kills, AP to 0, controls
+;   locked for 2 seconds. Walking away from her mid-talk counts as poor.
+; - The duel: once she has fought the player she forces a sniper fight until one of them dies.
+;   * Break contact when the player closes within 1,000 units (a flashbang from her pouch, if she has
+;     one) or she's wounded below SPXVesperWoundPct (a stimpak, if she has one): smoke, and she's
+;     gone to high ground SPXVesperFarMin-FarMax from the player, past detection range (5,000).
+;   * After about 20 s she walks (SPXVesperTravel) to a sniping spot SPXVesperNearMin-NearMax from
+;     the player, high over them, and starts the fight from there. Out of contact for
+;     SPXVesperSilentSecs, she moves to a new sniping spot over where the player is now.
+;   * Spots come from the pool of high ground across the Mojave (config/SpeculatoresAugusti/
+;     vesper_perches.txt, from build/vesper_pool.py), never inside the excluded areas
+;     (vesper_exclude.txt: Legion, Powder Ganger, Fiend, Khan and Boomer ground, Searchlight, Hidden
+;     Valley). If the player stays in one of those, or leaves the Mojave, for 60 s she drops the hunt
+;     and goes back to her circuit, still hostile; on sight she takes it up again.
+;   * Explosions do her little harm (SPXFnVesperBlastGuard: SPXVesperBlastResist % ignored).
 ; The contract's clean-kill judge does the rest: a kill before she detects you is the First Strike.
 ; Once she fights the player, SPXVesperHostile goes on for good (half the NCR patrols become hers).
 
@@ -27,25 +38,44 @@ ref rTarget
 short iAwait     ; 1: standoff dialogue started, waiting for an answer
 float fAwait
 short bSniper    ; she has fought the player: sniper style from now on
-short bHop       ; smoke and vanish to a perch this pass
-short iHops      ; perch changes in the fight so far (3 at most)
-short bClose     ; out of hops: she has drawn the Sequoia
+short iHops      ; contact breaks so far in this fight
+short iPhase     ; the duel: 0 none, 1 fallen back, 2 going to a sniping spot, 3 sniping
+short iBreak     ; break contact this pass: 1 standoff, 2 player too close, 3 wounded
+float fPhaseT
+float fBreakCool
+float fSilent
+float fOut       ; seconds the player has spent where she won't follow
+float fLastDist
+float fStuck
 float fSecs
 float fStun      ; flashbang: seconds until the player's controls come back
 float fSmoke     ; seconds until the smoke cloud is removed
 float fDmg
 float fCur
+float fBase
+float fX
+float fY
+float fZ
+int iRow
+short bClose     ; the player reached her: Sequoia out
 ref rSmoke
-ref rPerch
-ref rPerch2
+ref rPkg
+array_var aPool  ; columns: x, y, z, score
+array_var aExcl  ; columns: x, y, radius
 
 Begin GameMode
-	; topic handlers are not saved: register on every load
+	; handlers and the pool are not saved: set up on every load
 	if bHandlers == 0 || GetGameLoaded || GetGameRestarted
 		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperCalm
 		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperGaze
 		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperRing
 		SetOnDialogTopicEventHandler SPXFnVesperDialogue 1 SPXVesperBluff
+		SetOnHealthDamageEventHandler SPXFnVesperBlastGuard 1 SPXVesperREF
+		let aPool := ReadArrayFromFile "Data\config\SpeculatoresAugusti\vesper_perches.txt"
+		let aExcl := ReadArrayFromFile "Data\config\SpeculatoresAugusti\vesper_exclude.txt"
+		if (ar_Size aPool) < 4
+			printc "SPXVesper: no perch pool (Data\config\SpeculatoresAugusti\vesper_perches.txt): she'll use her stations"
+		endif
 		set bHandlers to 1
 		; JIP's combat style change isn't saved either
 		if bSniper
@@ -59,7 +89,6 @@ Begin GameMode
 	if bStarted == 0
 		SPXVesperREF.Enable
 		SPXVesperREF.MoveTo SPXVesperBravoREF
-		SPXVesperREF.SetAV Perception 9
 		SPXVesperREF.AddScriptPackage SPXVesperSandbox
 		set iStation to 0
 		set fLastMove to GameDaysPassed
@@ -69,10 +98,12 @@ Begin GameMode
 
 	set fSecs to GetSecondsPassed
 
-	; the flashbang's lock on the player's controls, and the smoke cloud, wear off
+	; the flashbang's lock on the player's controls, and the smoke cloud, wear off. This runs about
+	; once a second and a pass can come a little early, so 2 s could take a third pass: anything
+	; under a quarter second left counts as done
 	if fStun > 0
 		set fStun to fStun - fSecs
-		if fStun <= 0 || SPXVesperREF.GetDead
+		if fStun <= 0.25 || SPXVesperREF.GetDead
 			EnablePlayerControls
 			set fStun to 0
 		endif
@@ -127,9 +158,8 @@ Begin GameMode
 		set SPXVesperFightPending to 0
 		SPXVesperREF.SetRestrained 0
 		if SPXVesperFlash
-			; the flash and its blinding effect, at the player
+			; the flash and its blinding effect, at the player; 15% of max health, never the last point
 			player.PlaceAtMe NVDLC04FlashBangExplosionNoDMG 1
-			; 15% of max health, but never the last point
 			set fDmg to player.GetBaseAV Health * 0.15
 			set fCur to player.GetAV Health
 			if fDmg > fCur - 1
@@ -146,55 +176,191 @@ Begin GameMode
 			set fStun to 2
 		endif
 		set bSniper to 1
-		set bHop to 1
+		set iBreak to 1
 	endif
 
-	; keeping her distance: within 1,000 units of the player in a fight, she smokes out to another
-	; perch, 3 times at most; then she stands and switches to the Sequoia
-	if bSniper && bHop == 0 && SPXVesperREF.IsInCombat
-		if SPXVesperREF.GetDistance player < 1000
-			if iHops < 3
-				set iHops to iHops + 1
-				set bHop to 1
-			elseif bClose == 0
-				SPXVesperREF.EquipItem WeapNVRangerSequoia 0 1
-				set bClose to 1
+	; ---- the duel
+	if bSniper
+		if fBreakCool > 0
+			set fBreakCool to fBreakCool - fSecs
+		endif
+
+		; where she won't follow: an excluded area, or out of the Mojave
+		set fCur to 1
+		if player.GetInWorldspace WastelandNV && player.IsInInterior == 0
+			set fX to player.GetPos X
+			set fY to player.GetPos Y
+			let fCur := call SPXFnVesperInExcluded aExcl fX fY
+		endif
+		if fCur
+			set fOut to fOut + fSecs
+		else
+			set fOut to 0
+		endif
+		if iPhase && fOut >= 60
+			; she lets them go and goes back to her circuit, still hostile; on sight it starts again
+			set iPhase to 0
+			SPXVesperREF.StopCombat
+			if iStation == 0
+				SPXVesperREF.MoveTo SPXVesperBravoREF
+			elseif iStation == 1
+				SPXVesperREF.MoveTo SPXVesperDeltaREF
+			else
+				SPXVesperREF.MoveTo SPXVesperEchoREF
+			endif
+			SPXVesperREF.AddScriptPackage SPXVesperSandbox
+		endif
+		if iPhase == 0 && iBreak == 0 && fOut == 0
+			; back on her circuit: a fight with the player (she spotted them, or they shot first)
+			; takes up the duel again
+			set rTarget to SPXVesperREF.GetCombatTarget
+			if rTarget == PlayerREF
+				set iPhase to 3
+				set fSilent to 0
 			endif
 		endif
-	endif
 
-	; smoke and vanish: a cloud where she stood, then she's at whichever of her station's two perches
-	; is farther from the player, with her rifle, hunting
-	if bHop
-		set bHop to 0
-		SPXVesperREF.PMS PuffOfSmokeVanish 2
-		if rSmoke
-			rSmoke.Disable
-			rSmoke.MarkForDelete
+		if iPhase && iBreak == 0 && fBreakCool <= 0
+			; too close: break contact, with a flashbang if she has one
+			if SPXVesperREF.GetDistance player < 1000
+				set iBreak to 2
+			endif
+			; wounded: heal and break contact
+			set fBase to SPXVesperREF.GetBaseAV Health
+			if fBase > 0
+				if SPXVesperREF.GetAV Health * 100 / fBase < SPXVesperWoundPct
+					set iBreak to 3
+				endif
+			endif
 		endif
-		set rSmoke to SPXVesperREF.PlaceAtMe FXSmokeWallEffect 1
-		set fSmoke to 20
-		if iStation == 0
-			set rPerch to SPXVesperPerchBravo1
-			set rPerch2 to SPXVesperPerchBravo2
-		elseif iStation == 1
-			set rPerch to SPXVesperPerchDelta1
-			set rPerch2 to SPXVesperPerchDelta2
-		else
-			set rPerch to SPXVesperPerchEcho1
-			set rPerch2 to SPXVesperPerchEcho2
-		endif
-		if rPerch2.GetDistance player > rPerch.GetDistance player
-			set rPerch to rPerch2
-		endif
-		SPXVesperREF.MoveTo rPerch
-		SPXVesperREF.SetCombatStyle SPXCombatStyleVesper
-		if bClose == 0
+
+		if iBreak
+			set iHops to iHops + 1
+			set fBreakCool to 20
+			set fCur to SPXVesperREF.GetDistance player
+			printc "SPXVesper: breaking contact (%g: 1 standoff, 2 too close, 3 wounded), %.0f from the player", iBreak, fCur
+			if iBreak == 2 && SPXVesperREF.GetItemCount NVDLC04WeapGrenadeFlashBang > 0
+				SPXVesperREF.RemoveItem NVDLC04WeapGrenadeFlashBang 1
+				player.PlaceAtMe NVDLC04FlashBangExplosionNoDMG 1
+				set fCur to player.GetAV ActionPoints
+				if fCur > 0
+					player.DamageAV ActionPoints fCur
+				endif
+				DisablePlayerControls
+				set fStun to 2
+			endif
+			if iBreak == 3 && SPXVesperREF.GetItemCount Stimpak > 0
+				SPXVesperREF.RemoveItem Stimpak 1
+				set fCur to SPXVesperREF.GetBaseAV Health * 0.5
+				SPXVesperREF.RestoreAV Health fCur
+			endif
+			; smoke where she stood; she's gone past detection range
+			SPXVesperREF.PMS PuffOfSmokeVanish 2
+			if rSmoke
+				rSmoke.Disable
+				rSmoke.MarkForDelete
+			endif
+			set rSmoke to SPXVesperREF.PlaceAtMe FXSmokeWallEffect 1
+			set fSmoke to 20
+			let iRow := call SPXFnVesperPickSpot aPool aExcl SPXVesperFarMin SPXVesperFarMax
+			if iRow >= 0
+				let fX := aPool[0][iRow]
+				let fY := aPool[1][iRow]
+				let fZ := aPool[2][iRow]
+				SPXVesperSpotREF.SetPos X fX
+				SPXVesperSpotREF.SetPos Y fY
+				SPXVesperSpotREF.SetPos Z fZ
+				SPXVesperREF.MoveTo SPXVesperSpotREF
+			elseif iStation == 0
+				SPXVesperREF.MoveTo SPXVesperBravoREF
+			elseif iStation == 1
+				SPXVesperREF.MoveTo SPXVesperDeltaREF
+			else
+				SPXVesperREF.MoveTo SPXVesperEchoREF
+			endif
+			SPXVesperREF.StopCombat
+			SPXVesperREF.SetCombatStyle SPXCombatStyleVesper
 			SPXVesperREF.EquipItem WeapNVAntiMaterielRifle 0 1
+			SetEssential SPXVesper 0
+			set bClose to 0
+			set iBreak to 0
+			set iPhase to 1
+			set fPhaseT to 0
+			return
 		endif
-		SPXVesperREF.StartCombat player
-		SetEssential SPXVesper 0
-		return
+
+		set fPhaseT to fPhaseT + fSecs
+		if iPhase == 1 && fPhaseT >= 20
+			; fallen back long enough: go to a sniping spot over the player
+			set iPhase to 2
+			set fPhaseT to 0
+			let iRow := call SPXFnVesperPickSpot aPool aExcl SPXVesperNearMin SPXVesperNearMax
+			if iRow >= 0
+				let fX := aPool[0][iRow]
+				let fY := aPool[1][iRow]
+				let fZ := aPool[2][iRow]
+				SPXVesperSpotREF.SetPos X fX
+				SPXVesperSpotREF.SetPos Y fY
+				SPXVesperSpotREF.SetPos Z fZ
+				SPXVesperREF.AddScriptPackage SPXVesperTravel
+				SPXVesperREF.EvaluatePackage
+				set fLastDist to SPXVesperREF.GetDistance SPXVesperSpotREF
+				set fStuck to 0
+			else
+				; no spot: hunt from where she is
+				set iPhase to 3
+				set fSilent to 0
+			endif
+		elseif iPhase == 2
+			; on the way: arrived, met the player on the way, stuck (then slip there unseen), or too long
+			set fCur to SPXVesperREF.GetDistance SPXVesperSpotREF
+			if fCur < fLastDist - 50
+				set fStuck to 0
+				set fLastDist to fCur
+			else
+				set fStuck to fStuck + fSecs
+			endif
+			if fStuck >= 20 || fPhaseT >= 120
+				if SPXVesperREF.GetDistance player > 5000 || player.GetLOS SPXVesperREF == 0
+					SPXVesperREF.MoveTo SPXVesperSpotREF
+					set fCur to 0
+				endif
+			endif
+			if fCur < 300 || SPXVesperREF.IsInCombat
+				set iPhase to 3
+				set fSilent to 0
+				SPXVesperREF.AddScriptPackage SPXVesperSandbox
+				SPXVesperREF.EquipItem WeapNVAntiMaterielRifle 0 1
+				SPXVesperREF.StartCombat player
+			endif
+		elseif iPhase == 3
+			; sniping: keep the fight going (it drops when she can't see the player from far out), and
+			; when she hasn't had them in sight for a while, move to a new spot over where they are
+			if SPXVesperREF.IsInCombat == 0 && player.GetDead == 0
+				if SPXVesperREF.GetInSameCell player || SPXVesperREF.GetDistance player < 8000
+					SPXVesperREF.StartCombat player
+				endif
+			endif
+			if SPXVesperREF.GetDetected player
+				set fSilent to 0
+			else
+				set fSilent to fSilent + fSecs
+			endif
+			if fSilent >= SPXVesperSilentSecs
+				set iPhase to 1
+				set fPhaseT to 20
+			endif
+			; the player reached her anyway while she can't break yet: the Sequoia
+			if SPXVesperREF.GetDistance player < 600
+				if bClose == 0
+					SPXVesperREF.EquipItem WeapNVRangerSequoia 0 1
+					set bClose to 1
+				endif
+			elseif bClose && SPXVesperREF.GetDistance player > 1500
+				SPXVesperREF.EquipItem WeapNVAntiMaterielRifle 0 1
+				set bClose to 0
+			endif
+		endif
 	endif
 
 	; the standoff: once, when she has spotted the player close up and nobody is fighting yet
@@ -211,8 +377,9 @@ Begin GameMode
 		endif
 	endif
 
-	; the circuit: at dusk, a day after the last move, and only while the player is far away
-	if GameHour >= 19 && GameDaysPassed - fLastMove >= 0.75
+	; the circuit: at dusk, a day after the last move, and only while the player is far away and
+	; she isn't hunting them
+	if GameHour >= 19 && GameDaysPassed - fLastMove >= 0.75 && iPhase == 0
 		if SPXVesperREF.GetInSameCell player == 0 && SPXVesperREF.IsInCombat == 0
 			if SPXVesperREF.GetDistance player > 8000 || SPXVesperREF.GetInWorldspace WastelandNV == 0 || player.IsInInterior
 				set iStation to iStation + 1
@@ -232,12 +399,16 @@ Begin GameMode
 		endif
 	endif
 
-	; Echo: asleep on the bedroll from 2 to 5 am
-	if iStation == 2 && GameHour >= 2 && GameHour < 5
-		if bSleeping == 0 && SPXVesperREF.IsInCombat == 0
+	; Echo: asleep on the bedroll from 2 to 5 am. Kept as a state, not set once: a script package can
+	; be lost (a MoveTo around when it's added, or a fight), so it's added again whenever she isn't
+	; running it. GetIsCurrentPackage, not JIP's GetCurrentAIPackage: that read nothing (suite run 2,
+	; 2026-12-31), and re-adding the package every second kept restarting her walk to the bedroll
+	if iStation == 2 && GameHour >= 2 && GameHour < 5 && SPXVesperREF.IsInCombat == 0 && iPhase == 0
+		if SPXVesperREF.GetIsCurrentPackage SPXVesperSleep == 0
 			SPXVesperREF.AddScriptPackage SPXVesperSleep
-			set bSleeping to 1
+			SPXVesperREF.EvaluatePackage
 		endif
+		set bSleeping to 1
 	elseif bSleeping
 		SPXVesperREF.AddScriptPackage SPXVesperSandbox
 		set bSleeping to 0

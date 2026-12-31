@@ -1,0 +1,16 @@
+scn SPXFnVesperBlastSettle
+; A frame after an explosion hit Vesper (SPXFnVesperBlastGuard): heal the share of the damage she
+; ignores, then take the temporary max-health raise back off. Healing first matters: lowering the max
+; first would take the share off her current health too.
+float fG
+
+Begin Function {}
+	let fG := SPXVesperBlastPending
+	if fG <= 0
+		return
+	endif
+	let SPXVesperBlastPending := 0
+	SPXVesperREF.RestoreAV Health fG
+	let fG := 0 - fG
+	SPXVesperREF.ModAV Health fG
+End

@@ -1,0 +1,24 @@
+scn SPXFnVesperBlastGuard
+; JIP health-damage handler on Vesper (SetOnHealthDamageEventHandler, registered by SPXVesperScript):
+; explosions do her only (100 - SPXVesperBlastResist)% of their damage, so the player can't just nuke
+; her. FNV has no explosion resistance, and this handler runs before the damage lands (fDamage is
+; negative), so it can't cancel it: it raises her max health by the share she ignores (which also
+; keeps a lethal blast from killing her), and a frame later SPXFnVesperBlastSettle heals that share
+; and takes the raise back off. Explosions are told apart by the hit's explosion flag (grenades,
+; mines, missiles, the Fat Man, C-4, explosive rounds).
+float fDamage
+ref rAttacker
+float fGuard
+
+Begin Function {fDamage rAttacker}
+	if SPXVesperREF.GetHitExtendedFlag 8 == 0
+		return
+	endif
+	let fGuard := (0 - fDamage) * SPXVesperBlastResist / 100
+	if fGuard <= 0
+		return
+	endif
+	SPXVesperREF.ModAV Health fGuard
+	let SPXVesperBlastPending += fGuard
+	CallAfterFrames 1 SPXFnVesperBlastSettle
+End

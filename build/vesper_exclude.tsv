@@ -1,0 +1,16 @@
+# Areas Vesper never uses as a perch and never follows the player into (SPXVesperScript drops the
+# hunt there and returns to her circuit). Columns: map marker name (WastelandNV, as on the Pip-Boy),
+# radius in game units, why. build/vesper_pool.py resolves them to circles.
+marker	radius	why
+Cottonwood Cove	5000	Legion
+The Fort	7000	Legion (Fortification Hill)
+Legion Raid Camp	3000	Legion
+Caesar's Legion Safehouse	2000	Legion
+Nelson	4000	Legion
+NCR Correctional Facility	4000	Powder Gangers
+Vault 19	3000	Powder Gangers
+North Vegas Square	7000	Fiends (Vault 3 and their camps)
+Red Rock Canyon	6000	Great Khans
+Nellis Air Force Base	7000	Boomers (artillery)
+Camp Searchlight	6000	radiation
+Hidden Valley	4000	the mod's Brotherhood storyline

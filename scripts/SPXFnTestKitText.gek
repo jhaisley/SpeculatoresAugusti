@@ -50,9 +50,11 @@ Begin Function {}
 	set fE to GameHour
 	let sMsg := sv_Construct "Active: %g, station %g (0 Bravo, 1 Delta, 2 Echo), asleep: %g%rHostile to you: %g%rTime %.2f" fA fB fC fD fE
 	set fA to SPXVesperQuest.bSniper
-	set fB to SPXVesperQuest.iHops
-	set fC to SPXVesperQuest.bClose
-	let sMsg := sv_Construct "%z%rSniper mode: %g, perch changes %g of 3, Sequoia drawn: %g" sMsg fA fB fC
+	set fB to SPXVesperQuest.iPhase
+	set fC to SPXVesperQuest.iHops
+	set fD to SPXVesperREF.GetDistance player
+	set fE to SPXVesperQuest.bClose
+	let sMsg := sv_Construct "%z%rDuel: %g, phase %g (1 fallen back, 2 moving, 3 sniping), contact breaks %g%rDistance to you %.0f, Sequoia drawn: %g" sMsg fA fB fC fD fE
 	SetFormDescription SPXTKVesper "%z" sMsg
 
 	; ---- player toggles (as last set from the kit: typing tgm, tcai or tdetect yourself puts them out of step)
