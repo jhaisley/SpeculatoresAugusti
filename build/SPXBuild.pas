@@ -637,6 +637,13 @@ begin
   Tex('tent',           'architecture\legion\nv_legiotent_d.dds',             'spx\architecture\tent\spxtent_d.dds');
   Tex('vespercoat',     'armor\combatranger\combatranger.dds',                'spx\armor\vesper\vespercoat.dds');
   Tex('vesperhelmet',   'armor\combatranger\crhelmet.dds',                    'spx\armor\vesper\vesperhelmet.dds');
+  // the Ranger meshes also use an environment map and mask (and the helmet a glow map); a TXST
+  // without them leaves those slots blank, and the helmet renders solid white
+  SetV(Mine('TXST', 'SPXTexvespercoat'), 'Textures (RGB/A)\TX02 - Environment Map Mask / ?', 'armor\combatranger\combatranger_m.dds');
+  SetV(Mine('TXST', 'SPXTexvespercoat'), 'Textures (RGB/A)\TX05 - Environment Map / Unused', 'effects\shinydull_e.dds');
+  SetV(Mine('TXST', 'SPXTexvesperhelmet'), 'Textures (RGB/A)\TX02 - Environment Map Mask / ?', 'armor\combatranger\crhelmet_em.dds');
+  SetV(Mine('TXST', 'SPXTexvesperhelmet'), 'Textures (RGB/A)\TX03 - Glow Map / Unused', 'armor\combatranger\crhelmet_g.dds');
+  SetV(Mine('TXST', 'SPXTexvesperhelmet'), 'Textures (RGB/A)\TX05 - Environment Map / Unused', 'effects\shinydull_e.dds');
   // the Frumentarii drop locker: a galvanized NCR ordnance footlocker with Legion marks (textures/gen_ncrlocker.py)
   Tex('ncrlocker',      'architecture\paradisefalls\footlocker01.dds',      'spx\clutter\ncrlocker.dds');
 end;
@@ -2459,6 +2466,9 @@ begin
   TKItem('Spawn a Primm drifter', 'Placed beside you.', nil, 'player.PlaceAtMe SPXPrimmThug 1');
   TKItem('Spawn a Primm trader', 'Placed beside you.', nil, 'player.PlaceAtMe SPXPrimmTrader 1');
   TKItem('Clear NCR infamy', 'NCR infamy cleared.', nil, 'SetReputation RepNVNCR 0 0' + TKR);
+  // Sheriff Slim's badge is attached by SPXReactScript (JIP AttachModel); the game once crashed
+  // loading Slim with it on. This turns the Iron Tin on (so the badge goes on) and takes you to him.
+  TKItem('Go to Sheriff Slim (badge on)', '', nil, 'set SPXIronTin to 1|SPXIronTinREF.Enable|player.MoveTo PrimmSlimREF' + TKCL);
   TKItem('Back', '', nil, TKBACK);
 
   TKBegin(plyr);

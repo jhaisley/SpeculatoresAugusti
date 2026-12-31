@@ -364,10 +364,8 @@ placed SPXVesperBedrollRef [0B000DFC]
 SPXVesperBedrollRef owner: SPXVesper "Vesper" [NPC_:0B000D1A]
 copy PACK 188AlexanderSleepPackage -> SPXVesperSleep [0B000DFD]
 SPXVesperSleep: Sleep at SPXVesperBedrollRef [REFR:0B000DFC] (Places NVBedrollR "Bedroll" [FURN:001347CA] in [CELL:000846EA] (in WastelandNV "Mojave Wasteland" [WRLD:000DA726]) at 13,-18), 2:00 for 3 h
-new SCPT SPXFnVesperDialogue [0B000D26]
-NEEDS COMPILE SPXFnVesperDialogue
-new SCPT SPXVesperScript [0B000D27]
-NEEDS COMPILE SPXVesperScript
+carried compiled SCPT SPXFnVesperDialogue [0B000D26]
+carried compiled SCPT SPXVesperScript [0B000D27]
 copy QUST VCG04 -> SPXVesperQuest [0B000D28]
 new GLOB SPXSpeculator [0B000D33]
 new GLOB SPXNonFactionGear [0B000D34]
@@ -605,7 +603,8 @@ placed SPXNCRPatrolSpawn140REF [0B000EC7]
 placed SPXNCRPatrolSpawn141REF [0B000EC8]
 NCR patrols: 11 posts, 141 spawn spots
 copy PACK DefaultSandboxCurrentLocation768NoSleepNoWander -> SPXNCRPatrolRest [0B000EC9]
-carried compiled SCPT SPXNCRPatrolScript [0B000ECA]
+new SCPT SPXNCRPatrolScript [0B000ECA]
+NEEDS COMPILE SPXNCRPatrolScript
 copy QUST VCG04 -> SPXNCRPatrol [0B000ECB]
 new DIAL SPXBoSTopicThreat [0B000CCC]
 first INFO layout (SPXBoSHardinThreat):
@@ -750,8 +749,7 @@ carried compiled SCPT SPXFnBoSDialogue [0B000D05]
 carried compiled SCPT SPXFnBoSSwapGuard [0B000D06]
 carried compiled SCPT SPXBoSTurnScript [0B000D07]
 new GLOB SPXTestKitOpen [0B000E05]
-new SCPT SPXFnTestKitText [0B000ED1]
-NEEDS COMPILE SPXFnTestKitText
+carried compiled SCPT SPXFnTestKitText [0B000ED1]
 carried compiled SCPT SPXFnTestKitOffer [0B000ED2]
 carried compiled SCPT SPXTestKitMenuScript [0B000E03]
 copy QUST VCG04 -> SPXTestMenu [0B000DFF]

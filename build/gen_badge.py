@@ -192,6 +192,9 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.nif(filepath=str(OUT), scale_correction=1.0, animation="GEOM_NIF")
     set_normal_map(OUT)
+    # JIP's AttachModel crashes on an unnamed root node, which is how the exporter leaves it
+    from nif_name_root import name_root
+    name_root(OUT)
     print("wrote", OUT, OUT.stat().st_size)
     for o in slim:
         bpy.context.scene.collection.objects.link(o)

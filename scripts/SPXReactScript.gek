@@ -21,7 +21,8 @@ Begin GameMode
 	endif
 
 	; Sheriff Slim's badge (meshes/src/spx/clutter/sheriffbadge.nif, built by build/gen_badge.py):
-	; AttachModel lasts only for the session, so it goes back on after every load
+	; AttachModel lasts only for the session, so it goes back on after every load. The badge NIF's
+	; root node must be named (build/nif_name_root.py): JIP crashes attaching an unnamed root.
 	if bBadge == 0 && SPXIronTin
 		AttachModel PrimmSlim 1 "Bip01 Spine|*_SPXB*spx\clutter\sheriffbadge.nif"
 		PrimmSlimREF.Update3D
